@@ -5,8 +5,9 @@
 #     uv sync --locked --group build
 #     uv run pyinstaller packaging/imposter.spec --noconfirm --clean
 #
-# Output: dist/ImposterGame/ (Windows, Linux) or dist/ImposterGame.app (macOS).
-# Check it with:  <executable> --self-test   (QT_QPA_PLATFORM=offscreen when headless)
+# Output: dist/ImposterGame/ (Windows, Linux) or dist/ImposterGame.app (macOS), for the
+# architecture of the Python that runs PyInstaller (macOS builds are thinned to it).
+# Check it with:  <executable> --self-test   and   <executable> --gui-smoke-test
 
 import shutil
 import sys
@@ -18,6 +19,11 @@ ROOT = Path(SPECPATH).resolve().parent  # noqa: F821 (SPECPATH is set by PyInsta
 sys.path.insert(0, str(ROOT / "src"))
 
 from imposter import APP_DISPLAY_NAME, APP_ID, __version__  # noqa: E402
+
+# The oldest macOS the app supports (spec §8.3, D-55): Qt 6.12's frameworks are built for
+# 14.4. tools/inspect_bundle.py fails the build if any other binary needs a newer system;
+# the PySide6 bindings declare macOS 26.0 but are run on macOS 14 and 15 in CI instead.
+MACOS_MINIMUM = "14.4"
 
 LICENSES = [
     (str(ROOT / "LICENSE"), "licenses"),  # Apache-2.0, this application
@@ -100,6 +106,7 @@ if sys.platform == "darwin":
         info_plist={
             "CFBundleDisplayName": APP_DISPLAY_NAME,
             "CFBundleShortVersionString": __version__,
+            "LSMinimumSystemVersion": MACOS_MINIMUM,
             "NSHighResolutionCapable": True,
         },
     )
