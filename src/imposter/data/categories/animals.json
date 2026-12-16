@@ -1,0 +1,2234 @@
+{
+  "schema_version": 1,
+  "id": "animals",
+  "name": "Animals",
+  "language": "en",
+  "words": [
+    {
+      "id": "animals_dog",
+      "word": "Dog",
+      "difficulty": "easy",
+      "hints": [
+        "Companion",
+        "Social",
+        "Playful"
+      ],
+      "related": [
+        "animals_wolf",
+        "animals_fox",
+        "animals_cat"
+      ]
+    },
+    {
+      "id": "animals_cat",
+      "word": "Cat",
+      "difficulty": "easy",
+      "hints": [
+        "Independent",
+        "Agile",
+        "Quiet"
+      ],
+      "related": [
+        "animals_lynx",
+        "animals_leopard",
+        "animals_dog"
+      ]
+    },
+    {
+      "id": "animals_horse",
+      "word": "Horse",
+      "difficulty": "easy",
+      "hints": [
+        "Pasture",
+        "Speed",
+        "Riding"
+      ],
+      "related": [
+        "animals_donkey",
+        "animals_zebra",
+        "animals_camel"
+      ]
+    },
+    {
+      "id": "animals_cow",
+      "word": "Cow",
+      "difficulty": "easy",
+      "hints": [
+        "Pasture",
+        "Herd",
+        "Farm"
+      ],
+      "related": [
+        "animals_bison",
+        "animals_goat",
+        "animals_sheep"
+      ]
+    },
+    {
+      "id": "animals_pig",
+      "word": "Pig",
+      "difficulty": "easy",
+      "hints": [
+        "Farm",
+        "Mud",
+        "Forage"
+      ],
+      "related": [
+        "animals_tapir",
+        "animals_hippopotamus",
+        "animals_boar"
+      ]
+    },
+    {
+      "id": "animals_boar",
+      "word": "Boar",
+      "difficulty": "easy",
+      "hints": [
+        "Group",
+        "Mud",
+        "Wild"
+      ],
+      "related": [
+        "animals_tapir",
+        "animals_hippopotamus",
+        "animals_pig"
+      ]
+    },
+    {
+      "id": "animals_sheep",
+      "word": "Sheep",
+      "difficulty": "easy",
+      "hints": [
+        "Pasture",
+        "Flock",
+        "Soft coat"
+      ],
+      "related": [
+        "animals_goat",
+        "animals_alpaca",
+        "animals_musk_ox"
+      ]
+    },
+    {
+      "id": "animals_goat",
+      "word": "Goat",
+      "difficulty": "easy",
+      "hints": [
+        "Climbing",
+        "Herd",
+        "Rocky terrain"
+      ],
+      "related": [
+        "animals_sheep",
+        "animals_deer",
+        "animals_cow"
+      ]
+    },
+    {
+      "id": "animals_chicken",
+      "word": "Chicken",
+      "difficulty": "easy",
+      "hints": [
+        "Farm",
+        "Feathers",
+        "Ground-dwelling"
+      ],
+      "related": [
+        "animals_turkey",
+        "animals_duck",
+        "animals_peacock"
+      ]
+    },
+    {
+      "id": "animals_duck",
+      "word": "Duck",
+      "difficulty": "easy",
+      "hints": [
+        "Pond",
+        "Flock",
+        "Waterproof feathers"
+      ],
+      "related": [
+        "animals_penguin",
+        "animals_pelican"
+      ]
+    },
+    {
+      "id": "animals_turkey",
+      "word": "Turkey",
+      "difficulty": "easy",
+      "hints": [
+        "Farm",
+        "Feathers",
+        "Display"
+      ],
+      "related": [
+        "animals_chicken",
+        "animals_peacock",
+        "animals_ostrich"
+      ]
+    },
+    {
+      "id": "animals_rabbit",
+      "word": "Rabbit",
+      "difficulty": "easy",
+      "hints": [
+        "Burrow",
+        "Alert",
+        "Plant eater"
+      ],
+      "related": [
+        "animals_guinea_pig",
+        "animals_hamster"
+      ]
+    },
+    {
+      "id": "animals_mouse",
+      "word": "Mouse",
+      "difficulty": "easy",
+      "hints": [
+        "Small",
+        "Nocturnal",
+        "Foraging"
+      ],
+      "related": [
+        "animals_rat",
+        "animals_hamster",
+        "animals_squirrel"
+      ]
+    },
+    {
+      "id": "animals_rat",
+      "word": "Rat",
+      "difficulty": "easy",
+      "hints": [
+        "Adaptable",
+        "Urban",
+        "Nocturnal"
+      ],
+      "related": [
+        "animals_mouse",
+        "animals_hamster",
+        "animals_opossum"
+      ]
+    },
+    {
+      "id": "animals_hamster",
+      "word": "Hamster",
+      "difficulty": "easy",
+      "hints": [
+        "Small",
+        "Burrowing",
+        "Pet"
+      ],
+      "related": [
+        "animals_guinea_pig",
+        "animals_mouse",
+        "animals_chinchilla"
+      ]
+    },
+    {
+      "id": "animals_guinea_pig",
+      "word": "Guinea Pig",
+      "difficulty": "easy",
+      "hints": [
+        "Pet",
+        "Social",
+        "Vegetation"
+      ],
+      "related": [
+        "animals_hamster",
+        "animals_rabbit",
+        "animals_chinchilla"
+      ]
+    },
+    {
+      "id": "animals_squirrel",
+      "word": "Squirrel",
+      "difficulty": "easy",
+      "hints": [
+        "Climbing",
+        "Foraging",
+        "Bushy tail"
+      ],
+      "related": [
+        "animals_mouse",
+        "animals_raccoon",
+        "animals_chinchilla"
+      ]
+    },
+    {
+      "id": "animals_raccoon",
+      "word": "Raccoon",
+      "difficulty": "easy",
+      "hints": [
+        "Nighttime",
+        "Adaptable",
+        "Dexterous"
+      ],
+      "related": [
+        "animals_opossum",
+        "animals_skunk",
+        "animals_badger"
+      ]
+    },
+    {
+      "id": "animals_skunk",
+      "word": "Skunk",
+      "difficulty": "easy",
+      "hints": [
+        "Nocturnal",
+        "Defense",
+        "Distinct markings"
+      ],
+      "related": [
+        "animals_badger",
+        "animals_raccoon"
+      ]
+    },
+    {
+      "id": "animals_fox",
+      "word": "Fox",
+      "difficulty": "easy",
+      "hints": [
+        "Cunning",
+        "Solitary",
+        "Bushy tail"
+      ],
+      "related": [
+        "animals_coyote",
+        "animals_jackal",
+        "animals_wolf"
+      ]
+    },
+    {
+      "id": "animals_wolf",
+      "word": "Wolf",
+      "difficulty": "easy",
+      "hints": [
+        "Wilderness",
+        "Social",
+        "Tracking"
+      ],
+      "related": [
+        "animals_coyote",
+        "animals_dog",
+        "animals_jackal"
+      ]
+    },
+    {
+      "id": "animals_grizzly_bear",
+      "word": "Grizzly Bear",
+      "difficulty": "easy",
+      "hints": [
+        "Wilderness",
+        "Powerful",
+        "Foraging"
+      ],
+      "related": [
+        "animals_polar_bear",
+        "animals_panda"
+      ]
+    },
+    {
+      "id": "animals_polar_bear",
+      "word": "Polar Bear",
+      "difficulty": "easy",
+      "hints": [
+        "Cold",
+        "Solitary",
+        "Swimming"
+      ],
+      "related": [
+        "animals_grizzly_bear",
+        "animals_walrus"
+      ]
+    },
+    {
+      "id": "animals_panda",
+      "word": "Panda",
+      "difficulty": "easy",
+      "hints": [
+        "Forest",
+        "Heavy build",
+        "Plant eater"
+      ],
+      "related": [
+        "animals_grizzly_bear",
+        "animals_koala",
+        "animals_sloth"
+      ]
+    },
+    {
+      "id": "animals_lion",
+      "word": "Lion",
+      "difficulty": "easy",
+      "hints": [
+        "Predator",
+        "Grasslands",
+        "Powerful"
+      ],
+      "related": [
+        "animals_tiger",
+        "animals_leopard",
+        "animals_cheetah"
+      ]
+    },
+    {
+      "id": "animals_tiger",
+      "word": "Tiger",
+      "difficulty": "easy",
+      "hints": [
+        "Solitary",
+        "Stalking",
+        "Distinct markings"
+      ],
+      "related": [
+        "animals_leopard",
+        "animals_lion",
+        "animals_lynx"
+      ]
+    },
+    {
+      "id": "animals_leopard",
+      "word": "Leopard",
+      "difficulty": "easy",
+      "hints": [
+        "Stealth",
+        "Climbing",
+        "Patterned coat"
+      ],
+      "related": [
+        "animals_cheetah",
+        "animals_tiger",
+        "animals_lynx"
+      ]
+    },
+    {
+      "id": "animals_cheetah",
+      "word": "Cheetah",
+      "difficulty": "easy",
+      "hints": [
+        "Grasslands",
+        "Agility",
+        "Patterned coat"
+      ],
+      "related": [
+        "animals_leopard",
+        "animals_lion",
+        "animals_lynx"
+      ]
+    },
+    {
+      "id": "animals_elephant",
+      "word": "Elephant",
+      "difficulty": "easy",
+      "hints": [
+        "Herd",
+        "Heavy",
+        "Long-lived"
+      ],
+      "related": [
+        "animals_rhinoceros",
+        "animals_hippopotamus",
+        "animals_giraffe"
+      ]
+    },
+    {
+      "id": "animals_giraffe",
+      "word": "Giraffe",
+      "difficulty": "easy",
+      "hints": [
+        "Savanna",
+        "Height",
+        "Browsing"
+      ],
+      "related": [
+        "animals_camel",
+        "animals_llama",
+        "animals_elephant"
+      ]
+    },
+    {
+      "id": "animals_zebra",
+      "word": "Zebra",
+      "difficulty": "easy",
+      "hints": [
+        "Grasslands",
+        "Herd",
+        "Distinct markings"
+      ],
+      "related": [
+        "animals_horse",
+        "animals_donkey",
+        "animals_wildebeest"
+      ]
+    },
+    {
+      "id": "animals_rhinoceros",
+      "word": "Rhinoceros",
+      "difficulty": "easy",
+      "hints": [
+        "Heavy build",
+        "Grasslands",
+        "Territorial"
+      ],
+      "related": [
+        "animals_hippopotamus",
+        "animals_elephant",
+        "animals_bison"
+      ]
+    },
+    {
+      "id": "animals_hippopotamus",
+      "word": "Hippopotamus",
+      "difficulty": "easy",
+      "hints": [
+        "Water",
+        "Heavy build",
+        "Territorial"
+      ],
+      "related": [
+        "animals_rhinoceros",
+        "animals_elephant",
+        "animals_tapir"
+      ]
+    },
+    {
+      "id": "animals_gorilla",
+      "word": "Gorilla",
+      "difficulty": "easy",
+      "hints": [
+        "Forest",
+        "Social",
+        "Powerful"
+      ],
+      "related": [
+        "animals_chimpanzee",
+        "animals_orangutan",
+        "animals_baboon"
+      ]
+    },
+    {
+      "id": "animals_chimpanzee",
+      "word": "Chimpanzee",
+      "difficulty": "easy",
+      "hints": [
+        "Social",
+        "Intelligence",
+        "Dexterity"
+      ],
+      "related": [
+        "animals_gorilla",
+        "animals_orangutan",
+        "animals_baboon"
+      ]
+    },
+    {
+      "id": "animals_orangutan",
+      "word": "Orangutan",
+      "difficulty": "easy",
+      "hints": [
+        "Forest",
+        "Climbing",
+        "Long arms"
+      ],
+      "related": [
+        "animals_chimpanzee",
+        "animals_gorilla",
+        "animals_sloth"
+      ]
+    },
+    {
+      "id": "animals_baboon",
+      "word": "Baboon",
+      "difficulty": "easy",
+      "hints": [
+        "Social",
+        "Ground-dwelling",
+        "Foraging"
+      ],
+      "related": [
+        "animals_chimpanzee",
+        "animals_gorilla",
+        "animals_lemur"
+      ]
+    },
+    {
+      "id": "animals_kangaroo",
+      "word": "Kangaroo",
+      "difficulty": "easy",
+      "hints": [
+        "Grasslands",
+        "Powerful legs",
+        "Plant eater"
+      ],
+      "related": [
+        "animals_quokka",
+        "animals_wombat",
+        "animals_rabbit"
+      ]
+    },
+    {
+      "id": "animals_koala",
+      "word": "Koala",
+      "difficulty": "easy",
+      "hints": [
+        "Trees",
+        "Resting",
+        "Plant eater"
+      ],
+      "related": [
+        "animals_sloth",
+        "animals_wombat",
+        "animals_panda"
+      ]
+    },
+    {
+      "id": "animals_sloth",
+      "word": "Sloth",
+      "difficulty": "easy",
+      "hints": [
+        "Canopy",
+        "Resting",
+        "Claws"
+      ],
+      "related": [
+        "animals_koala",
+        "animals_panda",
+        "animals_orangutan"
+      ]
+    },
+    {
+      "id": "animals_bat",
+      "word": "Bat",
+      "difficulty": "easy",
+      "hints": [
+        "Nighttime",
+        "Flight",
+        "Shelter"
+      ],
+      "related": [
+        "animals_owl",
+        "animals_mosquito"
+      ]
+    },
+    {
+      "id": "animals_deer",
+      "word": "Deer",
+      "difficulty": "easy",
+      "hints": [
+        "Woodland",
+        "Alert",
+        "Grazing"
+      ],
+      "related": [
+        "animals_moose",
+        "animals_gazelle",
+        "animals_goat"
+      ]
+    },
+    {
+      "id": "animals_moose",
+      "word": "Moose",
+      "difficulty": "easy",
+      "hints": [
+        "Woodland",
+        "Large",
+        "Browsing"
+      ],
+      "related": [
+        "animals_deer",
+        "animals_musk_ox",
+        "animals_bison"
+      ]
+    },
+    {
+      "id": "animals_camel",
+      "word": "Camel",
+      "difficulty": "easy",
+      "hints": [
+        "Dry climate",
+        "Travel",
+        "Plant eater"
+      ],
+      "related": [
+        "animals_llama",
+        "animals_alpaca",
+        "animals_horse"
+      ]
+    },
+    {
+      "id": "animals_llama",
+      "word": "Llama",
+      "difficulty": "easy",
+      "hints": [
+        "Highlands",
+        "Herd",
+        "Thick coat"
+      ],
+      "related": [
+        "animals_alpaca",
+        "animals_camel",
+        "animals_goat"
+      ]
+    },
+    {
+      "id": "animals_donkey",
+      "word": "Donkey",
+      "difficulty": "easy",
+      "hints": [
+        "Farm",
+        "Transport",
+        "Sturdy"
+      ],
+      "related": [
+        "animals_horse",
+        "animals_zebra",
+        "animals_llama"
+      ]
+    },
+    {
+      "id": "animals_bison",
+      "word": "Bison",
+      "difficulty": "easy",
+      "hints": [
+        "Grasslands",
+        "Herd",
+        "Heavy build"
+      ],
+      "related": [
+        "animals_musk_ox",
+        "animals_cow",
+        "animals_wildebeest"
+      ]
+    },
+    {
+      "id": "animals_hedgehog",
+      "word": "Hedgehog",
+      "difficulty": "easy",
+      "hints": [
+        "Nocturnal",
+        "Small",
+        "Protection"
+      ],
+      "related": [
+        "animals_porcupine",
+        "animals_echidna",
+        "animals_armadillo"
+      ]
+    },
+    {
+      "id": "animals_otter",
+      "word": "Otter",
+      "difficulty": "easy",
+      "hints": [
+        "Water",
+        "Playful",
+        "Agile"
+      ],
+      "related": [
+        "animals_beaver",
+        "animals_seal",
+        "animals_ferret"
+      ]
+    },
+    {
+      "id": "animals_beaver",
+      "word": "Beaver",
+      "difficulty": "easy",
+      "hints": [
+        "Freshwater",
+        "Rodent",
+        "Woodland"
+      ],
+      "related": [
+        "animals_otter",
+        "animals_capybara"
+      ]
+    },
+    {
+      "id": "animals_seal",
+      "word": "Seal",
+      "difficulty": "easy",
+      "hints": [
+        "Coast",
+        "Swimming",
+        "Resting"
+      ],
+      "related": [
+        "animals_walrus",
+        "animals_otter",
+        "animals_penguin"
+      ]
+    },
+    {
+      "id": "animals_walrus",
+      "word": "Walrus",
+      "difficulty": "easy",
+      "hints": [
+        "Cold waters",
+        "Heavy build",
+        "Social"
+      ],
+      "related": [
+        "animals_seal",
+        "animals_manatee"
+      ]
+    },
+    {
+      "id": "animals_dolphin",
+      "word": "Dolphin",
+      "difficulty": "easy",
+      "hints": [
+        "Social",
+        "Swimming",
+        "Intelligence"
+      ],
+      "related": [
+        "animals_humpback_whale",
+        "animals_narwhal"
+      ]
+    },
+    {
+      "id": "animals_humpback_whale",
+      "word": "Humpback Whale",
+      "difficulty": "easy",
+      "hints": [
+        "Migration",
+        "Deep waters",
+        "Long journeys"
+      ],
+      "related": [
+        "animals_dolphin",
+        "animals_narwhal",
+        "animals_manatee"
+      ]
+    },
+    {
+      "id": "animals_shark",
+      "word": "Shark",
+      "difficulty": "easy",
+      "hints": [
+        "Marine",
+        "Predator",
+        "Streamlined"
+      ],
+      "related": [
+        "animals_barracuda",
+        "animals_swordfish",
+        "animals_stingray"
+      ]
+    },
+    {
+      "id": "animals_octopus",
+      "word": "Octopus",
+      "difficulty": "easy",
+      "hints": [
+        "Marine",
+        "Flexible",
+        "Camouflage"
+      ],
+      "related": [
+        "animals_squid",
+        "animals_cuttlefish",
+        "animals_jellyfish"
+      ]
+    },
+    {
+      "id": "animals_squid",
+      "word": "Squid",
+      "difficulty": "easy",
+      "hints": [
+        "Marine",
+        "Flexible",
+        "Swift"
+      ],
+      "related": [
+        "animals_octopus",
+        "animals_cuttlefish",
+        "animals_jellyfish"
+      ]
+    },
+    {
+      "id": "animals_jellyfish",
+      "word": "Jellyfish",
+      "difficulty": "easy",
+      "hints": [
+        "Drifting",
+        "Soft-bodied",
+        "Marine"
+      ],
+      "related": [
+        "animals_sea_cucumber",
+        "animals_octopus"
+      ]
+    },
+    {
+      "id": "animals_crab",
+      "word": "Crab",
+      "difficulty": "easy",
+      "hints": [
+        "Coastal",
+        "Hard exterior",
+        "Grasping"
+      ],
+      "related": [
+        "animals_lobster",
+        "animals_shrimp",
+        "animals_mantis_shrimp"
+      ]
+    },
+    {
+      "id": "animals_lobster",
+      "word": "Lobster",
+      "difficulty": "easy",
+      "hints": [
+        "Seafloor",
+        "Hard exterior",
+        "Nocturnal"
+      ],
+      "related": [
+        "animals_crab",
+        "animals_shrimp",
+        "animals_mantis_shrimp"
+      ]
+    },
+    {
+      "id": "animals_shrimp",
+      "word": "Shrimp",
+      "difficulty": "easy",
+      "hints": [
+        "Small",
+        "Aquatic",
+        "Segmented"
+      ],
+      "related": [
+        "animals_mantis_shrimp",
+        "animals_lobster",
+        "animals_crab"
+      ]
+    },
+    {
+      "id": "animals_seahorse",
+      "word": "Seahorse",
+      "difficulty": "easy",
+      "hints": [
+        "Shallow waters",
+        "Camouflage",
+        "Small"
+      ],
+      "related": [
+        "animals_clownfish",
+        "animals_goldfish"
+      ]
+    },
+    {
+      "id": "animals_starfish",
+      "word": "Starfish",
+      "difficulty": "easy",
+      "hints": [
+        "Seafloor",
+        "Slow",
+        "Regeneration"
+      ],
+      "related": [
+        "animals_sea_urchin",
+        "animals_sea_cucumber",
+        "animals_jellyfish"
+      ]
+    },
+    {
+      "id": "animals_clownfish",
+      "word": "Clownfish",
+      "difficulty": "easy",
+      "hints": [
+        "Reef",
+        "Colorful",
+        "Small"
+      ],
+      "related": [
+        "animals_goldfish",
+        "animals_seahorse",
+        "animals_pufferfish"
+      ]
+    },
+    {
+      "id": "animals_goldfish",
+      "word": "Goldfish",
+      "difficulty": "easy",
+      "hints": [
+        "Freshwater",
+        "Pet",
+        "Colorful"
+      ],
+      "related": [
+        "animals_clownfish",
+        "animals_pufferfish",
+        "animals_seahorse"
+      ]
+    },
+    {
+      "id": "animals_turtle",
+      "word": "Turtle",
+      "difficulty": "easy",
+      "hints": [
+        "Protection",
+        "Slow-moving",
+        "Water"
+      ],
+      "related": [
+        "animals_armadillo",
+        "animals_snail"
+      ]
+    },
+    {
+      "id": "animals_crocodile",
+      "word": "Crocodile",
+      "difficulty": "easy",
+      "hints": [
+        "Ambush",
+        "Water",
+        "Powerful jaws"
+      ],
+      "related": [
+        "animals_alligator",
+        "animals_komodo_dragon"
+      ]
+    },
+    {
+      "id": "animals_alligator",
+      "word": "Alligator",
+      "difficulty": "easy",
+      "hints": [
+        "Wetlands",
+        "Ambush",
+        "Reptile"
+      ],
+      "related": [
+        "animals_crocodile",
+        "animals_komodo_dragon"
+      ]
+    },
+    {
+      "id": "animals_snake",
+      "word": "Snake",
+      "difficulty": "easy",
+      "hints": [
+        "Stealth",
+        "Elongated",
+        "Cold-blooded"
+      ],
+      "related": [
+        "animals_eel",
+        "animals_komodo_dragon"
+      ]
+    },
+    {
+      "id": "animals_frog",
+      "word": "Frog",
+      "difficulty": "easy",
+      "hints": [
+        "Wetlands",
+        "Leaping",
+        "Moist skin"
+      ],
+      "related": [
+        "animals_salamander",
+        "animals_axolotl"
+      ]
+    },
+    {
+      "id": "animals_chameleon",
+      "word": "Chameleon",
+      "difficulty": "easy",
+      "hints": [
+        "Climbing",
+        "Camouflage",
+        "Reptile"
+      ],
+      "related": [
+        "animals_gecko",
+        "animals_iguana"
+      ]
+    },
+    {
+      "id": "animals_iguana",
+      "word": "Iguana",
+      "difficulty": "easy",
+      "hints": [
+        "Warm climate",
+        "Scales",
+        "Climbing"
+      ],
+      "related": [
+        "animals_chameleon",
+        "animals_gecko",
+        "animals_komodo_dragon"
+      ]
+    },
+    {
+      "id": "animals_penguin",
+      "word": "Penguin",
+      "difficulty": "easy",
+      "hints": [
+        "Swimming",
+        "Colony",
+        "Distinct markings"
+      ],
+      "related": [
+        "animals_puffin",
+        "animals_seal",
+        "animals_duck"
+      ]
+    },
+    {
+      "id": "animals_ostrich",
+      "word": "Ostrich",
+      "difficulty": "easy",
+      "hints": [
+        "Open terrain",
+        "Ground-dwelling",
+        "Powerful legs"
+      ],
+      "related": [
+        "animals_cassowary",
+        "animals_roadrunner",
+        "animals_kiwi_bird"
+      ]
+    },
+    {
+      "id": "animals_flamingo",
+      "word": "Flamingo",
+      "difficulty": "easy",
+      "hints": [
+        "Shallow water",
+        "Flock",
+        "Long legs"
+      ],
+      "related": [
+        "animals_pelican",
+        "animals_peacock"
+      ]
+    },
+    {
+      "id": "animals_peacock",
+      "word": "Peacock",
+      "difficulty": "easy",
+      "hints": [
+        "Display",
+        "Colorful",
+        "Feathers"
+      ],
+      "related": [
+        "animals_turkey",
+        "animals_flamingo",
+        "animals_parrot"
+      ]
+    },
+    {
+      "id": "animals_owl",
+      "word": "Owl",
+      "difficulty": "easy",
+      "hints": [
+        "Nighttime",
+        "Silent",
+        "Predator"
+      ],
+      "related": [
+        "animals_eagle",
+        "animals_bat"
+      ]
+    },
+    {
+      "id": "animals_eagle",
+      "word": "Eagle",
+      "difficulty": "easy",
+      "hints": [
+        "High altitude",
+        "Sharp vision",
+        "Predator"
+      ],
+      "related": [
+        "animals_owl",
+        "animals_vulture"
+      ]
+    },
+    {
+      "id": "animals_parrot",
+      "word": "Parrot",
+      "difficulty": "easy",
+      "hints": [
+        "Colorful",
+        "Social",
+        "Intelligence"
+      ],
+      "related": [
+        "animals_toucan",
+        "animals_peacock"
+      ]
+    },
+    {
+      "id": "animals_butterfly",
+      "word": "Butterfly",
+      "difficulty": "easy",
+      "hints": [
+        "Delicate",
+        "Garden",
+        "Transformation"
+      ],
+      "related": [
+        "animals_dragonfly",
+        "animals_ladybug",
+        "animals_bee"
+      ]
+    },
+    {
+      "id": "animals_bee",
+      "word": "Bee",
+      "difficulty": "easy",
+      "hints": [
+        "Garden",
+        "Pollination",
+        "Flight"
+      ],
+      "related": [
+        "animals_hummingbird",
+        "animals_butterfly"
+      ]
+    },
+    {
+      "id": "animals_ant",
+      "word": "Ant",
+      "difficulty": "easy",
+      "hints": [
+        "Colony",
+        "Small",
+        "Foraging"
+      ],
+      "related": [
+        "animals_termite",
+        "animals_bee"
+      ]
+    },
+    {
+      "id": "animals_spider",
+      "word": "Spider",
+      "difficulty": "easy",
+      "hints": [
+        "Small",
+        "Predator",
+        "Patient"
+      ],
+      "related": [
+        "animals_scorpion",
+        "animals_praying_mantis",
+        "animals_centipede"
+      ]
+    },
+    {
+      "id": "animals_mosquito",
+      "word": "Mosquito",
+      "difficulty": "easy",
+      "hints": [
+        "Small",
+        "Warm weather",
+        "Flight"
+      ],
+      "related": [
+        "animals_housefly",
+        "animals_dragonfly"
+      ]
+    },
+    {
+      "id": "animals_housefly",
+      "word": "Housefly",
+      "difficulty": "easy",
+      "hints": [
+        "Common",
+        "Flight",
+        "Scavenging"
+      ],
+      "related": [
+        "animals_mosquito",
+        "animals_bee"
+      ]
+    },
+    {
+      "id": "animals_ladybug",
+      "word": "Ladybug",
+      "difficulty": "easy",
+      "hints": [
+        "Garden",
+        "Small",
+        "Distinct markings"
+      ],
+      "related": [
+        "animals_butterfly",
+        "animals_bee"
+      ]
+    },
+    {
+      "id": "animals_dragonfly",
+      "word": "Dragonfly",
+      "difficulty": "easy",
+      "hints": [
+        "Water nearby",
+        "Flight",
+        "Predator"
+      ],
+      "related": [
+        "animals_butterfly",
+        "animals_mosquito",
+        "animals_praying_mantis"
+      ]
+    },
+    {
+      "id": "animals_grasshopper",
+      "word": "Grasshopper",
+      "difficulty": "easy",
+      "hints": [
+        "Meadow",
+        "Leaping",
+        "Warm weather"
+      ],
+      "related": [
+        "animals_cicada",
+        "animals_praying_mantis"
+      ]
+    },
+    {
+      "id": "animals_snail",
+      "word": "Snail",
+      "difficulty": "easy",
+      "hints": [
+        "Slow",
+        "Moisture",
+        "Protection"
+      ],
+      "related": [
+        "animals_earthworm",
+        "animals_sea_cucumber"
+      ]
+    },
+    {
+      "id": "animals_earthworm",
+      "word": "Earthworm",
+      "difficulty": "easy",
+      "hints": [
+        "Soil",
+        "Moisture",
+        "Elongated"
+      ],
+      "related": [
+        "animals_snail",
+        "animals_centipede",
+        "animals_sea_cucumber"
+      ]
+    },
+    {
+      "id": "animals_scorpion",
+      "word": "Scorpion",
+      "difficulty": "easy",
+      "hints": [
+        "Dry climate",
+        "Nocturnal",
+        "Predator"
+      ],
+      "related": [
+        "animals_spider",
+        "animals_centipede"
+      ]
+    },
+    {
+      "id": "animals_alpaca",
+      "word": "Alpaca",
+      "difficulty": "medium",
+      "hints": [
+        "Highlands",
+        "Herd",
+        "Soft coat"
+      ],
+      "related": [
+        "animals_llama",
+        "animals_sheep",
+        "animals_camel"
+      ]
+    },
+    {
+      "id": "animals_armadillo",
+      "word": "Armadillo",
+      "difficulty": "medium",
+      "hints": [
+        "Ground-dwelling",
+        "Protection",
+        "Burrowing"
+      ],
+      "related": [
+        "animals_pangolin",
+        "animals_hedgehog",
+        "animals_echidna"
+      ]
+    },
+    {
+      "id": "animals_aardvark",
+      "word": "Aardvark",
+      "difficulty": "medium",
+      "hints": [
+        "Nocturnal",
+        "Digging",
+        "Insects"
+      ],
+      "related": [
+        "animals_anteater",
+        "animals_pangolin",
+        "animals_echidna"
+      ]
+    },
+    {
+      "id": "animals_anteater",
+      "word": "Anteater",
+      "difficulty": "medium",
+      "hints": [
+        "Foraging",
+        "Long snout",
+        "Insects"
+      ],
+      "related": [
+        "animals_aardvark",
+        "animals_pangolin",
+        "animals_echidna"
+      ]
+    },
+    {
+      "id": "animals_meerkat",
+      "word": "Meerkat",
+      "difficulty": "medium",
+      "hints": [
+        "Social",
+        "Burrowing",
+        "Alert"
+      ],
+      "related": [
+        "animals_mongoose",
+        "animals_ferret"
+      ]
+    },
+    {
+      "id": "animals_wombat",
+      "word": "Wombat",
+      "difficulty": "medium",
+      "hints": [
+        "Burrow",
+        "Sturdy",
+        "Plant eater"
+      ],
+      "related": [
+        "animals_koala",
+        "animals_quokka",
+        "animals_kangaroo"
+      ]
+    },
+    {
+      "id": "animals_platypus",
+      "word": "Platypus",
+      "difficulty": "medium",
+      "hints": [
+        "Freshwater",
+        "Foraging",
+        "Shelter"
+      ],
+      "related": [
+        "animals_otter",
+        "animals_beaver"
+      ]
+    },
+    {
+      "id": "animals_tasmanian_devil",
+      "word": "Tasmanian Devil",
+      "difficulty": "medium",
+      "hints": [
+        "Nocturnal",
+        "Powerful jaws",
+        "Scavenging"
+      ],
+      "related": [
+        "animals_wolverine",
+        "animals_badger",
+        "animals_hyena"
+      ]
+    },
+    {
+      "id": "animals_capybara",
+      "word": "Capybara",
+      "difficulty": "medium",
+      "hints": [
+        "Social",
+        "Freshwater",
+        "Plant eater"
+      ],
+      "related": [
+        "animals_beaver",
+        "animals_guinea_pig",
+        "animals_otter"
+      ]
+    },
+    {
+      "id": "animals_opossum",
+      "word": "Opossum",
+      "difficulty": "medium",
+      "hints": [
+        "Nocturnal",
+        "Adaptable",
+        "Climbing"
+      ],
+      "related": [
+        "animals_raccoon",
+        "animals_rat",
+        "animals_skunk"
+      ]
+    },
+    {
+      "id": "animals_porcupine",
+      "word": "Porcupine",
+      "difficulty": "medium",
+      "hints": [
+        "Protection",
+        "Plant eater",
+        "Nocturnal"
+      ],
+      "related": [
+        "animals_hedgehog",
+        "animals_echidna",
+        "animals_armadillo"
+      ]
+    },
+    {
+      "id": "animals_hyena",
+      "word": "Hyena",
+      "difficulty": "medium",
+      "hints": [
+        "Grasslands",
+        "Scavenging",
+        "Social"
+      ],
+      "related": [
+        "animals_jackal",
+        "animals_wolf",
+        "animals_coyote"
+      ]
+    },
+    {
+      "id": "animals_jackal",
+      "word": "Jackal",
+      "difficulty": "medium",
+      "hints": [
+        "Adaptable",
+        "Scavenging",
+        "Open terrain"
+      ],
+      "related": [
+        "animals_coyote",
+        "animals_fox",
+        "animals_hyena"
+      ]
+    },
+    {
+      "id": "animals_coyote",
+      "word": "Coyote",
+      "difficulty": "medium",
+      "hints": [
+        "Adaptable",
+        "Tracking",
+        "Open terrain"
+      ],
+      "related": [
+        "animals_wolf",
+        "animals_jackal",
+        "animals_fox"
+      ]
+    },
+    {
+      "id": "animals_badger",
+      "word": "Badger",
+      "difficulty": "medium",
+      "hints": [
+        "Burrowing",
+        "Sturdy",
+        "Claws"
+      ],
+      "related": [
+        "animals_wolverine",
+        "animals_skunk",
+        "animals_raccoon"
+      ]
+    },
+    {
+      "id": "animals_gazelle",
+      "word": "Gazelle",
+      "difficulty": "medium",
+      "hints": [
+        "Grasslands",
+        "Alert",
+        "Speed"
+      ],
+      "related": [
+        "animals_deer",
+        "animals_wildebeest",
+        "animals_zebra"
+      ]
+    },
+    {
+      "id": "animals_sea_urchin",
+      "word": "Sea Urchin",
+      "difficulty": "medium",
+      "hints": [
+        "Tide pool",
+        "Protection",
+        "Slow-moving"
+      ],
+      "related": [
+        "animals_starfish",
+        "animals_sea_cucumber",
+        "animals_pufferfish"
+      ]
+    },
+    {
+      "id": "animals_wildebeest",
+      "word": "Wildebeest",
+      "difficulty": "medium",
+      "hints": [
+        "Grasslands",
+        "Migration",
+        "Herd"
+      ],
+      "related": [
+        "animals_bison",
+        "animals_gazelle",
+        "animals_zebra"
+      ]
+    },
+    {
+      "id": "animals_lemur",
+      "word": "Lemur",
+      "difficulty": "medium",
+      "hints": [
+        "Forest",
+        "Social",
+        "Climbing"
+      ],
+      "related": [
+        "animals_baboon",
+        "animals_chimpanzee"
+      ]
+    },
+    {
+      "id": "animals_ferret",
+      "word": "Ferret",
+      "difficulty": "medium",
+      "hints": [
+        "Curious",
+        "Flexible",
+        "Small predator"
+      ],
+      "related": [
+        "animals_mongoose",
+        "animals_otter",
+        "animals_meerkat"
+      ]
+    },
+    {
+      "id": "animals_narwhal",
+      "word": "Narwhal",
+      "difficulty": "medium",
+      "hints": [
+        "Cold waters",
+        "Social",
+        "Deep diving"
+      ],
+      "related": [
+        "animals_dolphin",
+        "animals_humpback_whale"
+      ]
+    },
+    {
+      "id": "animals_manatee",
+      "word": "Manatee",
+      "difficulty": "medium",
+      "hints": [
+        "Warm waters",
+        "Slow-moving",
+        "Plant eater"
+      ],
+      "related": [
+        "animals_walrus",
+        "animals_hippopotamus",
+        "animals_seal"
+      ]
+    },
+    {
+      "id": "animals_stingray",
+      "word": "Stingray",
+      "difficulty": "medium",
+      "hints": [
+        "Seafloor",
+        "Gliding",
+        "Camouflage"
+      ],
+      "related": [
+        "animals_shark",
+        "animals_cuttlefish"
+      ]
+    },
+    {
+      "id": "animals_swordfish",
+      "word": "Swordfish",
+      "difficulty": "medium",
+      "hints": [
+        "Open ocean",
+        "Swift",
+        "Predator"
+      ],
+      "related": [
+        "animals_barracuda",
+        "animals_shark"
+      ]
+    },
+    {
+      "id": "animals_pufferfish",
+      "word": "Pufferfish",
+      "difficulty": "medium",
+      "hints": [
+        "Defense",
+        "Aquatic",
+        "Compact"
+      ],
+      "related": [
+        "animals_clownfish",
+        "animals_sea_urchin",
+        "animals_goldfish"
+      ]
+    },
+    {
+      "id": "animals_eel",
+      "word": "Eel",
+      "difficulty": "medium",
+      "hints": [
+        "Aquatic",
+        "Elongated",
+        "Shelter"
+      ],
+      "related": [
+        "animals_snake",
+        "animals_barracuda"
+      ]
+    },
+    {
+      "id": "animals_anglerfish",
+      "word": "Anglerfish",
+      "difficulty": "medium",
+      "hints": [
+        "Deep water",
+        "Ambush",
+        "Predator"
+      ],
+      "related": [
+        "animals_barracuda",
+        "animals_shark"
+      ]
+    },
+    {
+      "id": "animals_barracuda",
+      "word": "Barracuda",
+      "difficulty": "medium",
+      "hints": [
+        "Marine",
+        "Speed",
+        "Predator"
+      ],
+      "related": [
+        "animals_swordfish",
+        "animals_shark",
+        "animals_eel"
+      ]
+    },
+    {
+      "id": "animals_axolotl",
+      "word": "Axolotl",
+      "difficulty": "medium",
+      "hints": [
+        "Freshwater",
+        "Regeneration",
+        "Moist skin"
+      ],
+      "related": [
+        "animals_salamander",
+        "animals_frog"
+      ]
+    },
+    {
+      "id": "animals_komodo_dragon",
+      "word": "Komodo Dragon",
+      "difficulty": "medium",
+      "hints": [
+        "Reptile",
+        "Powerful",
+        "Predator"
+      ],
+      "related": [
+        "animals_iguana",
+        "animals_crocodile",
+        "animals_gila_monster"
+      ]
+    },
+    {
+      "id": "animals_gecko",
+      "word": "Gecko",
+      "difficulty": "medium",
+      "hints": [
+        "Climbing",
+        "Small",
+        "Reptile"
+      ],
+      "related": [
+        "animals_chameleon",
+        "animals_iguana"
+      ]
+    },
+    {
+      "id": "animals_salamander",
+      "word": "Salamander",
+      "difficulty": "medium",
+      "hints": [
+        "Moisture",
+        "Shelter",
+        "Regeneration"
+      ],
+      "related": [
+        "animals_axolotl",
+        "animals_frog",
+        "animals_gecko"
+      ]
+    },
+    {
+      "id": "animals_toucan",
+      "word": "Toucan",
+      "difficulty": "medium",
+      "hints": [
+        "Tropical forest",
+        "Colorful",
+        "Fruit"
+      ],
+      "related": [
+        "animals_parrot",
+        "animals_woodpecker"
+      ]
+    },
+    {
+      "id": "animals_pelican",
+      "word": "Pelican",
+      "difficulty": "medium",
+      "hints": [
+        "Coastal",
+        "Fishing",
+        "Flock"
+      ],
+      "related": [
+        "animals_albatross",
+        "animals_flamingo",
+        "animals_puffin"
+      ]
+    },
+    {
+      "id": "animals_woodpecker",
+      "word": "Woodpecker",
+      "difficulty": "medium",
+      "hints": [
+        "Trees",
+        "Foraging",
+        "Climbing"
+      ],
+      "related": [
+        "animals_toucan",
+        "animals_parrot"
+      ]
+    },
+    {
+      "id": "animals_hummingbird",
+      "word": "Hummingbird",
+      "difficulty": "medium",
+      "hints": [
+        "Garden",
+        "Small",
+        "Agility"
+      ],
+      "related": [
+        "animals_bee",
+        "animals_butterfly"
+      ]
+    },
+    {
+      "id": "animals_dodo_bird",
+      "word": "Dodo Bird",
+      "difficulty": "medium",
+      "hints": [
+        "Old",
+        "Movie",
+        "Dumb"
+      ],
+      "related": [
+        "animals_chicken",
+        "animals_ostrich"
+      ]
+    },
+    {
+      "id": "animals_vulture",
+      "word": "Vulture",
+      "difficulty": "medium",
+      "hints": [
+        "Soaring",
+        "Sharp vision",
+        "Scavenging"
+      ],
+      "related": [
+        "animals_eagle",
+        "animals_albatross"
+      ]
+    },
+    {
+      "id": "animals_roadrunner",
+      "word": "Roadrunner",
+      "difficulty": "medium",
+      "hints": [
+        "Dry climate",
+        "Ground-dwelling",
+        "Speed"
+      ],
+      "related": [
+        "animals_ostrich",
+        "animals_cassowary"
+      ]
+    },
+    {
+      "id": "animals_praying_mantis",
+      "word": "Praying Mantis",
+      "difficulty": "medium",
+      "hints": [
+        "Ambush",
+        "Camouflage",
+        "Garden"
+      ],
+      "related": [
+        "animals_grasshopper",
+        "animals_spider",
+        "animals_dragonfly"
+      ]
+    },
+    {
+      "id": "animals_centipede",
+      "word": "Centipede",
+      "difficulty": "medium",
+      "hints": [
+        "Elongated",
+        "Shelter",
+        "Predator"
+      ],
+      "related": [
+        "animals_scorpion",
+        "animals_spider",
+        "animals_earthworm"
+      ]
+    },
+    {
+      "id": "animals_pangolin",
+      "word": "Pangolin",
+      "difficulty": "hard",
+      "hints": [
+        "Nocturnal",
+        "Protection",
+        "Insects"
+      ],
+      "related": [
+        "animals_armadillo",
+        "animals_anteater",
+        "animals_echidna"
+      ]
+    },
+    {
+      "id": "animals_quokka",
+      "word": "Quokka",
+      "difficulty": "hard",
+      "hints": [
+        "Small",
+        "Vegetation",
+        "Ground-dwelling"
+      ],
+      "related": [
+        "animals_wombat",
+        "animals_kangaroo"
+      ]
+    },
+    {
+      "id": "animals_echidna",
+      "word": "Echidna",
+      "difficulty": "hard",
+      "hints": [
+        "Ground-dwelling",
+        "Protection",
+        "Foraging"
+      ],
+      "related": [
+        "animals_hedgehog",
+        "animals_porcupine",
+        "animals_platypus"
+      ]
+    },
+    {
+      "id": "animals_cassowary",
+      "word": "Cassowary",
+      "difficulty": "hard",
+      "hints": [
+        "Forest",
+        "Ground-dwelling",
+        "Powerful legs"
+      ],
+      "related": [
+        "animals_ostrich",
+        "animals_roadrunner",
+        "animals_kiwi_bird"
+      ]
+    },
+    {
+      "id": "animals_mantis_shrimp",
+      "word": "Mantis Shrimp",
+      "difficulty": "hard",
+      "hints": [
+        "Marine",
+        "Predator",
+        "Hard exterior"
+      ],
+      "related": [
+        "animals_shrimp",
+        "animals_lobster",
+        "animals_crab"
+      ]
+    },
+    {
+      "id": "animals_mongoose",
+      "word": "Mongoose",
+      "difficulty": "hard",
+      "hints": [
+        "Agile",
+        "Ground-dwelling",
+        "Small predator"
+      ],
+      "related": [
+        "animals_meerkat",
+        "animals_ferret",
+        "animals_badger"
+      ]
+    },
+    {
+      "id": "animals_chinchilla",
+      "word": "Chinchilla",
+      "difficulty": "hard",
+      "hints": [
+        "Soft coat",
+        "Small",
+        "Rocky terrain"
+      ],
+      "related": [
+        "animals_guinea_pig",
+        "animals_hamster",
+        "animals_squirrel"
+      ]
+    },
+    {
+      "id": "animals_tapir",
+      "word": "Tapir",
+      "difficulty": "hard",
+      "hints": [
+        "Forest",
+        "Sturdy",
+        "Plant eater"
+      ],
+      "related": [
+        "animals_pig",
+        "animals_hippopotamus"
+      ]
+    },
+    {
+      "id": "animals_wolverine",
+      "word": "Wolverine",
+      "difficulty": "hard",
+      "hints": [
+        "Cold climate",
+        "Solitary",
+        "Powerful"
+      ],
+      "related": [
+        "animals_badger",
+        "animals_tasmanian_devil"
+      ]
+    },
+    {
+      "id": "animals_lynx",
+      "word": "Lynx",
+      "difficulty": "hard",
+      "hints": [
+        "Woodland",
+        "Stealth",
+        "Solitary"
+      ],
+      "related": [
+        "animals_leopard",
+        "animals_cat",
+        "animals_tiger"
+      ]
+    },
+    {
+      "id": "animals_cuttlefish",
+      "word": "Cuttlefish",
+      "difficulty": "hard",
+      "hints": [
+        "Marine",
+        "Camouflage",
+        "Flexible"
+      ],
+      "related": [
+        "animals_squid",
+        "animals_octopus"
+      ]
+    },
+    {
+      "id": "animals_sea_cucumber",
+      "word": "Sea Cucumber",
+      "difficulty": "hard",
+      "hints": [
+        "Ocean floor",
+        "Soft-bodied",
+        "Slow-moving"
+      ],
+      "related": [
+        "animals_starfish",
+        "animals_sea_urchin",
+        "animals_snail"
+      ]
+    },
+    {
+      "id": "animals_albatross",
+      "word": "Albatross",
+      "difficulty": "hard",
+      "hints": [
+        "Open ocean",
+        "Long journeys",
+        "Soaring"
+      ],
+      "related": [
+        "animals_pelican",
+        "animals_puffin"
+      ]
+    },
+    {
+      "id": "animals_kiwi_bird",
+      "word": "Kiwi Bird",
+      "difficulty": "hard",
+      "hints": [
+        "Ground-dwelling",
+        "Nocturnal",
+        "Foraging"
+      ],
+      "related": [
+        "animals_cassowary",
+        "animals_ostrich"
+      ]
+    },
+    {
+      "id": "animals_gila_monster",
+      "word": "Gila Monster",
+      "difficulty": "hard",
+      "hints": [
+        "Dry climate",
+        "Reptile",
+        "Slow-moving"
+      ],
+      "related": [
+        "animals_komodo_dragon",
+        "animals_iguana",
+        "animals_gecko"
+      ]
+    },
+    {
+      "id": "animals_cicada",
+      "word": "Cicada",
+      "difficulty": "hard",
+      "hints": [
+        "Warm weather",
+        "Trees",
+        "Seasonal"
+      ],
+      "related": [
+        "animals_grasshopper",
+        "animals_housefly"
+      ]
+    },
+    {
+      "id": "animals_tardigrade",
+      "word": "Tardigrade",
+      "difficulty": "hard",
+      "hints": [
+        "Moisture",
+        "Resilience",
+        "Invertebrate"
+      ],
+      "related": [
+        "animals_earthworm",
+        "animals_sea_cucumber"
+      ]
+    },
+    {
+      "id": "animals_termite",
+      "word": "Termite",
+      "difficulty": "hard",
+      "hints": [
+        "Colony",
+        "Small",
+        "Woodland"
+      ],
+      "related": [
+        "animals_ant",
+        "animals_bee"
+      ]
+    },
+    {
+      "id": "animals_musk_ox",
+      "word": "Musk Ox",
+      "difficulty": "hard",
+      "hints": [
+        "Cold climate",
+        "Herd",
+        "Thick coat"
+      ],
+      "related": [
+        "animals_bison",
+        "animals_sheep",
+        "animals_moose"
+      ]
+    },
+    {
+      "id": "animals_puffin",
+      "word": "Puffin",
+      "difficulty": "hard",
+      "hints": [
+        "Coastal",
+        "Colony",
+        "Fishing"
+      ],
+      "related": [
+        "animals_penguin",
+        "animals_albatross",
+        "animals_pelican"
+      ]
+    }
+  ]
+}

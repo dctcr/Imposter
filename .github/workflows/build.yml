@@ -1,0 +1,132 @@
+# PyInstaller one-folder builds per OS (spec §8.3, §16.5): build, self-test the built
+# artifact, record its size against the 150 MB budget (NFR-12) and upload it.
+#
+# Runs on version tags and on demand. It also runs when the packaging itself changes
+# (packaging/, this file, the dependencies), so a change that breaks a build is caught
+# before release. Tag pushes ignore the path filter.
+name: Build
+
+on:
+  push:
+    tags: ["v*"]
+    branches: ["**"]
+    paths:
+      - "packaging/**"
+      - ".github/workflows/build.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+  pull_request:
+    paths:
+      - "packaging/**"
+      - ".github/workflows/build.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: windows-x64
+          - os: macos-latest
+            label: macos-arm64
+          # The oldest supported runner, so the build runs on as many glibc versions as possible.
+          - os: ubuntu-22.04
+            label: linux-x64
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt runtime libraries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libfontconfig1 libdbus-1-3 \
+            libglib2.0-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+            libxcb-render-util0 libxcb-xkb1
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install the project and PyInstaller (locked)
+        run: uv sync --locked --group build
+
+      - name: Build
+        run: uv run pyinstaller packaging/imposter.spec --noconfirm --clean
+
+      - name: Locate the build
+        id: meta
+        shell: bash
+        run: |
+          version=$(uv run python -c "import imposter; print(imposter.__version__)")
+          case "${{ runner.os }}" in
+            macOS)   app="dist/ImposterGame.app"; exe="$app/Contents/MacOS/ImposterGame" ;;
+            Windows) app="dist/ImposterGame";     exe="$app/ImposterGame.exe" ;;
+            *)       app="dist/ImposterGame";     exe="$app/ImposterGame" ;;
+          esac
+          {
+            echo "version=$version"
+            echo "app=$app"
+            echo "exe=$exe"
+            echo "name=ImposterGame-$version-${{ matrix.label }}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Self-test the built app
+        if: runner.os != 'Windows'
+        run: '"${{ steps.meta.outputs.exe }}" --self-test'
+
+      # A windowed .exe detaches from the console, so wait for it and read its exit code.
+      - name: Self-test the built app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "${{ steps.meta.outputs.exe }}" -ArgumentList '--self-test' `
+            -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) { throw "self-test failed (exit code $($p.ExitCode))" }
+          Write-Output "self-test passed"
+
+      - name: Record the size (budget 150 MB)
+        shell: bash
+        run: |
+          kib=$(du -sk "${{ steps.meta.outputs.app }}" | cut -f1)
+          mib=$(( (kib + 1023) / 1024 ))
+          echo "${{ steps.meta.outputs.name }}: ${mib} MB installed" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$mib" -gt 150 ]; then
+            echo "::warning::${{ matrix.label }} build is ${mib} MB, over the 150 MB budget (NFR-12)"
+          fi
+
+      - name: Archive (Linux)
+        if: runner.os == 'Linux'
+        run: tar -C dist -czf "${{ steps.meta.outputs.name }}.tar.gz" ImposterGame
+
+      - name: Archive (macOS)
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/ImposterGame.app "${{ steps.meta.outputs.name }}.zip"
+
+      - name: Archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path dist\ImposterGame -DestinationPath "${{ steps.meta.outputs.name }}.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.name }}
+          path: ${{ steps.meta.outputs.name }}.*
+          if-no-files-found: error
+          retention-days: 30

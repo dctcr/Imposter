@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "imposter_rounds": [
+    {
+      "round_id": "0b8e5c2f7a9d4e1f8c3b6a5d4e3f2a1b",
+      "ended_at": "2026-12-15T21:04:11Z",
+      "mode": "classic",
+      "participants": [
+        "8f14e45fceea4c2aa1f3b6d2c0e9a7b1",
+        "c9f0f895fb98443b9d1b2e3a4c5d6e7f",
+        "45c48cce2e2d4fbdaa1afc51c7c6ad26"
+      ],
+      "imposters": ["8f14e45fceea4c2aa1f3b6d2c0e9a7b1"]
+    }
+  ],
+  "word_bags": {
+    "fruit": ["fruit_apple", "fruit_banana"],
+    "tools": ["tools_hammer"]
+  }
+}

@@ -1,0 +1,80 @@
+"""Issue codes produced by the core (roster, configuration, custom words).
+
+Content codes live in :mod:`imposter.content.codes`. The UI maps every code to a
+translatable message in one module. Parameters never carry secret values (S4) or player
+names (S5): only counts, limits and IDs.
+"""
+
+from __future__ import annotations
+
+# Players and roster (spec §15.1)
+NAME_EMPTY = "P01"
+"""Name is empty or has no visible character."""
+NAME_TOO_LONG = "P02"
+"""Name is longer than 20 characters. Params: limit."""
+NAME_CONTROL_CHARS = "P03"
+"""Name contains control characters."""
+NAME_TAKEN = "P04"
+"""Another player already has this name (case-insensitive)."""
+ROSTER_FULL = "P05"
+"""The roster already holds 50 players. Params: limit."""
+TOO_MANY_ACTIVE = "P06"
+"""Activating would exceed 20 active players (refused). Params: limit."""
+UNKNOWN_PLAYER = "P07"
+"""No player with this ID."""
+ADDED_SITTING_OUT = "P08"
+"""Added as sitting out because 20 players are already active. Params: limit."""
+UNDO_EXPIRED = "P09"
+"""The removal can no longer be undone."""
+
+# Game configuration (spec §15.2)
+TOO_FEW_PLAYERS = "G01"
+"""Fewer than 3 participants. Params: count, minimum, setter_excluded."""
+TOO_MANY_PLAYERS = "G02"
+"""More than 20 participants. Params: count, maximum."""
+IMPOSTER_COUNT_INVALID = "G03"
+"""Imposter count outside 1..max. Params: count, maximum, suggested (the quick fix)."""
+NO_DIFFICULTY = "G04"
+"""No difficulty level selected."""
+ABOVE_RECOMMENDATION = "G05"
+"""Imposter count above the recommendation (warning). Params: count, recommended."""
+HIDDEN_SHARED_WORD = "G06"
+"""Hidden mode with 2+ imposters: they share one word (warning). Params: count."""
+UNKNOWN_MODE = "G07"
+"""The configured mode does not exist."""
+NO_CATEGORY_ENABLED = "G08"
+"""No category is enabled (database rounds only)."""
+
+# Configuration compatibility with content (spec §10.3)
+CATEGORY_EMPTY = "C01"
+"""An enabled category has no eligible words; it is skipped. Params: category."""
+NO_ELIGIBLE_WORDS = "C02"
+"""No enabled category has eligible words (blocks database rounds)."""
+SMALL_POOL = "C03"
+"""An eligible pool has fewer than 10 words. Params: category, size."""
+
+# Custom words (spec §13.5)
+SETTER_MISSING = "W01"
+"""No word setter chosen."""
+SETTER_NOT_ACTIVE = "W02"
+"""The chosen setter is not an active player."""
+SECRET_MISSING = "W03"
+"""The secret word is missing or has no letters or digits."""
+SECRET_TOO_LONG = "W04"
+"""The secret word is too long. Params: limit."""
+HINT_CHOICE_MISSING = "W05"
+"""Classic with hints: enter a hint or choose "No hint"."""
+HINT_TOO_LONG = "W06"
+"""The hint is too long. Params: limit."""
+HINT_CONTAINS_WORD = "W07"
+"""The hint contains the secret word."""
+ALTERNATE_MISSING = "W08"
+"""Hidden mode: the alternate word is missing or has no letters or digits."""
+ALTERNATE_TOO_LONG = "W09"
+"""The alternate word is too long. Params: limit."""
+ALTERNATE_EQUALS_SECRET = "W10"
+"""The alternate word is the same as the secret word."""
+LABEL_TOO_LONG = "W11"
+"""The category label is too long. Params: limit."""
+HINT_SHARES_WORD = "W12"
+"""The hint shares a word stem with the secret word, e.g. "Grass" for *Grasshopper* (warning)."""

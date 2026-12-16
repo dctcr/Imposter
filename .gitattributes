@@ -1,0 +1,11 @@
+# Normalize line endings; content and data files are LF everywhere (spec §10.2).
+* text=auto eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.ttf binary
+*.otf binary
+*.png binary
+*.ico binary
+*.icns binary
+uv.lock text eol=lf linguist-generated=true

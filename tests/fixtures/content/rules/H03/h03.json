@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "h03",
+  "name": "H03 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "h03_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "h03_beta"
+      ]
+    },
+    {
+      "id": "h03_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "h03_alpha"
+      ]
+    },
+    {
+      "id": "h03_gamma",
+      "word": "Gamma",
+      "difficulty": "hard",
+      "hints": [
+        "Gamma",
+        "Third",
+        "Rays"
+      ],
+      "related": [
+        "h03_alpha"
+      ]
+    }
+  ]
+}

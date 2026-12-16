@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "id": "f04",
+  "name": "F04 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "f04_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "f04_beta"
+      ]
+    },
+    {
+      "id": "f04_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "f04_alpha"
+      ]
+    }
+  ]
+}

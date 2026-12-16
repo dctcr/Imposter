@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "e09",
+  "name": "E09 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "e09_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "e09_beta"
+      ]
+    },
+    {
+      "id": "e09_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "e09_alpha"
+      ]
+    },
+    {
+      "id": "e09_gamma",
+      "word": "Gamma",
+      "difficulty": "hard",
+      "hints": [
+        "Third",
+        "Rays"
+      ],
+      "related": [
+        "e09_alpha"
+      ],
+      "aliases": "Third Letter"
+    }
+  ]
+}

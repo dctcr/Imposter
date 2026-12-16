@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "f10",
+  "name": "F10 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "f10_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "f10_beta"
+      ]
+    },
+    {
+      "id": "f10_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "f10_alpha"
+      ]
+    }
+  ],
+  "author": "Someone"
+}

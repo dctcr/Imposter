@@ -1,0 +1,2242 @@
+{
+  "schema_version": 1,
+  "id": "food",
+  "name": "Food",
+  "language": "en",
+  "words": [
+    {
+      "id": "food_apple",
+      "word": "Apple",
+      "difficulty": "easy",
+      "hints": [
+        "Orchard",
+        "Crisp",
+        "Lunchbox"
+      ],
+      "related": [
+        "food_pear",
+        "food_peach",
+        "food_plum"
+      ]
+    },
+    {
+      "id": "food_banana",
+      "word": "Banana",
+      "difficulty": "easy",
+      "hints": [
+        "Tropical",
+        "Soft",
+        "Snack"
+      ],
+      "related": [
+        "food_mango",
+        "food_papaya",
+        "food_kiwi"
+      ]
+    },
+    {
+      "id": "food_orange",
+      "word": "Orange",
+      "difficulty": "easy",
+      "hints": [
+        "Juicy",
+        "Breakfast",
+        "Segmented"
+      ],
+      "related": [
+        "food_grapefruit",
+        "food_lemon",
+        "food_lime"
+      ]
+    },
+    {
+      "id": "food_strawberry",
+      "word": "Strawberry",
+      "difficulty": "easy",
+      "hints": [
+        "Seasonal",
+        "Dessert",
+        "Sweet-tart"
+      ],
+      "related": [
+        "food_raspberry",
+        "food_blackberry",
+        "food_blueberry"
+      ]
+    },
+    {
+      "id": "food_blueberry",
+      "word": "Blueberry",
+      "difficulty": "easy",
+      "hints": [
+        "Small",
+        "Baking",
+        "Juicy"
+      ],
+      "related": [
+        "food_blackberry",
+        "food_raspberry",
+        "food_grape"
+      ]
+    },
+    {
+      "id": "food_raspberry",
+      "word": "Raspberry",
+      "difficulty": "easy",
+      "hints": [
+        "Delicate",
+        "Tart",
+        "Dessert"
+      ],
+      "related": [
+        "food_blackberry",
+        "food_strawberry",
+        "food_blueberry"
+      ]
+    },
+    {
+      "id": "food_blackberry",
+      "word": "Blackberry",
+      "difficulty": "easy",
+      "hints": [
+        "Wild",
+        "Juicy",
+        "Delicate"
+      ],
+      "related": [
+        "food_raspberry",
+        "food_blueberry",
+        "food_strawberry"
+      ]
+    },
+    {
+      "id": "food_grape",
+      "word": "Grape",
+      "difficulty": "easy",
+      "hints": [
+        "Clustered",
+        "Juicy",
+        "Snack"
+      ],
+      "related": [
+        "food_blueberry",
+        "food_cherry",
+        "food_lychee"
+      ]
+    },
+    {
+      "id": "food_watermelon",
+      "word": "Watermelon",
+      "difficulty": "easy",
+      "hints": [
+        "Refreshing",
+        "Summer",
+        "Juicy"
+      ],
+      "related": [
+        "food_cantaloupe",
+        "food_pineapple",
+        "food_papaya"
+      ]
+    },
+    {
+      "id": "food_pineapple",
+      "word": "Pineapple",
+      "difficulty": "easy",
+      "hints": [
+        "Tropical",
+        "Tangy",
+        "Firm"
+      ],
+      "related": [
+        "food_mango",
+        "food_guava",
+        "food_papaya"
+      ]
+    },
+    {
+      "id": "food_mango",
+      "word": "Mango",
+      "difficulty": "easy",
+      "hints": [
+        "Tropical",
+        "Juicy",
+        "Smooth"
+      ],
+      "related": [
+        "food_papaya",
+        "food_peach",
+        "food_pineapple"
+      ]
+    },
+    {
+      "id": "food_peach",
+      "word": "Peach",
+      "difficulty": "easy",
+      "hints": [
+        "Orchard",
+        "Juicy",
+        "Summer"
+      ],
+      "related": [
+        "food_nectarine",
+        "food_apricot",
+        "food_plum"
+      ]
+    },
+    {
+      "id": "food_pear",
+      "word": "Pear",
+      "difficulty": "easy",
+      "hints": [
+        "Orchard",
+        "Mild",
+        "Juicy"
+      ],
+      "related": [
+        "food_apple",
+        "food_peach",
+        "food_plum"
+      ]
+    },
+    {
+      "id": "food_cherry",
+      "word": "Cherry",
+      "difficulty": "easy",
+      "hints": [
+        "Small",
+        "Seasonal",
+        "Sweet-tart"
+      ],
+      "related": [
+        "food_grape",
+        "food_plum",
+        "food_blueberry"
+      ]
+    },
+    {
+      "id": "food_lemon",
+      "word": "Lemon",
+      "difficulty": "easy",
+      "hints": [
+        "Tangy",
+        "Seasoning",
+        "Refreshing"
+      ],
+      "related": [
+        "food_lime",
+        "food_grapefruit",
+        "food_orange"
+      ]
+    },
+    {
+      "id": "food_lime",
+      "word": "Lime",
+      "difficulty": "easy",
+      "hints": [
+        "Tangy",
+        "Fresh",
+        "Garnish"
+      ],
+      "related": [
+        "food_lemon",
+        "food_grapefruit",
+        "food_orange"
+      ]
+    },
+    {
+      "id": "food_kiwi",
+      "word": "Kiwi",
+      "difficulty": "easy",
+      "hints": [
+        "Tangy",
+        "Juicy",
+        "Small"
+      ],
+      "related": [
+        "food_guava",
+        "food_passion_fruit",
+        "food_dragon_fruit"
+      ]
+    },
+    {
+      "id": "food_coconut",
+      "word": "Coconut",
+      "difficulty": "easy",
+      "hints": [
+        "Tropical",
+        "Firm",
+        "Creamy"
+      ],
+      "related": [
+        "food_durian",
+        "food_jackfruit"
+      ]
+    },
+    {
+      "id": "food_plum",
+      "word": "Plum",
+      "difficulty": "easy",
+      "hints": [
+        "Orchard",
+        "Juicy",
+        "Smooth"
+      ],
+      "related": [
+        "food_peach",
+        "food_nectarine",
+        "food_apricot"
+      ]
+    },
+    {
+      "id": "food_pomegranate",
+      "word": "Pomegranate",
+      "difficulty": "easy",
+      "hints": [
+        "Juicy",
+        "Tart",
+        "Textured"
+      ],
+      "related": [
+        "food_passion_fruit",
+        "food_grape"
+      ]
+    },
+    {
+      "id": "food_avocado",
+      "word": "Avocado",
+      "difficulty": "easy",
+      "hints": [
+        "Creamy",
+        "Mild",
+        "Savory"
+      ],
+      "related": [
+        "food_hummus",
+        "food_tofu",
+        "food_cucumber"
+      ]
+    },
+    {
+      "id": "food_tomato",
+      "word": "Tomato",
+      "difficulty": "easy",
+      "hints": [
+        "Juicy",
+        "Fresh",
+        "Versatile"
+      ],
+      "related": [
+        "food_bell_pepper",
+        "food_cucumber",
+        "food_eggplant"
+      ]
+    },
+    {
+      "id": "food_potato",
+      "word": "Potato",
+      "difficulty": "easy",
+      "hints": [
+        "Earthy",
+        "Filling",
+        "Versatile"
+      ],
+      "related": [
+        "food_sweet_potato",
+        "food_turnip",
+        "food_mashed_potatoes"
+      ]
+    },
+    {
+      "id": "food_carrot",
+      "word": "Carrot",
+      "difficulty": "easy",
+      "hints": [
+        "Crunchy",
+        "Earthy",
+        "Sweet"
+      ],
+      "related": [
+        "food_radish",
+        "food_turnip",
+        "food_celery"
+      ]
+    },
+    {
+      "id": "food_broccoli",
+      "word": "Broccoli",
+      "difficulty": "easy",
+      "hints": [
+        "Green",
+        "Steamed",
+        "Textured"
+      ],
+      "related": [
+        "food_cauliflower",
+        "food_brussels_sprouts",
+        "food_asparagus"
+      ]
+    },
+    {
+      "id": "food_cauliflower",
+      "word": "Cauliflower",
+      "difficulty": "easy",
+      "hints": [
+        "Mild",
+        "Steamed",
+        "Textured"
+      ],
+      "related": [
+        "food_broccoli",
+        "food_cabbage",
+        "food_brussels_sprouts"
+      ]
+    },
+    {
+      "id": "food_lettuce",
+      "word": "Lettuce",
+      "difficulty": "easy",
+      "hints": [
+        "Fresh",
+        "Leafy",
+        "Crisp"
+      ],
+      "related": [
+        "food_spinach",
+        "food_cabbage",
+        "food_bok_choy"
+      ]
+    },
+    {
+      "id": "food_spinach",
+      "word": "Spinach",
+      "difficulty": "easy",
+      "hints": [
+        "Leafy",
+        "Tender",
+        "Savory"
+      ],
+      "related": [
+        "food_lettuce",
+        "food_bok_choy",
+        "food_cabbage"
+      ]
+    },
+    {
+      "id": "food_cucumber",
+      "word": "Cucumber",
+      "difficulty": "easy",
+      "hints": [
+        "Refreshing",
+        "Crisp",
+        "Mild"
+      ],
+      "related": [
+        "food_zucchini",
+        "food_pickles",
+        "food_celery"
+      ]
+    },
+    {
+      "id": "food_onion",
+      "word": "Onion",
+      "difficulty": "easy",
+      "hints": [
+        "Aromatic",
+        "Savory",
+        "Layered"
+      ],
+      "related": [
+        "food_garlic",
+        "food_cabbage",
+        "food_radish"
+      ]
+    },
+    {
+      "id": "food_garlic",
+      "word": "Garlic",
+      "difficulty": "easy",
+      "hints": [
+        "Aromatic",
+        "Pungent",
+        "Seasoning"
+      ],
+      "related": [
+        "food_onion",
+        "food_radish"
+      ]
+    },
+    {
+      "id": "food_corn",
+      "word": "Corn",
+      "difficulty": "easy",
+      "hints": [
+        "Sweet",
+        "Summer",
+        "Versatile"
+      ],
+      "related": [
+        "food_peas",
+        "food_green_beans",
+        "food_popcorn"
+      ]
+    },
+    {
+      "id": "food_celery",
+      "word": "Celery",
+      "difficulty": "easy",
+      "hints": [
+        "Crunchy",
+        "Fresh",
+        "Mild"
+      ],
+      "related": [
+        "food_cucumber",
+        "food_asparagus",
+        "food_green_beans"
+      ]
+    },
+    {
+      "id": "food_cabbage",
+      "word": "Cabbage",
+      "difficulty": "easy",
+      "hints": [
+        "Layered",
+        "Crunchy",
+        "Versatile"
+      ],
+      "related": [
+        "food_lettuce",
+        "food_brussels_sprouts",
+        "food_bok_choy"
+      ]
+    },
+    {
+      "id": "food_bell_pepper",
+      "word": "Bell Pepper",
+      "difficulty": "easy",
+      "hints": [
+        "Crunchy",
+        "Colorful",
+        "Savory"
+      ],
+      "related": [
+        "food_tomato",
+        "food_cucumber",
+        "food_zucchini"
+      ]
+    },
+    {
+      "id": "food_pumpkin",
+      "word": "Pumpkin",
+      "difficulty": "easy",
+      "hints": [
+        "Seasonal",
+        "Hearty",
+        "Roasted"
+      ],
+      "related": [
+        "food_sweet_potato",
+        "food_zucchini",
+        "food_cantaloupe"
+      ]
+    },
+    {
+      "id": "food_sweet_potato",
+      "word": "Sweet Potato",
+      "difficulty": "easy",
+      "hints": [
+        "Earthy",
+        "Orange",
+        "Filling"
+      ],
+      "related": [
+        "food_potato",
+        "food_pumpkin",
+        "food_carrot"
+      ]
+    },
+    {
+      "id": "food_green_beans",
+      "word": "Green Beans",
+      "difficulty": "easy",
+      "hints": [
+        "Tender",
+        "Steamed",
+        "Garden"
+      ],
+      "related": [
+        "food_peas",
+        "food_asparagus",
+        "food_celery"
+      ]
+    },
+    {
+      "id": "food_peas",
+      "word": "Peas",
+      "difficulty": "easy",
+      "hints": [
+        "Small",
+        "Tender",
+        "Sweet"
+      ],
+      "related": [
+        "food_green_beans",
+        "food_corn",
+        "food_chickpeas"
+      ]
+    },
+    {
+      "id": "food_mushroom",
+      "word": "Mushroom",
+      "difficulty": "easy",
+      "hints": [
+        "Earthy",
+        "Tender",
+        "Savory"
+      ],
+      "related": [
+        "food_eggplant",
+        "food_tofu",
+        "food_zucchini"
+      ]
+    },
+    {
+      "id": "food_pork_chop",
+      "word": "Pork Chop",
+      "difficulty": "easy",
+      "hints": [
+        "Savory",
+        "Grilled",
+        "Juicy"
+      ],
+      "related": [
+        "food_steak",
+        "food_ham",
+        "food_sausage"
+      ]
+    },
+    {
+      "id": "food_steak",
+      "word": "Steak",
+      "difficulty": "easy",
+      "hints": [
+        "Rich",
+        "Grilled",
+        "Tender"
+      ],
+      "related": [
+        "food_pork_chop",
+        "food_meatloaf",
+        "food_hamburger"
+      ]
+    },
+    {
+      "id": "food_bacon",
+      "word": "Bacon",
+      "difficulty": "easy",
+      "hints": [
+        "Salty",
+        "Savory",
+        "Breakfast"
+      ],
+      "related": [
+        "food_ham",
+        "food_prosciutto",
+        "food_sausage"
+      ]
+    },
+    {
+      "id": "food_sausage",
+      "word": "Sausage",
+      "difficulty": "easy",
+      "hints": [
+        "Seasoned",
+        "Savory",
+        "Breakfast"
+      ],
+      "related": [
+        "food_hot_dog",
+        "food_bacon",
+        "food_meatballs"
+      ]
+    },
+    {
+      "id": "food_ham",
+      "word": "Ham",
+      "difficulty": "easy",
+      "hints": [
+        "Salty",
+        "Savory",
+        "Sliced"
+      ],
+      "related": [
+        "food_turkey",
+        "food_prosciutto",
+        "food_bacon"
+      ]
+    },
+    {
+      "id": "food_turkey",
+      "word": "Turkey",
+      "difficulty": "easy",
+      "hints": [
+        "Roasted",
+        "Holiday",
+        "Lean"
+      ],
+      "related": [
+        "food_ham",
+        "food_fried_chicken",
+        "food_pork_chop"
+      ]
+    },
+    {
+      "id": "food_salmon",
+      "word": "Salmon",
+      "difficulty": "easy",
+      "hints": [
+        "Rich",
+        "Tender",
+        "Grilled"
+      ],
+      "related": [
+        "food_tuna",
+        "food_shrimp",
+        "food_sushi"
+      ]
+    },
+    {
+      "id": "food_tuna",
+      "word": "Tuna",
+      "difficulty": "easy",
+      "hints": [
+        "Lean",
+        "Flaky",
+        "Versatile"
+      ],
+      "related": [
+        "food_salmon",
+        "food_sushi",
+        "food_shrimp"
+      ]
+    },
+    {
+      "id": "food_shrimp",
+      "word": "Shrimp",
+      "difficulty": "easy",
+      "hints": [
+        "Tender",
+        "Savory",
+        "Seafood"
+      ],
+      "related": [
+        "food_lobster",
+        "food_crab",
+        "food_calamari"
+      ]
+    },
+    {
+      "id": "food_lobster",
+      "word": "Lobster",
+      "difficulty": "easy",
+      "hints": [
+        "Rich",
+        "Tender",
+        "Special occasion"
+      ],
+      "related": [
+        "food_crab",
+        "food_shrimp",
+        "food_oyster"
+      ]
+    },
+    {
+      "id": "food_crab",
+      "word": "Crab",
+      "difficulty": "easy",
+      "hints": [
+        "Delicate",
+        "Savory",
+        "Seafood"
+      ],
+      "related": [
+        "food_lobster",
+        "food_shrimp",
+        "food_oyster"
+      ]
+    },
+    {
+      "id": "food_egg",
+      "word": "Egg",
+      "difficulty": "easy",
+      "hints": [
+        "Breakfast",
+        "Protein",
+        "Versatile"
+      ],
+      "related": [
+        "food_tofu",
+        "food_cheese"
+      ]
+    },
+    {
+      "id": "food_cheese",
+      "word": "Cheese",
+      "difficulty": "easy",
+      "hints": [
+        "Rich",
+        "Savory",
+        "Melting"
+      ],
+      "related": [
+        "food_butter",
+        "food_yogurt",
+        "food_tofu"
+      ]
+    },
+    {
+      "id": "food_butter",
+      "word": "Butter",
+      "difficulty": "easy",
+      "hints": [
+        "Rich",
+        "Smooth",
+        "Baking"
+      ],
+      "related": [
+        "food_peanut_butter",
+        "food_cheese",
+        "food_yogurt"
+      ]
+    },
+    {
+      "id": "food_yogurt",
+      "word": "Yogurt",
+      "difficulty": "easy",
+      "hints": [
+        "Creamy",
+        "Tangy",
+        "Breakfast"
+      ],
+      "related": [
+        "food_ice_cream",
+        "food_cheese",
+        "food_oatmeal"
+      ]
+    },
+    {
+      "id": "food_bread",
+      "word": "Bread",
+      "difficulty": "easy",
+      "hints": [
+        "Baked",
+        "Soft",
+        "Staple"
+      ],
+      "related": [
+        "food_bagel",
+        "food_croissant",
+        "food_crackers"
+      ]
+    },
+    {
+      "id": "food_rice",
+      "word": "Rice",
+      "difficulty": "easy",
+      "hints": [
+        "Staple",
+        "Mild",
+        "Filling"
+      ],
+      "related": [
+        "food_quinoa",
+        "food_couscous",
+        "food_risotto"
+      ]
+    },
+    {
+      "id": "food_pickles",
+      "word": "Pickles",
+      "difficulty": "easy",
+      "hints": [
+        "Tangy",
+        "Crunchy",
+        "Preserved"
+      ],
+      "related": [
+        "food_cucumber",
+        "food_sauerkraut",
+        "food_kimchi"
+      ]
+    },
+    {
+      "id": "food_oatmeal",
+      "word": "Oatmeal",
+      "difficulty": "easy",
+      "hints": [
+        "Warm",
+        "Filling",
+        "Breakfast"
+      ],
+      "related": [
+        "food_cereal",
+        "food_rice",
+        "food_quinoa"
+      ]
+    },
+    {
+      "id": "food_cereal",
+      "word": "Cereal",
+      "difficulty": "easy",
+      "hints": [
+        "Breakfast",
+        "Crunchy",
+        "Bowl"
+      ],
+      "related": [
+        "food_oatmeal",
+        "food_popcorn"
+      ]
+    },
+    {
+      "id": "food_peanut_butter",
+      "word": "Peanut Butter",
+      "difficulty": "easy",
+      "hints": [
+        "Smooth",
+        "Rich",
+        "Spread"
+      ],
+      "related": [
+        "food_jam",
+        "food_butter",
+        "food_hummus"
+      ]
+    },
+    {
+      "id": "food_honey",
+      "word": "Honey",
+      "difficulty": "easy",
+      "hints": [
+        "Sweet",
+        "Golden",
+        "Sticky"
+      ],
+      "related": [
+        "food_jam",
+        "food_peanut_butter"
+      ]
+    },
+    {
+      "id": "food_jam",
+      "word": "Jam",
+      "difficulty": "easy",
+      "hints": [
+        "Sweet",
+        "Spread",
+        "Preserved"
+      ],
+      "related": [
+        "food_honey",
+        "food_peanut_butter"
+      ]
+    },
+    {
+      "id": "food_chocolate",
+      "word": "Chocolate",
+      "difficulty": "easy",
+      "hints": [
+        "Rich",
+        "Sweet",
+        "Treat"
+      ],
+      "related": [
+        "food_brownie",
+        "food_chocolate_cake",
+        "food_cookie"
+      ]
+    },
+    {
+      "id": "food_popcorn",
+      "word": "Popcorn",
+      "difficulty": "easy",
+      "hints": [
+        "Light",
+        "Crunchy",
+        "Snack"
+      ],
+      "related": [
+        "food_potato_chips",
+        "food_pretzel",
+        "food_crackers"
+      ]
+    },
+    {
+      "id": "food_pretzel",
+      "word": "Pretzel",
+      "difficulty": "easy",
+      "hints": [
+        "Salty",
+        "Baked",
+        "Snack"
+      ],
+      "related": [
+        "food_crackers",
+        "food_bagel",
+        "food_potato_chips"
+      ]
+    },
+    {
+      "id": "food_crackers",
+      "word": "Crackers",
+      "difficulty": "easy",
+      "hints": [
+        "Crisp",
+        "Dry",
+        "Snack"
+      ],
+      "related": [
+        "food_pretzel",
+        "food_potato_chips",
+        "food_bread"
+      ]
+    },
+    {
+      "id": "food_potato_chips",
+      "word": "Potato Chips",
+      "difficulty": "easy",
+      "hints": [
+        "Salty",
+        "Crunchy",
+        "Snack"
+      ],
+      "related": [
+        "food_french_fries",
+        "food_crackers",
+        "food_popcorn"
+      ]
+    },
+    {
+      "id": "food_french_fries",
+      "word": "French Fries",
+      "difficulty": "easy",
+      "hints": [
+        "Salty",
+        "Golden",
+        "Side dish"
+      ],
+      "related": [
+        "food_potato_chips",
+        "food_mashed_potatoes",
+        "food_chicken_nuggets"
+      ]
+    },
+    {
+      "id": "food_pizza",
+      "word": "Pizza",
+      "difficulty": "easy",
+      "hints": [
+        "Savory",
+        "Baked",
+        "Sharing"
+      ],
+      "related": [
+        "food_quesadilla",
+        "food_grilled_cheese",
+        "food_lasagna"
+      ]
+    },
+    {
+      "id": "food_hamburger",
+      "word": "Hamburger",
+      "difficulty": "easy",
+      "hints": [
+        "Savory",
+        "Juicy",
+        "Fast food"
+      ],
+      "related": [
+        "food_hot_dog",
+        "food_meatloaf",
+        "food_grilled_cheese"
+      ]
+    },
+    {
+      "id": "food_hot_dog",
+      "word": "Hot Dog",
+      "difficulty": "easy",
+      "hints": [
+        "Savory",
+        "Handheld",
+        "Cookout"
+      ],
+      "related": [
+        "food_sausage",
+        "food_hamburger",
+        "food_burrito"
+      ]
+    },
+    {
+      "id": "food_meatloaf",
+      "word": "Meatloaf",
+      "difficulty": "easy",
+      "hints": [
+        "Hearty",
+        "Seasoned",
+        "Homestyle"
+      ],
+      "related": [
+        "food_meatballs",
+        "food_hamburger",
+        "food_steak"
+      ]
+    },
+    {
+      "id": "food_grilled_cheese",
+      "word": "Grilled Cheese",
+      "difficulty": "easy",
+      "hints": [
+        "Golden",
+        "Warm",
+        "Comfort food"
+      ],
+      "related": [
+        "food_quesadilla",
+        "food_hamburger",
+        "food_pizza"
+      ]
+    },
+    {
+      "id": "food_taco",
+      "word": "Taco",
+      "difficulty": "easy",
+      "hints": [
+        "Handheld",
+        "Savory",
+        "Toppings"
+      ],
+      "related": [
+        "food_burrito",
+        "food_quesadilla",
+        "food_nachos"
+      ]
+    },
+    {
+      "id": "food_burrito",
+      "word": "Burrito",
+      "difficulty": "easy",
+      "hints": [
+        "Handheld",
+        "Filling",
+        "Savory"
+      ],
+      "related": [
+        "food_taco",
+        "food_quesadilla",
+        "food_spring_rolls"
+      ]
+    },
+    {
+      "id": "food_quesadilla",
+      "word": "Quesadilla",
+      "difficulty": "easy",
+      "hints": [
+        "Golden",
+        "Savory",
+        "Handheld"
+      ],
+      "related": [
+        "food_grilled_cheese",
+        "food_taco",
+        "food_burrito"
+      ]
+    },
+    {
+      "id": "food_nachos",
+      "word": "Nachos",
+      "difficulty": "easy",
+      "hints": [
+        "Crunchy",
+        "Savory",
+        "Sharing"
+      ],
+      "related": [
+        "food_taco",
+        "food_potato_chips",
+        "food_quesadilla"
+      ]
+    },
+    {
+      "id": "food_spaghetti",
+      "word": "Spaghetti",
+      "difficulty": "easy",
+      "hints": [
+        "Filling",
+        "Saucy",
+        "Dinner"
+      ],
+      "related": [
+        "food_ramen",
+        "food_lasagna",
+        "food_mac_and_cheese"
+      ]
+    },
+    {
+      "id": "food_lasagna",
+      "word": "Lasagna",
+      "difficulty": "easy",
+      "hints": [
+        "Layered",
+        "Hearty",
+        "Baked"
+      ],
+      "related": [
+        "food_spaghetti",
+        "food_mac_and_cheese",
+        "food_pizza"
+      ]
+    },
+    {
+      "id": "food_mac_and_cheese",
+      "word": "Mac and Cheese",
+      "difficulty": "easy",
+      "hints": [
+        "Creamy",
+        "Filling",
+        "Comfort food"
+      ],
+      "related": [
+        "food_lasagna",
+        "food_spaghetti",
+        "food_mashed_potatoes"
+      ]
+    },
+    {
+      "id": "food_meatballs",
+      "word": "Meatballs",
+      "difficulty": "easy",
+      "hints": [
+        "Seasoned",
+        "Savory",
+        "Bite-sized"
+      ],
+      "related": [
+        "food_meatloaf",
+        "food_sausage",
+        "food_falafel"
+      ]
+    },
+    {
+      "id": "food_chicken_nuggets",
+      "word": "Chicken Nuggets",
+      "difficulty": "easy",
+      "hints": [
+        "Golden",
+        "Bite-sized",
+        "Fast food"
+      ],
+      "related": [
+        "food_fried_chicken",
+        "food_french_fries",
+        "food_falafel"
+      ]
+    },
+    {
+      "id": "food_fried_chicken",
+      "word": "Fried Chicken",
+      "difficulty": "easy",
+      "hints": [
+        "Crispy",
+        "Savory",
+        "Golden"
+      ],
+      "related": [
+        "food_chicken_nuggets",
+        "food_turkey",
+        "food_calamari"
+      ]
+    },
+    {
+      "id": "food_mashed_potatoes",
+      "word": "Mashed Potatoes",
+      "difficulty": "easy",
+      "hints": [
+        "Soft",
+        "Creamy",
+        "Side dish"
+      ],
+      "related": [
+        "food_potato",
+        "food_sweet_potato",
+        "food_mac_and_cheese"
+      ]
+    },
+    {
+      "id": "food_pancakes",
+      "word": "Pancakes",
+      "difficulty": "easy",
+      "hints": [
+        "Breakfast",
+        "Soft",
+        "Stacked"
+      ],
+      "related": [
+        "food_waffles",
+        "food_french_toast"
+      ]
+    },
+    {
+      "id": "food_waffles",
+      "word": "Waffles",
+      "difficulty": "easy",
+      "hints": [
+        "Breakfast",
+        "Golden",
+        "Sweet"
+      ],
+      "related": [
+        "food_pancakes",
+        "food_french_toast"
+      ]
+    },
+    {
+      "id": "food_french_toast",
+      "word": "French Toast",
+      "difficulty": "easy",
+      "hints": [
+        "Breakfast",
+        "Golden",
+        "Soft"
+      ],
+      "related": [
+        "food_pancakes",
+        "food_waffles",
+        "food_bread"
+      ]
+    },
+    {
+      "id": "food_bagel",
+      "word": "Bagel",
+      "difficulty": "easy",
+      "hints": [
+        "Chewy",
+        "Baked",
+        "Breakfast"
+      ],
+      "related": [
+        "food_pretzel",
+        "food_bread",
+        "food_donut"
+      ]
+    },
+    {
+      "id": "food_muffin",
+      "word": "Muffin",
+      "difficulty": "easy",
+      "hints": [
+        "Baked",
+        "Soft",
+        "Individual portion"
+      ],
+      "related": [
+        "food_cupcake",
+        "food_donut"
+      ]
+    },
+    {
+      "id": "food_donut",
+      "word": "Donut",
+      "difficulty": "easy",
+      "hints": [
+        "Sweet",
+        "Soft",
+        "Treat"
+      ],
+      "related": [
+        "food_muffin",
+        "food_churros",
+        "food_bagel"
+      ]
+    },
+    {
+      "id": "food_cookie",
+      "word": "Cookie",
+      "difficulty": "easy",
+      "hints": [
+        "Sweet",
+        "Baked",
+        "Small"
+      ],
+      "related": [
+        "food_brownie",
+        "food_crackers",
+        "food_cupcake"
+      ]
+    },
+    {
+      "id": "food_brownie",
+      "word": "Brownie",
+      "difficulty": "easy",
+      "hints": [
+        "Rich",
+        "Baked",
+        "Dense"
+      ],
+      "related": [
+        "food_chocolate_cake",
+        "food_cookie",
+        "food_chocolate"
+      ]
+    },
+    {
+      "id": "food_cupcake",
+      "word": "Cupcake",
+      "difficulty": "easy",
+      "hints": [
+        "Sweet",
+        "Soft",
+        "Individual portion"
+      ],
+      "related": [
+        "food_muffin",
+        "food_chocolate_cake",
+        "food_donut"
+      ]
+    },
+    {
+      "id": "food_ice_cream",
+      "word": "Ice Cream",
+      "difficulty": "easy",
+      "hints": [
+        "Scoop",
+        "Cold",
+        "Sweet"
+      ],
+      "related": [
+        "food_yogurt",
+        "food_mochi",
+        "food_cheesecake"
+      ]
+    },
+    {
+      "id": "food_cheesecake",
+      "word": "Cheesecake",
+      "difficulty": "easy",
+      "hints": [
+        "Rich",
+        "Creamy",
+        "Dessert"
+      ],
+      "related": [
+        "food_tiramisu",
+        "food_chocolate_cake",
+        "food_apple_pie"
+      ]
+    },
+    {
+      "id": "food_chocolate_cake",
+      "word": "Chocolate Cake",
+      "difficulty": "easy",
+      "hints": [
+        "Rich",
+        "Soft",
+        "Celebration"
+      ],
+      "related": [
+        "food_brownie",
+        "food_cupcake",
+        "food_cheesecake"
+      ]
+    },
+    {
+      "id": "food_apple_pie",
+      "word": "Apple Pie",
+      "difficulty": "easy",
+      "hints": [
+        "Baked",
+        "Sweet",
+        "Comfort food"
+      ],
+      "related": [
+        "food_cheesecake",
+        "food_baklava",
+        "food_chocolate_cake"
+      ]
+    },
+    {
+      "id": "food_dragon_fruit",
+      "word": "Dragon Fruit",
+      "difficulty": "medium",
+      "hints": [
+        "Tropical",
+        "Colorful",
+        "Mild"
+      ],
+      "related": [
+        "food_kiwi",
+        "food_passion_fruit",
+        "food_guava"
+      ]
+    },
+    {
+      "id": "food_passion_fruit",
+      "word": "Passion Fruit",
+      "difficulty": "medium",
+      "hints": [
+        "Tropical",
+        "Tangy",
+        "Aromatic"
+      ],
+      "related": [
+        "food_pomegranate",
+        "food_guava",
+        "food_kiwi"
+      ]
+    },
+    {
+      "id": "food_papaya",
+      "word": "Papaya",
+      "difficulty": "medium",
+      "hints": [
+        "Tropical",
+        "Soft",
+        "Mild"
+      ],
+      "related": [
+        "food_mango",
+        "food_cantaloupe",
+        "food_guava"
+      ]
+    },
+    {
+      "id": "food_guava",
+      "word": "Guava",
+      "difficulty": "medium",
+      "hints": [
+        "Tropical",
+        "Aromatic",
+        "Sweet-tart"
+      ],
+      "related": [
+        "food_papaya",
+        "food_passion_fruit",
+        "food_kiwi"
+      ]
+    },
+    {
+      "id": "food_cantaloupe",
+      "word": "Cantaloupe",
+      "difficulty": "medium",
+      "hints": [
+        "Refreshing",
+        "Summer",
+        "Juicy"
+      ],
+      "related": [
+        "food_watermelon",
+        "food_papaya",
+        "food_pumpkin"
+      ]
+    },
+    {
+      "id": "food_grapefruit",
+      "word": "Grapefruit",
+      "difficulty": "medium",
+      "hints": [
+        "Tangy",
+        "Juicy",
+        "Breakfast"
+      ],
+      "related": [
+        "food_orange",
+        "food_lemon",
+        "food_lime"
+      ]
+    },
+    {
+      "id": "food_fig",
+      "word": "Fig",
+      "difficulty": "medium",
+      "hints": [
+        "Soft",
+        "Sweet",
+        "Textured"
+      ],
+      "related": [
+        "food_date",
+        "food_apricot",
+        "food_plum"
+      ]
+    },
+    {
+      "id": "food_date",
+      "word": "Date",
+      "difficulty": "medium",
+      "hints": [
+        "Chewy",
+        "Sweet",
+        "Rich"
+      ],
+      "related": [
+        "food_fig",
+        "food_apricot",
+        "food_plum"
+      ]
+    },
+    {
+      "id": "food_apricot",
+      "word": "Apricot",
+      "difficulty": "medium",
+      "hints": [
+        "Small",
+        "Seasonal",
+        "Sweet-tart"
+      ],
+      "related": [
+        "food_peach",
+        "food_nectarine",
+        "food_plum"
+      ]
+    },
+    {
+      "id": "food_nectarine",
+      "word": "Nectarine",
+      "difficulty": "medium",
+      "hints": [
+        "Smooth",
+        "Juicy",
+        "Summer"
+      ],
+      "related": [
+        "food_peach",
+        "food_apricot",
+        "food_plum"
+      ]
+    },
+    {
+      "id": "food_lychee",
+      "word": "Lychee",
+      "difficulty": "medium",
+      "hints": [
+        "Delicate",
+        "Juicy",
+        "Sweet"
+      ],
+      "related": [
+        "food_grape",
+        "food_cherry",
+        "food_guava"
+      ]
+    },
+    {
+      "id": "food_pecan",
+      "word": "Pecan",
+      "difficulty": "medium",
+      "hints": [
+        "Rich",
+        "Crunchy",
+        "Baking"
+      ],
+      "related": [
+        "food_pistachio",
+        "food_cashew",
+        "food_peanut_butter"
+      ]
+    },
+    {
+      "id": "food_artichoke",
+      "word": "Artichoke",
+      "difficulty": "medium",
+      "hints": [
+        "Tender",
+        "Savory",
+        "Layered"
+      ],
+      "related": [
+        "food_brussels_sprouts",
+        "food_cabbage",
+        "food_asparagus"
+      ]
+    },
+    {
+      "id": "food_asparagus",
+      "word": "Asparagus",
+      "difficulty": "medium",
+      "hints": [
+        "Tender",
+        "Green",
+        "Roasted"
+      ],
+      "related": [
+        "food_green_beans",
+        "food_celery",
+        "food_broccoli"
+      ]
+    },
+    {
+      "id": "food_eggplant",
+      "word": "Eggplant",
+      "difficulty": "medium",
+      "hints": [
+        "Mild",
+        "Savory",
+        "Soft when cooked"
+      ],
+      "related": [
+        "food_zucchini",
+        "food_mushroom",
+        "food_tofu"
+      ]
+    },
+    {
+      "id": "food_zucchini",
+      "word": "Zucchini",
+      "difficulty": "medium",
+      "hints": [
+        "Mild",
+        "Tender",
+        "Versatile"
+      ],
+      "related": [
+        "food_cucumber",
+        "food_eggplant",
+        "food_pumpkin"
+      ]
+    },
+    {
+      "id": "food_brussels_sprouts",
+      "word": "Brussels Sprouts",
+      "difficulty": "medium",
+      "hints": [
+        "Green",
+        "Roasted",
+        "Layered"
+      ],
+      "related": [
+        "food_cabbage",
+        "food_broccoli",
+        "food_cauliflower"
+      ]
+    },
+    {
+      "id": "food_radish",
+      "word": "Radish",
+      "difficulty": "medium",
+      "hints": [
+        "Crunchy",
+        "Peppery",
+        "Fresh"
+      ],
+      "related": [
+        "food_turnip",
+        "food_carrot",
+        "food_beetroot"
+      ]
+    },
+    {
+      "id": "food_beetroot",
+      "word": "Beetroot",
+      "difficulty": "medium",
+      "hints": [
+        "Earthy",
+        "Sweet",
+        "Roasted"
+      ],
+      "related": [
+        "food_turnip",
+        "food_carrot",
+        "food_radish"
+      ]
+    },
+    {
+      "id": "food_turnip",
+      "word": "Turnip",
+      "difficulty": "medium",
+      "hints": [
+        "Earthy",
+        "Mild",
+        "Hearty"
+      ],
+      "related": [
+        "food_radish",
+        "food_potato",
+        "food_beetroot"
+      ]
+    },
+    {
+      "id": "food_chickpeas",
+      "word": "Chickpeas",
+      "difficulty": "medium",
+      "hints": [
+        "Filling",
+        "Mild",
+        "Plant protein"
+      ],
+      "related": [
+        "food_lentils",
+        "food_peas",
+        "food_falafel"
+      ]
+    },
+    {
+      "id": "food_lentils",
+      "word": "Lentils",
+      "difficulty": "medium",
+      "hints": [
+        "Hearty",
+        "Small",
+        "Plant protein"
+      ],
+      "related": [
+        "food_chickpeas",
+        "food_peas",
+        "food_quinoa"
+      ]
+    },
+    {
+      "id": "food_tofu",
+      "word": "Tofu",
+      "difficulty": "medium",
+      "hints": [
+        "Mild",
+        "Soft",
+        "Versatile"
+      ],
+      "related": [
+        "food_eggplant",
+        "food_cheese",
+        "food_mushroom"
+      ]
+    },
+    {
+      "id": "food_quinoa",
+      "word": "Quinoa",
+      "difficulty": "medium",
+      "hints": [
+        "Light",
+        "Filling",
+        "Grainy"
+      ],
+      "related": [
+        "food_couscous",
+        "food_rice",
+        "food_lentils"
+      ]
+    },
+    {
+      "id": "food_pistachio",
+      "word": "Pistachio",
+      "difficulty": "medium",
+      "hints": [
+        "Crunchy",
+        "Rich",
+        "Snack"
+      ],
+      "related": [
+        "food_cashew",
+        "food_pecan"
+      ]
+    },
+    {
+      "id": "food_cashew",
+      "word": "Cashew",
+      "difficulty": "medium",
+      "hints": [
+        "Mild",
+        "Creamy",
+        "Snack"
+      ],
+      "related": [
+        "food_pistachio",
+        "food_pecan"
+      ]
+    },
+    {
+      "id": "food_calamari",
+      "word": "Calamari",
+      "difficulty": "medium",
+      "hints": [
+        "Tender",
+        "Savory",
+        "Appetizer"
+      ],
+      "related": [
+        "food_shrimp",
+        "food_oyster"
+      ]
+    },
+    {
+      "id": "food_oyster",
+      "word": "Oyster",
+      "difficulty": "medium",
+      "hints": [
+        "Briny",
+        "Delicate",
+        "Seafood"
+      ],
+      "related": [
+        "food_escargot",
+        "food_crab",
+        "food_caviar"
+      ]
+    },
+    {
+      "id": "food_sushi",
+      "word": "Sushi",
+      "difficulty": "medium",
+      "hints": [
+        "Bite-sized",
+        "Delicate",
+        "Fresh"
+      ],
+      "related": [
+        "food_spring_rolls",
+        "food_dumplings"
+      ]
+    },
+    {
+      "id": "food_ramen",
+      "word": "Ramen",
+      "difficulty": "medium",
+      "hints": [
+        "Warm",
+        "Filling",
+        "Savory"
+      ],
+      "related": [
+        "food_spaghetti",
+        "food_dumplings",
+        "food_risotto"
+      ]
+    },
+    {
+      "id": "food_dumplings",
+      "word": "Dumplings",
+      "difficulty": "medium",
+      "hints": [
+        "Soft",
+        "Filling",
+        "Bite-sized"
+      ],
+      "related": [
+        "food_spring_rolls",
+        "food_gnocchi",
+        "food_ramen"
+      ]
+    },
+    {
+      "id": "food_spring_rolls",
+      "word": "Spring Rolls",
+      "difficulty": "medium",
+      "hints": [
+        "Handheld",
+        "Savory",
+        "Appetizer"
+      ],
+      "related": [
+        "food_dumplings",
+        "food_burrito",
+        "food_sushi"
+      ]
+    },
+    {
+      "id": "food_falafel",
+      "word": "Falafel",
+      "difficulty": "medium",
+      "hints": [
+        "Seasoned",
+        "Crispy",
+        "Bite-sized"
+      ],
+      "related": [
+        "food_meatballs",
+        "food_chicken_nuggets",
+        "food_hummus"
+      ]
+    },
+    {
+      "id": "food_hummus",
+      "word": "Hummus",
+      "difficulty": "medium",
+      "hints": [
+        "Creamy",
+        "Savory",
+        "Appetizer"
+      ],
+      "related": [
+        "food_avocado",
+        "food_peanut_butter",
+        "food_falafel"
+      ]
+    },
+    {
+      "id": "food_croissant",
+      "word": "Croissant",
+      "difficulty": "medium",
+      "hints": [
+        "Flaky",
+        "Golden",
+        "Breakfast"
+      ],
+      "related": [
+        "food_bread",
+        "food_bagel",
+        "food_donut"
+      ]
+    },
+    {
+      "id": "food_tiramisu",
+      "word": "Tiramisu",
+      "difficulty": "medium",
+      "hints": [
+        "Rich",
+        "Layered",
+        "Creamy"
+      ],
+      "related": [
+        "food_cheesecake",
+        "food_chocolate_cake",
+        "food_baklava"
+      ]
+    },
+    {
+      "id": "food_churros",
+      "word": "Churros",
+      "difficulty": "medium",
+      "hints": [
+        "Golden",
+        "Sweet",
+        "Crispy"
+      ],
+      "related": [
+        "food_donut",
+        "food_waffles"
+      ]
+    },
+    {
+      "id": "food_caviar",
+      "word": "Caviar",
+      "difficulty": "hard",
+      "hints": [
+        "Briny",
+        "Delicate",
+        "Luxury"
+      ],
+      "related": [
+        "food_oyster",
+        "food_sushi",
+        "food_escargot"
+      ]
+    },
+    {
+      "id": "food_escargot",
+      "word": "Escargot",
+      "difficulty": "hard",
+      "hints": [
+        "Tender",
+        "Savory",
+        "Appetizer"
+      ],
+      "related": [
+        "food_oyster",
+        "food_calamari",
+        "food_caviar"
+      ]
+    },
+    {
+      "id": "food_durian",
+      "word": "Durian",
+      "difficulty": "hard",
+      "hints": [
+        "Tropical",
+        "Rich",
+        "Distinctive aroma"
+      ],
+      "related": [
+        "food_jackfruit",
+        "food_coconut",
+        "food_mango"
+      ]
+    },
+    {
+      "id": "food_starfruit",
+      "word": "Starfruit",
+      "difficulty": "hard",
+      "hints": [
+        "Tropical",
+        "Crisp",
+        "Tangy"
+      ],
+      "related": [
+        "food_guava",
+        "food_kiwi",
+        "food_dragon_fruit"
+      ]
+    },
+    {
+      "id": "food_jackfruit",
+      "word": "Jackfruit",
+      "difficulty": "hard",
+      "hints": [
+        "Tropical",
+        "Fibrous",
+        "Versatile"
+      ],
+      "related": [
+        "food_durian",
+        "food_mango",
+        "food_pineapple"
+      ]
+    },
+    {
+      "id": "food_kimchi",
+      "word": "Kimchi",
+      "difficulty": "hard",
+      "hints": [
+        "Tangy",
+        "Preserved",
+        "Side dish"
+      ],
+      "related": [
+        "food_sauerkraut",
+        "food_pickles",
+        "food_cabbage"
+      ]
+    },
+    {
+      "id": "food_sauerkraut",
+      "word": "Sauerkraut",
+      "difficulty": "hard",
+      "hints": [
+        "Tangy",
+        "Preserved",
+        "Topping"
+      ],
+      "related": [
+        "food_kimchi",
+        "food_pickles",
+        "food_cabbage"
+      ]
+    },
+    {
+      "id": "food_risotto",
+      "word": "Risotto",
+      "difficulty": "hard",
+      "hints": [
+        "Creamy",
+        "Warm",
+        "Filling"
+      ],
+      "related": [
+        "food_paella",
+        "food_rice",
+        "food_mac_and_cheese"
+      ]
+    },
+    {
+      "id": "food_bok_choy",
+      "word": "Bok Choy",
+      "difficulty": "hard",
+      "hints": [
+        "Leafy",
+        "Tender",
+        "Mild"
+      ],
+      "related": [
+        "food_cabbage",
+        "food_spinach",
+        "food_lettuce"
+      ]
+    },
+    {
+      "id": "food_prosciutto",
+      "word": "Prosciutto",
+      "difficulty": "hard",
+      "hints": [
+        "Salty",
+        "Delicate",
+        "Thinly sliced"
+      ],
+      "related": [
+        "food_ham",
+        "food_bacon",
+        "food_sausage"
+      ]
+    },
+    {
+      "id": "food_couscous",
+      "word": "Couscous",
+      "difficulty": "hard",
+      "hints": [
+        "Light",
+        "Grainy",
+        "Side dish"
+      ],
+      "related": [
+        "food_quinoa",
+        "food_rice",
+        "food_risotto"
+      ]
+    },
+    {
+      "id": "food_gnocchi",
+      "word": "Gnocchi",
+      "difficulty": "hard",
+      "hints": [
+        "Soft",
+        "Hearty",
+        "Savory"
+      ],
+      "related": [
+        "food_dumplings",
+        "food_spaghetti",
+        "food_mashed_potatoes"
+      ]
+    },
+    {
+      "id": "food_paella",
+      "word": "Paella",
+      "difficulty": "hard",
+      "hints": [
+        "Savory",
+        "Colorful",
+        "Sharing"
+      ],
+      "related": [
+        "food_risotto",
+        "food_rice",
+        "food_couscous"
+      ]
+    },
+    {
+      "id": "food_baklava",
+      "word": "Baklava",
+      "difficulty": "hard",
+      "hints": [
+        "Rich",
+        "Layered",
+        "Sweet"
+      ],
+      "related": [
+        "food_apple_pie",
+        "food_tiramisu",
+        "food_croissant"
+      ]
+    },
+    {
+      "id": "food_mochi",
+      "word": "Mochi",
+      "difficulty": "hard",
+      "hints": [
+        "Chewy",
+        "Soft",
+        "Treat"
+      ],
+      "related": [
+        "food_ice_cream",
+        "food_dumplings"
+      ]
+    }
+  ]
+}

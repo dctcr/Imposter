@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "e10",
+  "name": "E10 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "e10_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "e10_beta"
+      ]
+    },
+    {
+      "id": "e10_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "e10_alpha"
+      ]
+    },
+    {
+      "id": "e10_gamma",
+      "word": "Gamma",
+      "difficulty": "hard",
+      "hints": [
+        "Third",
+        "Rays"
+      ],
+      "related": [
+        "e10_alpha"
+      ],
+      "notes": "remove me"
+    }
+  ]
+}

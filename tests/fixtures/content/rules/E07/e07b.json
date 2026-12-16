@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "e07b",
+  "name": "E07B Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "e07b_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "e07b_delta"
+      ]
+    },
+    {
+      "id": "e07b_delta",
+      "word": "Delta",
+      "difficulty": "medium",
+      "hints": [
+        "Fourth",
+        "River"
+      ],
+      "related": [
+        "e07b_alpha"
+      ]
+    }
+  ]
+}

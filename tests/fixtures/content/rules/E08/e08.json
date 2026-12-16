@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "e08",
+  "name": "E08 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "e08_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "e08_beta"
+      ]
+    },
+    {
+      "id": "e08_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "e08_alpha"
+      ]
+    },
+    {
+      "id": "e08_gamma",
+      "word": "Gamma",
+      "difficulty": "expert",
+      "hints": [
+        "Third",
+        "Rays"
+      ],
+      "related": [
+        "e08_alpha"
+      ]
+    }
+  ]
+}

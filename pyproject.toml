@@ -1,0 +1,118 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "imposter-game"
+dynamic = ["version"]
+description = "Offline, single-device, pass-and-play social deduction party game for desktop."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "Imposter Game contributors" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment",
+]
+# Runtime: PySide6-Essentials only, pinned exactly (spec §2.1, §8.2, D-02).
+dependencies = ["PySide6-Essentials==6.12.1"]
+
+[project.gui-scripts]
+imposter-game = "imposter.ui.main:main"
+
+[project.scripts]
+imposter-content = "imposter.content.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "pytest-qt>=4.5",
+    # pytest-cov measures the coverage targets of NFR-8 / spec §16.1.
+    "pytest-cov>=7.1",
+    "ruff>=0.17.7",
+    "mypy>=2.4",
+]
+build = ["pyinstaller>=6.22"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.hatch.version]
+path = "src/imposter/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/imposter"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/imposter", "tests", "tools", "docs", "README.md", "CHANGELOG.md", "LICENSE"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "D"]
+ignore = [
+    "D105",   # magic methods need no docstring
+    "D107",   # __init__ is documented on the class
+    "RUF002", # typographic characters (–, ≥, …) in docstrings mirror the spec
+    "RUF003", # ... and in comments
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"tools/**" = ["D103"]
+# Qt virtual overrides use camelCase names (paintEvent, keyPressEvent, ...).
+"src/imposter/ui/**" = ["N802"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["imposter"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+files = ["src", "tools"]
+strict = true
+warn_unreachable = true
+mypy_path = "src"
+
+# The UI layer is checked non-strictly (spec §8.2).
+[[tool.mypy.overrides]]
+module = ["imposter.ui", "imposter.ui.*"]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_calls = false
+disallow_any_generics = false
+disallow_subclassing_any = false
+warn_return_any = false
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["tools"]  # tests import the dev scripts in tools/
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+markers = ["slow: long-running statistical suites (run in CI; skip locally with -m 'not slow')"]
+qt_api = "pyside6"
+xfail_strict = true
+
+[tool.coverage.run]
+source = ["imposter"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]

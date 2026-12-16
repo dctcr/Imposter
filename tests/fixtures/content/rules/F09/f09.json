@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "f09_other",
+  "name": "F09 OTHER Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "f09_other_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "f09_other_beta"
+      ]
+    },
+    {
+      "id": "f09_other_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "f09_other_alpha"
+      ]
+    }
+  ]
+}

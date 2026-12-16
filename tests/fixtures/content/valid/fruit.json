@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "fruit",
+  "name": "Fruit",
+  "description": "Sweet things that grow on plants.",
+  "language": "en",
+  "words": [
+    {
+      "id": "fruit_apple",
+      "word": "Apple",
+      "difficulty": "easy",
+      "hints": [
+        "Orchard",
+        "Crunchy"
+      ],
+      "related": [
+        "fruit_pear",
+        "fruit_cherry"
+      ],
+      "aliases": [
+        "Pomme"
+      ],
+      "tags": [
+        "tree-fruit"
+      ]
+    },
+    {
+      "id": "fruit_pear",
+      "word": "Pear",
+      "difficulty": "easy",
+      "hints": [
+        "Teardrop",
+        "Juicy"
+      ],
+      "related": [
+        "fruit_apple"
+      ],
+      "tags": [
+        "tree-fruit"
+      ]
+    },
+    {
+      "id": "fruit_cherry",
+      "word": "Cherry",
+      "difficulty": "medium",
+      "hints": [
+        "Stone",
+        "Sundae"
+      ],
+      "related": [
+        "fruit_apple",
+        "fruit_plum"
+      ]
+    },
+    {
+      "id": "fruit_plum",
+      "word": "Plum",
+      "difficulty": "hard",
+      "hints": [
+        "Prune",
+        "Purple"
+      ],
+      "related": [
+        "fruit_cherry"
+      ]
+    },
+    {
+      "id": "fruit_mango",
+      "word": "Mango",
+      "hints": [
+        "Tropical",
+        "Chutney"
+      ],
+      "related": [
+        "fruit_papaya"
+      ]
+    },
+    {
+      "id": "fruit_papaya",
+      "word": "Papaya",
+      "difficulty": "medium",
+      "hints": [
+        "Seeds",
+        "Orange"
+      ],
+      "related": [
+        "fruit_mango"
+      ]
+    }
+  ]
+}

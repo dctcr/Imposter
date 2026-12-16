@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "e06",
+  "name": "E06 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "e06_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "e06_beta"
+      ]
+    },
+    {
+      "id": "e06_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "e06_alpha"
+      ]
+    },
+    {
+      "id": "e06_gamma",
+      "word": "ALPHA!",
+      "difficulty": "hard",
+      "hints": [
+        "Third",
+        "Rays"
+      ],
+      "related": [
+        "e06_alpha"
+      ]
+    }
+  ]
+}

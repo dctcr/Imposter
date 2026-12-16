@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "h06",
+  "name": "H06 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "h06_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "h06_beta"
+      ]
+    },
+    {
+      "id": "h06_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "h06_alpha"
+      ]
+    },
+    {
+      "id": "h06_gamma",
+      "word": "Gamma",
+      "difficulty": "hard",
+      "hints": [],
+      "related": [
+        "h06_alpha"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "tools",
+  "name": "Tools",
+  "language": "en",
+  "words": [
+    {
+      "id": "tools_hammer",
+      "word": "Hammer",
+      "difficulty": "easy",
+      "hints": [
+        "Nail",
+        "Swing"
+      ],
+      "related": [
+        "tools_mallet"
+      ]
+    },
+    {
+      "id": "tools_mallet",
+      "word": "Mallet",
+      "difficulty": "medium",
+      "hints": [
+        "Wooden",
+        "Croquet"
+      ],
+      "related": [
+        "tools_hammer"
+      ]
+    },
+    {
+      "id": "tools_saw",
+      "word": "Saw",
+      "difficulty": "easy",
+      "hints": [
+        "Teeth",
+        "Lumber"
+      ],
+      "related": [
+        "tools_axe"
+      ]
+    },
+    {
+      "id": "tools_axe",
+      "word": "Axe",
+      "difficulty": "hard",
+      "hints": [
+        "Chop",
+        "Woodcutter"
+      ],
+      "related": [
+        "tools_saw"
+      ]
+    }
+  ]
+}

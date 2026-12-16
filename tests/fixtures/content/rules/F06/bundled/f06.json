@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "f06",
+  "name": "F06 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "f06_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "f06_beta"
+      ]
+    },
+    {
+      "id": "f06_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "f06_alpha"
+      ]
+    }
+  ]
+}

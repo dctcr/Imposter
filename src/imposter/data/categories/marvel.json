@@ -1,0 +1,2251 @@
+{
+  "schema_version": 1,
+  "id": "marvel",
+  "name": "Marvel Characters",
+  "language": "en",
+  "words": [
+    {
+      "id": "marvel_spider_man",
+      "word": "Spider-Man",
+      "difficulty": "easy",
+      "hints": [
+        "Ingenuity",
+        "Agility",
+        "City life"
+      ],
+      "related": [
+        "marvel_miles_morales",
+        "marvel_spider_gwen",
+        "marvel_daredevil"
+      ]
+    },
+    {
+      "id": "marvel_iron_man",
+      "word": "Iron Man",
+      "difficulty": "easy",
+      "hints": [
+        "Innovation",
+        "Confidence",
+        "Technology"
+      ],
+      "related": [
+        "marvel_war_machine",
+        "marvel_shuri",
+        "marvel_mister_fantastic"
+      ]
+    },
+    {
+      "id": "marvel_hulk",
+      "word": "Hulk",
+      "difficulty": "easy",
+      "hints": [
+        "Transformation",
+        "Temper",
+        "Science"
+      ],
+      "related": [
+        "marvel_red_hulk",
+        "marvel_abomination",
+        "marvel_she_hulk"
+      ]
+    },
+    {
+      "id": "marvel_thor",
+      "word": "Thor",
+      "difficulty": "easy",
+      "hints": [
+        "Royalty",
+        "Duty",
+        "Ancient power"
+      ],
+      "related": [
+        "marvel_beta_ray_bill",
+        "marvel_hercules",
+        "marvel_jane_foster"
+      ]
+    },
+    {
+      "id": "marvel_captain_america",
+      "word": "Captain America",
+      "difficulty": "easy",
+      "hints": [
+        "Leadership",
+        "Conviction",
+        "Military"
+      ],
+      "related": [
+        "marvel_winter_soldier",
+        "marvel_falcon",
+        "marvel_black_panther"
+      ]
+    },
+    {
+      "id": "marvel_doctor_strange",
+      "word": "Doctor Strange",
+      "difficulty": "easy",
+      "hints": [
+        "Knowledge",
+        "Discipline",
+        "Mysticism"
+      ],
+      "related": [
+        "marvel_wong",
+        "marvel_ancient_one",
+        "marvel_scarlet_witch"
+      ]
+    },
+    {
+      "id": "marvel_hawkeye",
+      "word": "Hawkeye",
+      "difficulty": "easy",
+      "hints": [
+        "Precision",
+        "Experience",
+        "Teamwork"
+      ],
+      "related": [
+        "marvel_black_widow",
+        "marvel_bullseye",
+        "marvel_taskmaster"
+      ]
+    },
+    {
+      "id": "marvel_loki",
+      "word": "Loki",
+      "difficulty": "easy",
+      "hints": [
+        "Ambition",
+        "Deception",
+        "Family"
+      ],
+      "related": [
+        "marvel_hela",
+        "marvel_thor",
+        "marvel_mysterio"
+      ]
+    },
+    {
+      "id": "marvel_moon_knight",
+      "word": "Moon Knight",
+      "difficulty": "easy",
+      "hints": [
+        "Vigilante",
+        "Devotion",
+        "Inner conflict"
+      ],
+      "related": [
+        "marvel_daredevil",
+        "marvel_blade",
+        "marvel_arthur_harrow"
+      ]
+    },
+    {
+      "id": "marvel_shang_chi",
+      "word": "Shang-Chi",
+      "difficulty": "easy",
+      "hints": [
+        "Discipline",
+        "Legacy",
+        "Combat"
+      ],
+      "related": [
+        "marvel_iron_fist",
+        "marvel_wenwu",
+        "marvel_elektra"
+      ]
+    },
+    {
+      "id": "marvel_black_widow",
+      "word": "Black Widow",
+      "difficulty": "easy",
+      "hints": [
+        "Espionage",
+        "Discipline",
+        "Redemption"
+      ],
+      "related": [
+        "marvel_hawkeye",
+        "marvel_winter_soldier",
+        "marvel_elektra"
+      ]
+    },
+    {
+      "id": "marvel_black_panther",
+      "word": "Black Panther",
+      "difficulty": "easy",
+      "hints": [
+        "Leadership",
+        "Tradition",
+        "Legacy"
+      ],
+      "related": [
+        "marvel_killmonger",
+        "marvel_shuri",
+        "marvel_captain_america"
+      ]
+    },
+    {
+      "id": "marvel_falcon",
+      "word": "Falcon",
+      "difficulty": "easy",
+      "hints": [
+        "Military",
+        "Mobility",
+        "Loyalty"
+      ],
+      "related": [
+        "marvel_war_machine",
+        "marvel_winter_soldier",
+        "marvel_vulture"
+      ]
+    },
+    {
+      "id": "marvel_winter_soldier",
+      "word": "Winter Soldier",
+      "difficulty": "easy",
+      "hints": [
+        "Military",
+        "Identity",
+        "Redemption"
+      ],
+      "related": [
+        "marvel_captain_america",
+        "marvel_black_widow",
+        "marvel_falcon"
+      ]
+    },
+    {
+      "id": "marvel_captain_marvel",
+      "word": "Captain Marvel",
+      "difficulty": "easy",
+      "hints": [
+        "Energy",
+        "Duty",
+        "Space"
+      ],
+      "related": [
+        "marvel_monica_rambeau",
+        "marvel_sentry",
+        "marvel_adam_warlock"
+      ]
+    },
+    {
+      "id": "marvel_drax",
+      "word": "Drax",
+      "difficulty": "easy",
+      "hints": [
+        "Strength",
+        "Revenge",
+        "Loyalty"
+      ],
+      "related": [
+        "marvel_gamora",
+        "marvel_korg",
+        "marvel_the_thing"
+      ]
+    },
+    {
+      "id": "marvel_gamora",
+      "word": "Gamora",
+      "difficulty": "easy",
+      "hints": [
+        "Training",
+        "Redemption",
+        "Family"
+      ],
+      "related": [
+        "marvel_nebula",
+        "marvel_black_widow",
+        "marvel_drax"
+      ]
+    },
+    {
+      "id": "marvel_nick_fury",
+      "word": "Nick Fury",
+      "difficulty": "easy",
+      "hints": [
+        "Strategy",
+        "Secrets",
+        "Authority"
+      ],
+      "related": [
+        "marvel_black_widow",
+        "marvel_captain_america"
+      ]
+    },
+    {
+      "id": "marvel_groot",
+      "word": "Groot",
+      "difficulty": "easy",
+      "hints": [
+        "Loyalty",
+        "Resilience",
+        "Protection"
+      ],
+      "related": [
+        "marvel_man_thing",
+        "marvel_rocket_raccoon",
+        "marvel_korg"
+      ]
+    },
+    {
+      "id": "marvel_ant_man",
+      "word": "Ant-Man",
+      "difficulty": "easy",
+      "hints": [
+        "Technology",
+        "Ingenuity",
+        "Family"
+      ],
+      "related": [
+        "marvel_wasp",
+        "marvel_ghost",
+        "marvel_spider_man"
+      ]
+    },
+    {
+      "id": "marvel_scarlet_witch",
+      "word": "Scarlet Witch",
+      "difficulty": "easy",
+      "hints": [
+        "Grief",
+        "Power",
+        "Mysticism"
+      ],
+      "related": [
+        "marvel_agatha_harkness",
+        "marvel_jean_grey",
+        "marvel_doctor_strange"
+      ]
+    },
+    {
+      "id": "marvel_star_lord",
+      "word": "Star-Lord",
+      "difficulty": "easy",
+      "hints": [
+        "Adventure",
+        "Humor",
+        "Leadership"
+      ],
+      "related": [
+        "marvel_yondu",
+        "marvel_rocket_raccoon",
+        "marvel_gamora"
+      ]
+    },
+    {
+      "id": "marvel_war_machine",
+      "word": "War Machine",
+      "difficulty": "easy",
+      "hints": [
+        "Military",
+        "Technology",
+        "Duty"
+      ],
+      "related": [
+        "marvel_iron_man",
+        "marvel_falcon",
+        "marvel_winter_soldier"
+      ]
+    },
+    {
+      "id": "marvel_rocket_raccoon",
+      "word": "Rocket Raccoon",
+      "difficulty": "easy",
+      "hints": [
+        "Ingenuity",
+        "Sarcasm",
+        "Outsider"
+      ],
+      "related": [
+        "marvel_star_lord",
+        "marvel_groot",
+        "marvel_iron_man"
+      ]
+    },
+    {
+      "id": "marvel_mantis",
+      "word": "Mantis",
+      "difficulty": "easy",
+      "hints": [
+        "Compassion",
+        "Sensitivity",
+        "Space"
+      ],
+      "related": [
+        "marvel_jean_grey",
+        "marvel_emma_frost",
+        "marvel_gamora"
+      ]
+    },
+    {
+      "id": "marvel_valkyrie",
+      "word": "Valkyrie",
+      "difficulty": "easy",
+      "hints": [
+        "Warrior",
+        "Duty",
+        "Leadership"
+      ],
+      "related": [
+        "marvel_thor",
+        "marvel_jane_foster",
+        "marvel_gamora"
+      ]
+    },
+    {
+      "id": "marvel_vision",
+      "word": "Vision",
+      "difficulty": "easy",
+      "hints": [
+        "Identity",
+        "Intelligence",
+        "Restraint"
+      ],
+      "related": [
+        "marvel_ultron",
+        "marvel_adam_warlock",
+        "marvel_monica_rambeau"
+      ]
+    },
+    {
+      "id": "marvel_wasp",
+      "word": "Wasp",
+      "difficulty": "easy",
+      "hints": [
+        "Technology",
+        "Mobility",
+        "Precision"
+      ],
+      "related": [
+        "marvel_ant_man",
+        "marvel_falcon",
+        "marvel_ghost"
+      ]
+    },
+    {
+      "id": "marvel_odin",
+      "word": "Odin",
+      "difficulty": "easy",
+      "hints": [
+        "Authority",
+        "Legacy",
+        "Ancient power"
+      ],
+      "related": [
+        "marvel_thor",
+        "marvel_hela",
+        "marvel_heimdall"
+      ]
+    },
+    {
+      "id": "marvel_heimdall",
+      "word": "Heimdall",
+      "difficulty": "easy",
+      "hints": [
+        "Duty",
+        "Vigilance",
+        "Loyalty"
+      ],
+      "related": [
+        "marvel_odin",
+        "marvel_valkyrie",
+        "marvel_wong"
+      ]
+    },
+    {
+      "id": "marvel_yondu",
+      "word": "Yondu",
+      "difficulty": "easy",
+      "hints": [
+        "Outlaw",
+        "Loyalty",
+        "Survival"
+      ],
+      "related": [
+        "marvel_star_lord",
+        "marvel_rocket_raccoon",
+        "marvel_nebula"
+      ]
+    },
+    {
+      "id": "marvel_pepper_potts",
+      "word": "Pepper Potts",
+      "difficulty": "easy",
+      "hints": [
+        "Management",
+        "Trust",
+        "Technology"
+      ],
+      "related": [
+        "marvel_happy_hogan",
+        "marvel_aunt_may"
+      ]
+    },
+    {
+      "id": "marvel_thanos",
+      "word": "Thanos",
+      "difficulty": "easy",
+      "hints": [
+        "Conviction",
+        "Conquest",
+        "Power"
+      ],
+      "related": [
+        "marvel_ultron",
+        "marvel_apocalypse",
+        "marvel_galactus"
+      ]
+    },
+    {
+      "id": "marvel_ultron",
+      "word": "Ultron",
+      "difficulty": "easy",
+      "hints": [
+        "Intelligence",
+        "Evolution",
+        "Conviction"
+      ],
+      "related": [
+        "marvel_thanos",
+        "marvel_vision",
+        "marvel_arnim_zola"
+      ]
+    },
+    {
+      "id": "marvel_ghost_rider",
+      "word": "Ghost Rider",
+      "difficulty": "easy",
+      "hints": [
+        "Vengeance",
+        "Conflict",
+        "Justice"
+      ],
+      "related": [
+        "marvel_blade",
+        "marvel_punisher",
+        "marvel_moon_knight"
+      ]
+    },
+    {
+      "id": "marvel_mysterio",
+      "word": "Mysterio",
+      "difficulty": "easy",
+      "hints": [
+        "Deception",
+        "Ambition",
+        "Technology"
+      ],
+      "related": [
+        "marvel_loki",
+        "marvel_green_goblin",
+        "marvel_doctor_octopus"
+      ]
+    },
+    {
+      "id": "marvel_abomination",
+      "word": "Abomination",
+      "difficulty": "easy",
+      "hints": [
+        "Science",
+        "Strength",
+        "Transformation"
+      ],
+      "related": [
+        "marvel_hulk",
+        "marvel_red_hulk",
+        "marvel_lizard"
+      ]
+    },
+    {
+      "id": "marvel_lizard",
+      "word": "Lizard",
+      "difficulty": "easy",
+      "hints": [
+        "Science",
+        "Instinct",
+        "Transformation"
+      ],
+      "related": [
+        "marvel_abomination",
+        "marvel_hulk",
+        "marvel_rhino"
+      ]
+    },
+    {
+      "id": "marvel_electro",
+      "word": "Electro",
+      "difficulty": "easy",
+      "hints": [
+        "Energy",
+        "Instability",
+        "Power"
+      ],
+      "related": [
+        "marvel_shocker",
+        "marvel_sandman",
+        "marvel_human_torch"
+      ]
+    },
+    {
+      "id": "marvel_doctor_octopus",
+      "word": "Doctor Octopus",
+      "difficulty": "easy",
+      "hints": [
+        "Science",
+        "Ambition",
+        "Technology"
+      ],
+      "related": [
+        "marvel_green_goblin",
+        "marvel_vulture",
+        "marvel_mister_fantastic"
+      ]
+    },
+    {
+      "id": "marvel_red_skull",
+      "word": "Red Skull",
+      "difficulty": "easy",
+      "hints": [
+        "Ambition",
+        "Military",
+        "Obsession"
+      ],
+      "related": [
+        "marvel_baron_zemo",
+        "marvel_arnim_zola",
+        "marvel_doctor_doom"
+      ]
+    },
+    {
+      "id": "marvel_hela",
+      "word": "Hela",
+      "difficulty": "easy",
+      "hints": [
+        "Royalty",
+        "Ambition",
+        "Ancient power"
+      ],
+      "related": [
+        "marvel_loki",
+        "marvel_thor",
+        "marvel_ares"
+      ]
+    },
+    {
+      "id": "marvel_sandman",
+      "word": "Sandman",
+      "difficulty": "easy",
+      "hints": [
+        "Transformation",
+        "Survival",
+        "Versatility"
+      ],
+      "related": [
+        "marvel_iceman",
+        "marvel_lizard",
+        "marvel_electro"
+      ]
+    },
+    {
+      "id": "marvel_killmonger",
+      "word": "Killmonger",
+      "difficulty": "easy",
+      "hints": [
+        "Revenge",
+        "Legacy",
+        "Military"
+      ],
+      "related": [
+        "marvel_black_panther",
+        "marvel_baron_zemo",
+        "marvel_wenwu"
+      ]
+    },
+    {
+      "id": "marvel_green_goblin",
+      "word": "Green Goblin",
+      "difficulty": "easy",
+      "hints": [
+        "Ambition",
+        "Duality",
+        "Technology"
+      ],
+      "related": [
+        "marvel_hobgoblin",
+        "marvel_doctor_octopus",
+        "marvel_mysterio"
+      ]
+    },
+    {
+      "id": "marvel_vulture",
+      "word": "Vulture",
+      "difficulty": "easy",
+      "hints": [
+        "Technology",
+        "Survival",
+        "Mobility"
+      ],
+      "related": [
+        "marvel_falcon",
+        "marvel_green_goblin",
+        "marvel_hobgoblin"
+      ]
+    },
+    {
+      "id": "marvel_deadpool",
+      "word": "Deadpool",
+      "difficulty": "easy",
+      "hints": [
+        "Humor",
+        "Mercenary",
+        "Resilience"
+      ],
+      "related": [
+        "marvel_wolverine",
+        "marvel_domino",
+        "marvel_x_23"
+      ]
+    },
+    {
+      "id": "marvel_wolverine",
+      "word": "Wolverine",
+      "difficulty": "easy",
+      "hints": [
+        "Instinct",
+        "Survival",
+        "Isolation"
+      ],
+      "related": [
+        "marvel_x_23",
+        "marvel_sabretooth",
+        "marvel_deadpool"
+      ]
+    },
+    {
+      "id": "marvel_jean_grey",
+      "word": "Jean Grey",
+      "difficulty": "easy",
+      "hints": [
+        "Potential",
+        "Inner conflict",
+        "Mental power"
+      ],
+      "related": [
+        "marvel_emma_frost",
+        "marvel_scarlet_witch",
+        "marvel_professor_x"
+      ]
+    },
+    {
+      "id": "marvel_professor_x",
+      "word": "Professor X",
+      "difficulty": "easy",
+      "hints": [
+        "Mentorship",
+        "Ideals",
+        "Mental power"
+      ],
+      "related": [
+        "marvel_magneto",
+        "marvel_emma_frost",
+        "marvel_jean_grey"
+      ]
+    },
+    {
+      "id": "marvel_galactus",
+      "word": "Galactus",
+      "difficulty": "easy",
+      "hints": [
+        "Scale",
+        "Space",
+        "Survival"
+      ],
+      "related": [
+        "marvel_thanos",
+        "marvel_annihilus",
+        "marvel_eternity"
+      ]
+    },
+    {
+      "id": "marvel_iceman",
+      "word": "Iceman",
+      "difficulty": "easy",
+      "hints": [
+        "Elemental",
+        "Versatility",
+        "Mutant"
+      ],
+      "related": [
+        "marvel_human_torch",
+        "marvel_storm",
+        "marvel_sandman"
+      ]
+    },
+    {
+      "id": "marvel_human_torch",
+      "word": "Human Torch",
+      "difficulty": "easy",
+      "hints": [
+        "Elemental",
+        "Confidence",
+        "Mobility"
+      ],
+      "related": [
+        "marvel_iceman",
+        "marvel_storm",
+        "marvel_electro"
+      ]
+    },
+    {
+      "id": "marvel_blade",
+      "word": "Blade",
+      "difficulty": "easy",
+      "hints": [
+        "Vigilante",
+        "Darkness",
+        "Combat"
+      ],
+      "related": [
+        "marvel_ghost_rider",
+        "marvel_moon_knight",
+        "marvel_daredevil"
+      ]
+    },
+    {
+      "id": "marvel_daredevil",
+      "word": "Daredevil",
+      "difficulty": "easy",
+      "hints": [
+        "Justice",
+        "Discipline",
+        "City life"
+      ],
+      "related": [
+        "marvel_stick",
+        "marvel_elektra",
+        "marvel_moon_knight"
+      ]
+    },
+    {
+      "id": "marvel_punisher",
+      "word": "Punisher",
+      "difficulty": "easy",
+      "hints": [
+        "Vengeance",
+        "Military",
+        "Vigilante"
+      ],
+      "related": [
+        "marvel_winter_soldier",
+        "marvel_moon_knight",
+        "marvel_blade"
+      ]
+    },
+    {
+      "id": "marvel_doctor_doom",
+      "word": "Doctor Doom",
+      "difficulty": "easy",
+      "hints": [
+        "Ambition",
+        "Intelligence",
+        "Authority"
+      ],
+      "related": [
+        "marvel_mister_fantastic",
+        "marvel_magneto",
+        "marvel_kang_the_conqueror"
+      ]
+    },
+    {
+      "id": "marvel_silver_surfer",
+      "word": "Silver Surfer",
+      "difficulty": "easy",
+      "hints": [
+        "Space",
+        "Freedom",
+        "Energy"
+      ],
+      "related": [
+        "marvel_adam_warlock",
+        "marvel_captain_marvel",
+        "marvel_monica_rambeau"
+      ]
+    },
+    {
+      "id": "marvel_mister_fantastic",
+      "word": "Mister Fantastic",
+      "difficulty": "easy",
+      "hints": [
+        "Science",
+        "Innovation",
+        "Family"
+      ],
+      "related": [
+        "marvel_iron_man",
+        "marvel_beast",
+        "marvel_doctor_doom"
+      ]
+    },
+    {
+      "id": "marvel_beast",
+      "word": "Beast",
+      "difficulty": "easy",
+      "hints": [
+        "Intelligence",
+        "Appearance",
+        "Mutant"
+      ],
+      "related": [
+        "marvel_mister_fantastic",
+        "marvel_lizard",
+        "marvel_nightcrawler"
+      ]
+    },
+    {
+      "id": "marvel_magneto",
+      "word": "Magneto",
+      "difficulty": "easy",
+      "hints": [
+        "Conviction",
+        "Leadership",
+        "Mutant"
+      ],
+      "related": [
+        "marvel_professor_x",
+        "marvel_doctor_doom",
+        "marvel_apocalypse"
+      ]
+    },
+    {
+      "id": "marvel_mystique",
+      "word": "Mystique",
+      "difficulty": "easy",
+      "hints": [
+        "Identity",
+        "Espionage",
+        "Mutant"
+      ],
+      "related": [
+        "marvel_loki",
+        "marvel_black_widow",
+        "marvel_rogue"
+      ]
+    },
+    {
+      "id": "marvel_kingpin",
+      "word": "Kingpin",
+      "difficulty": "easy",
+      "hints": [
+        "Authority",
+        "Influence",
+        "City life"
+      ],
+      "related": [
+        "marvel_baron_zemo",
+        "marvel_red_skull",
+        "marvel_bullseye"
+      ]
+    },
+    {
+      "id": "marvel_venom",
+      "word": "Venom",
+      "difficulty": "easy",
+      "hints": [
+        "Duality",
+        "Instinct",
+        "Outsider"
+      ],
+      "related": [
+        "marvel_carnage",
+        "marvel_knull",
+        "marvel_lizard"
+      ]
+    },
+    {
+      "id": "marvel_cyclops",
+      "word": "Cyclops",
+      "difficulty": "easy",
+      "hints": [
+        "Discipline",
+        "Leadership",
+        "Mutant"
+      ],
+      "related": [
+        "marvel_storm",
+        "marvel_bishop",
+        "marvel_professor_x"
+      ]
+    },
+    {
+      "id": "marvel_storm",
+      "word": "Storm",
+      "difficulty": "easy",
+      "hints": [
+        "Leadership",
+        "Nature",
+        "Elemental"
+      ],
+      "related": [
+        "marvel_iceman",
+        "marvel_thor",
+        "marvel_human_torch"
+      ]
+    },
+    {
+      "id": "marvel_rogue",
+      "word": "Rogue",
+      "difficulty": "easy",
+      "hints": [
+        "Isolation",
+        "Identity",
+        "Mutant"
+      ],
+      "related": [
+        "marvel_gambit",
+        "marvel_mystique",
+        "marvel_jean_grey"
+      ]
+    },
+    {
+      "id": "marvel_nightcrawler",
+      "word": "Nightcrawler",
+      "difficulty": "easy",
+      "hints": [
+        "Agility",
+        "Faith",
+        "Outsider"
+      ],
+      "related": [
+        "marvel_kitty_pryde",
+        "marvel_ghost",
+        "marvel_beast"
+      ]
+    },
+    {
+      "id": "marvel_the_thing",
+      "word": "The Thing",
+      "difficulty": "easy",
+      "hints": [
+        "Strength",
+        "Appearance",
+        "Loyalty"
+      ],
+      "related": [
+        "marvel_korg",
+        "marvel_colossus",
+        "marvel_hulk"
+      ]
+    },
+    {
+      "id": "marvel_invisible_woman",
+      "word": "Invisible Woman",
+      "difficulty": "easy",
+      "hints": [
+        "Protection",
+        "Family",
+        "Control"
+      ],
+      "related": [
+        "marvel_kitty_pryde",
+        "marvel_ghost"
+      ]
+    },
+    {
+      "id": "marvel_she_hulk",
+      "word": "She-Hulk",
+      "difficulty": "easy",
+      "hints": [
+        "Strength",
+        "Identity",
+        "Confidence"
+      ],
+      "related": [
+        "marvel_hulk",
+        "marvel_red_hulk",
+        "marvel_jessica_jones"
+      ]
+    },
+    {
+      "id": "marvel_ms_marvel",
+      "word": "Ms. Marvel",
+      "difficulty": "easy",
+      "hints": [
+        "Youth",
+        "Admiration",
+        "Family"
+      ],
+      "related": [
+        "marvel_america_chavez",
+        "marvel_miles_morales",
+        "marvel_captain_marvel"
+      ]
+    },
+    {
+      "id": "marvel_miles_morales",
+      "word": "Miles Morales",
+      "difficulty": "easy",
+      "hints": [
+        "Youth",
+        "Ingenuity",
+        "Agility"
+      ],
+      "related": [
+        "marvel_spider_man",
+        "marvel_spider_gwen",
+        "marvel_ms_marvel"
+      ]
+    },
+    {
+      "id": "marvel_spider_gwen",
+      "word": "Spider-Gwen",
+      "difficulty": "easy",
+      "hints": [
+        "Youth",
+        "Identity",
+        "Agility"
+      ],
+      "related": [
+        "marvel_spider_man",
+        "marvel_miles_morales",
+        "marvel_black_cat"
+      ]
+    },
+    {
+      "id": "marvel_carnage",
+      "word": "Carnage",
+      "difficulty": "easy",
+      "hints": [
+        "Chaos",
+        "Instinct",
+        "Violence"
+      ],
+      "related": [
+        "marvel_venom",
+        "marvel_knull",
+        "marvel_green_goblin"
+      ]
+    },
+    {
+      "id": "marvel_rhino",
+      "word": "Rhino",
+      "difficulty": "easy",
+      "hints": [
+        "Strength",
+        "Momentum",
+        "Durability"
+      ],
+      "related": [
+        "marvel_juggernaut",
+        "marvel_abomination",
+        "marvel_scorpion"
+      ]
+    },
+    {
+      "id": "marvel_gambit",
+      "word": "Gambit",
+      "difficulty": "easy",
+      "hints": [
+        "Charm",
+        "Energy",
+        "Outsider"
+      ],
+      "related": [
+        "marvel_rogue",
+        "marvel_domino",
+        "marvel_bishop"
+      ]
+    },
+    {
+      "id": "marvel_red_hulk",
+      "word": "Red Hulk",
+      "difficulty": "easy",
+      "hints": [
+        "Military",
+        "Transformation",
+        "Temper"
+      ],
+      "related": [
+        "marvel_hulk",
+        "marvel_abomination",
+        "marvel_she_hulk"
+      ]
+    },
+    {
+      "id": "marvel_wong",
+      "word": "Wong",
+      "difficulty": "easy",
+      "hints": [
+        "Discipline",
+        "Duty",
+        "Mysticism"
+      ],
+      "related": [
+        "marvel_doctor_strange",
+        "marvel_ancient_one",
+        "marvel_heimdall"
+      ]
+    },
+    {
+      "id": "marvel_aunt_may",
+      "word": "Aunt May",
+      "difficulty": "easy",
+      "hints": [
+        "Support",
+        "Family",
+        "Compassion"
+      ],
+      "related": [
+        "marvel_pepper_potts",
+        "marvel_happy_hogan"
+      ]
+    },
+    {
+      "id": "marvel_shuri",
+      "word": "Shuri",
+      "difficulty": "easy",
+      "hints": [
+        "Innovation",
+        "Legacy",
+        "Science"
+      ],
+      "related": [
+        "marvel_iron_man",
+        "marvel_black_panther",
+        "marvel_mister_fantastic"
+      ]
+    },
+    {
+      "id": "marvel_jane_foster",
+      "word": "Jane Foster",
+      "difficulty": "easy",
+      "hints": [
+        "Science",
+        "Sacrifice",
+        "Legacy"
+      ],
+      "related": [
+        "marvel_thor",
+        "marvel_valkyrie",
+        "marvel_beta_ray_bill"
+      ]
+    },
+    {
+      "id": "marvel_okoye",
+      "word": "Okoye",
+      "difficulty": "easy",
+      "hints": [
+        "Discipline",
+        "Tradition",
+        "Loyalty"
+      ],
+      "related": [
+        "marvel_black_panther",
+        "marvel_valkyrie",
+        "marvel_black_widow"
+      ]
+    },
+    {
+      "id": "marvel_agatha_harkness",
+      "word": "Agatha Harkness",
+      "difficulty": "easy",
+      "hints": [
+        "Ambition",
+        "Knowledge",
+        "Mysticism"
+      ],
+      "related": [
+        "marvel_scarlet_witch",
+        "marvel_ancient_one",
+        "marvel_mephisto"
+      ]
+    },
+    {
+      "id": "marvel_ego",
+      "word": "Ego",
+      "difficulty": "easy",
+      "hints": [
+        "Legacy",
+        "Ambition",
+        "Space"
+      ],
+      "related": [
+        "marvel_thanos",
+        "marvel_galactus",
+        "marvel_odin"
+      ]
+    },
+    {
+      "id": "marvel_nebula",
+      "word": "Nebula",
+      "difficulty": "easy",
+      "hints": [
+        "Family",
+        "Redemption",
+        "Survival"
+      ],
+      "related": [
+        "marvel_gamora",
+        "marvel_yondu",
+        "marvel_winter_soldier"
+      ]
+    },
+    {
+      "id": "marvel_quicksilver",
+      "word": "Quicksilver",
+      "difficulty": "easy",
+      "hints": [
+        "Mobility",
+        "Impatience",
+        "Family"
+      ],
+      "related": [
+        "marvel_makkari",
+        "marvel_scarlet_witch"
+      ]
+    },
+    {
+      "id": "marvel_juggernaut",
+      "word": "Juggernaut",
+      "difficulty": "easy",
+      "hints": [
+        "Momentum",
+        "Strength",
+        "Durability"
+      ],
+      "related": [
+        "marvel_rhino",
+        "marvel_the_thing",
+        "marvel_colossus"
+      ]
+    },
+    {
+      "id": "marvel_apocalypse",
+      "word": "Apocalypse",
+      "difficulty": "easy",
+      "hints": [
+        "Evolution",
+        "Authority",
+        "Ancient power"
+      ],
+      "related": [
+        "marvel_thanos",
+        "marvel_magneto",
+        "marvel_mister_sinister"
+      ]
+    },
+    {
+      "id": "marvel_kang_the_conqueror",
+      "word": "Kang the Conqueror",
+      "difficulty": "easy",
+      "hints": [
+        "Ambition",
+        "Strategy",
+        "Technology"
+      ],
+      "related": [
+        "marvel_doctor_doom",
+        "marvel_thanos",
+        "marvel_apocalypse"
+      ]
+    },
+    {
+      "id": "marvel_ancient_one",
+      "word": "Ancient One",
+      "difficulty": "medium",
+      "hints": [
+        "Mentorship",
+        "Knowledge",
+        "Mysticism"
+      ],
+      "related": [
+        "marvel_doctor_strange",
+        "marvel_wong",
+        "marvel_agatha_harkness"
+      ]
+    },
+    {
+      "id": "marvel_monica_rambeau",
+      "word": "Monica Rambeau",
+      "difficulty": "medium",
+      "hints": [
+        "Energy",
+        "Identity",
+        "Duty"
+      ],
+      "related": [
+        "marvel_captain_marvel",
+        "marvel_vision",
+        "marvel_silver_surfer"
+      ]
+    },
+    {
+      "id": "marvel_the_watcher",
+      "word": "The Watcher",
+      "difficulty": "medium",
+      "hints": [
+        "Perspective",
+        "Restraint",
+        "Space"
+      ],
+      "related": [
+        "marvel_living_tribunal",
+        "marvel_eternity",
+        "marvel_grandmaster"
+      ]
+    },
+    {
+      "id": "marvel_ebony_maw",
+      "word": "Ebony Maw",
+      "difficulty": "medium",
+      "hints": [
+        "Loyalty",
+        "Control",
+        "Devotion"
+      ],
+      "related": [
+        "marvel_ronan_the_accuser",
+        "marvel_thanos",
+        "marvel_jean_grey"
+      ]
+    },
+    {
+      "id": "marvel_ronan_the_accuser",
+      "word": "Ronan the Accuser",
+      "difficulty": "medium",
+      "hints": [
+        "Conviction",
+        "Revenge",
+        "Space"
+      ],
+      "related": [
+        "marvel_thanos",
+        "marvel_ebony_maw",
+        "marvel_hela"
+      ]
+    },
+    {
+      "id": "marvel_mephisto",
+      "word": "Mephisto",
+      "difficulty": "medium",
+      "hints": [
+        "Temptation",
+        "Manipulation",
+        "Darkness"
+      ],
+      "related": [
+        "marvel_dormammu",
+        "marvel_agatha_harkness",
+        "marvel_loki"
+      ]
+    },
+    {
+      "id": "marvel_iron_fist",
+      "word": "Iron Fist",
+      "difficulty": "medium",
+      "hints": [
+        "Discipline",
+        "Training",
+        "Inner power"
+      ],
+      "related": [
+        "marvel_shang_chi",
+        "marvel_daredevil",
+        "marvel_luke_cage"
+      ]
+    },
+    {
+      "id": "marvel_sentry",
+      "word": "Sentry",
+      "difficulty": "medium",
+      "hints": [
+        "Potential",
+        "Inner conflict",
+        "Strength"
+      ],
+      "related": [
+        "marvel_captain_marvel",
+        "marvel_ikaris",
+        "marvel_hulk"
+      ]
+    },
+    {
+      "id": "marvel_america_chavez",
+      "word": "America Chavez",
+      "difficulty": "medium",
+      "hints": [
+        "Youth",
+        "Freedom",
+        "Mobility"
+      ],
+      "related": [
+        "marvel_ms_marvel",
+        "marvel_miles_morales",
+        "marvel_doctor_strange"
+      ]
+    },
+    {
+      "id": "marvel_jessica_jones",
+      "word": "Jessica Jones",
+      "difficulty": "medium",
+      "hints": [
+        "Independence",
+        "Investigation",
+        "Strength"
+      ],
+      "related": [
+        "marvel_luke_cage",
+        "marvel_daredevil",
+        "marvel_she_hulk"
+      ]
+    },
+    {
+      "id": "marvel_elektra",
+      "word": "Elektra",
+      "difficulty": "medium",
+      "hints": [
+        "Discipline",
+        "Conflict",
+        "Stealth"
+      ],
+      "related": [
+        "marvel_black_widow",
+        "marvel_daredevil",
+        "marvel_psylocke"
+      ]
+    },
+    {
+      "id": "marvel_luke_cage",
+      "word": "Luke Cage",
+      "difficulty": "medium",
+      "hints": [
+        "Protection",
+        "Durability",
+        "City life"
+      ],
+      "related": [
+        "marvel_jessica_jones",
+        "marvel_colossus",
+        "marvel_iron_fist"
+      ]
+    },
+    {
+      "id": "marvel_bullseye",
+      "word": "Bullseye",
+      "difficulty": "medium",
+      "hints": [
+        "Precision",
+        "Obsession",
+        "Violence"
+      ],
+      "related": [
+        "marvel_hawkeye",
+        "marvel_punisher",
+        "marvel_taskmaster"
+      ]
+    },
+    {
+      "id": "marvel_khonshu",
+      "word": "Khonshu",
+      "difficulty": "medium",
+      "hints": [
+        "Devotion",
+        "Authority",
+        "Ancient power"
+      ],
+      "related": [
+        "marvel_odin",
+        "marvel_moon_knight",
+        "marvel_mephisto"
+      ]
+    },
+    {
+      "id": "marvel_cable",
+      "word": "Cable",
+      "difficulty": "medium",
+      "hints": [
+        "Military",
+        "Future",
+        "Discipline"
+      ],
+      "related": [
+        "marvel_bishop",
+        "marvel_winter_soldier",
+        "marvel_kang_the_conqueror"
+      ]
+    },
+    {
+      "id": "marvel_colossus",
+      "word": "Colossus",
+      "difficulty": "medium",
+      "hints": [
+        "Durability",
+        "Loyalty",
+        "Strength"
+      ],
+      "related": [
+        "marvel_the_thing",
+        "marvel_luke_cage",
+        "marvel_juggernaut"
+      ]
+    },
+    {
+      "id": "marvel_sabretooth",
+      "word": "Sabretooth",
+      "difficulty": "medium",
+      "hints": [
+        "Instinct",
+        "Violence",
+        "Survival"
+      ],
+      "related": [
+        "marvel_wolverine",
+        "marvel_x_23",
+        "marvel_kraven_the_hunter"
+      ]
+    },
+    {
+      "id": "marvel_psylocke",
+      "word": "Psylocke",
+      "difficulty": "medium",
+      "hints": [
+        "Discipline",
+        "Mental power",
+        "Combat"
+      ],
+      "related": [
+        "marvel_elektra",
+        "marvel_jean_grey",
+        "marvel_emma_frost"
+      ]
+    },
+    {
+      "id": "marvel_emma_frost",
+      "word": "Emma Frost",
+      "difficulty": "medium",
+      "hints": [
+        "Mental power",
+        "Confidence",
+        "Influence"
+      ],
+      "related": [
+        "marvel_jean_grey",
+        "marvel_professor_x",
+        "marvel_psylocke"
+      ]
+    },
+    {
+      "id": "marvel_kitty_pryde",
+      "word": "Kitty Pryde",
+      "difficulty": "medium",
+      "hints": [
+        "Mobility",
+        "Youth",
+        "Mutant"
+      ],
+      "related": [
+        "marvel_ghost",
+        "marvel_nightcrawler",
+        "marvel_invisible_woman"
+      ]
+    },
+    {
+      "id": "marvel_x_23",
+      "word": "X-23",
+      "difficulty": "medium",
+      "hints": [
+        "Training",
+        "Identity",
+        "Survival"
+      ],
+      "related": [
+        "marvel_wolverine",
+        "marvel_sabretooth",
+        "marvel_winter_soldier"
+      ]
+    },
+    {
+      "id": "marvel_bishop",
+      "word": "Bishop",
+      "difficulty": "medium",
+      "hints": [
+        "Discipline",
+        "Energy",
+        "Future"
+      ],
+      "related": [
+        "marvel_cable",
+        "marvel_gambit",
+        "marvel_cyclops"
+      ]
+    },
+    {
+      "id": "marvel_domino",
+      "word": "Domino",
+      "difficulty": "medium",
+      "hints": [
+        "Mercenary",
+        "Confidence",
+        "Adaptability"
+      ],
+      "related": [
+        "marvel_deadpool",
+        "marvel_black_cat",
+        "marvel_gambit"
+      ]
+    },
+    {
+      "id": "marvel_kraven_the_hunter",
+      "word": "Kraven the Hunter",
+      "difficulty": "medium",
+      "hints": [
+        "Obsession",
+        "Instinct",
+        "Honor"
+      ],
+      "related": [
+        "marvel_sabretooth",
+        "marvel_black_panther",
+        "marvel_punisher"
+      ]
+    },
+    {
+      "id": "marvel_black_cat",
+      "word": "Black Cat",
+      "difficulty": "medium",
+      "hints": [
+        "Agility",
+        "Independence",
+        "Stealth"
+      ],
+      "related": [
+        "marvel_spider_gwen",
+        "marvel_black_widow",
+        "marvel_domino"
+      ]
+    },
+    {
+      "id": "marvel_scorpion",
+      "word": "Scorpion",
+      "difficulty": "medium",
+      "hints": [
+        "Aggression",
+        "Enhancement",
+        "Armor"
+      ],
+      "related": [
+        "marvel_rhino",
+        "marvel_lizard",
+        "marvel_shocker"
+      ]
+    },
+    {
+      "id": "marvel_shocker",
+      "word": "Shocker",
+      "difficulty": "medium",
+      "hints": [
+        "Technology",
+        "Force",
+        "Crime"
+      ],
+      "related": [
+        "marvel_electro",
+        "marvel_scorpion",
+        "marvel_vulture"
+      ]
+    },
+    {
+      "id": "marvel_hobgoblin",
+      "word": "Hobgoblin",
+      "difficulty": "medium",
+      "hints": [
+        "Technology",
+        "Deception",
+        "Crime"
+      ],
+      "related": [
+        "marvel_green_goblin",
+        "marvel_mysterio",
+        "marvel_vulture"
+      ]
+    },
+    {
+      "id": "marvel_taskmaster",
+      "word": "Taskmaster",
+      "difficulty": "medium",
+      "hints": [
+        "Adaptation",
+        "Training",
+        "Precision"
+      ],
+      "related": [
+        "marvel_black_widow",
+        "marvel_hawkeye",
+        "marvel_bullseye"
+      ]
+    },
+    {
+      "id": "marvel_adam_warlock",
+      "word": "Adam Warlock",
+      "difficulty": "medium",
+      "hints": [
+        "Purpose",
+        "Space",
+        "Energy"
+      ],
+      "related": [
+        "marvel_silver_surfer",
+        "marvel_vision",
+        "marvel_captain_marvel"
+      ]
+    },
+    {
+      "id": "marvel_korg",
+      "word": "Korg",
+      "difficulty": "medium",
+      "hints": [
+        "Durability",
+        "Humor",
+        "Loyalty"
+      ],
+      "related": [
+        "marvel_the_thing",
+        "marvel_drax",
+        "marvel_groot"
+      ]
+    },
+    {
+      "id": "marvel_hercules",
+      "word": "Hercules",
+      "difficulty": "medium",
+      "hints": [
+        "Strength",
+        "Confidence",
+        "Ancient power"
+      ],
+      "related": [
+        "marvel_thor",
+        "marvel_ares",
+        "marvel_beta_ray_bill"
+      ]
+    },
+    {
+      "id": "marvel_namor",
+      "word": "Namor",
+      "difficulty": "medium",
+      "hints": [
+        "Royalty",
+        "Pride",
+        "Protection"
+      ],
+      "related": [
+        "marvel_black_panther",
+        "marvel_thor",
+        "marvel_black_bolt"
+      ]
+    },
+    {
+      "id": "marvel_man_thing",
+      "word": "Man-Thing",
+      "difficulty": "medium",
+      "hints": [
+        "Nature",
+        "Isolation",
+        "Transformation"
+      ],
+      "related": [
+        "marvel_groot",
+        "marvel_lizard",
+        "marvel_hulk"
+      ]
+    },
+    {
+      "id": "marvel_baron_zemo",
+      "word": "Baron Zemo",
+      "difficulty": "medium",
+      "hints": [
+        "Strategy",
+        "Revenge",
+        "Conviction"
+      ],
+      "related": [
+        "marvel_red_skull",
+        "marvel_killmonger",
+        "marvel_kingpin"
+      ]
+    },
+    {
+      "id": "marvel_dormammu",
+      "word": "Dormammu",
+      "difficulty": "medium",
+      "hints": [
+        "Conquest",
+        "Darkness",
+        "Mysticism"
+      ],
+      "related": [
+        "marvel_mephisto",
+        "marvel_knull",
+        "marvel_beyonder"
+      ]
+    },
+    {
+      "id": "marvel_modok",
+      "word": "MODOK",
+      "difficulty": "medium",
+      "hints": [
+        "Intelligence",
+        "Ambition",
+        "Experimentation"
+      ],
+      "related": [
+        "marvel_arnim_zola",
+        "marvel_ultron",
+        "marvel_mister_sinister"
+      ]
+    },
+    {
+      "id": "marvel_mister_sinister",
+      "word": "Mister Sinister",
+      "difficulty": "medium",
+      "hints": [
+        "Experimentation",
+        "Ambition",
+        "Evolution"
+      ],
+      "related": [
+        "marvel_apocalypse",
+        "marvel_modok",
+        "marvel_doctor_doom"
+      ]
+    },
+    {
+      "id": "marvel_happy_hogan",
+      "word": "Happy Hogan",
+      "difficulty": "medium",
+      "hints": [
+        "Loyalty",
+        "Support",
+        "Protection"
+      ],
+      "related": [
+        "marvel_pepper_potts",
+        "marvel_aunt_may",
+        "marvel_nick_fury"
+      ]
+    },
+    {
+      "id": "marvel_grandmaster",
+      "word": "Grandmaster",
+      "difficulty": "medium",
+      "hints": [
+        "Authority",
+        "Competition",
+        "Space"
+      ],
+      "related": [
+        "marvel_the_watcher",
+        "marvel_beyonder",
+        "marvel_ego"
+      ]
+    },
+    {
+      "id": "marvel_stick",
+      "word": "Stick",
+      "difficulty": "hard",
+      "hints": [
+        "Mentorship",
+        "Discipline",
+        "Combat"
+      ],
+      "related": [
+        "marvel_daredevil",
+        "marvel_ancient_one",
+        "marvel_iron_fist"
+      ]
+    },
+    {
+      "id": "marvel_the_one_above_all",
+      "word": "The One Above All",
+      "difficulty": "hard",
+      "hints": [
+        "Creation",
+        "Existence",
+        "Authority"
+      ],
+      "related": [
+        "marvel_living_tribunal",
+        "marvel_eternity",
+        "marvel_beyonder"
+      ]
+    },
+    {
+      "id": "marvel_living_tribunal",
+      "word": "Living Tribunal",
+      "difficulty": "hard",
+      "hints": [
+        "Balance",
+        "Judgment",
+        "Authority"
+      ],
+      "related": [
+        "marvel_the_watcher",
+        "marvel_eternity",
+        "marvel_the_one_above_all"
+      ]
+    },
+    {
+      "id": "marvel_molecule_man",
+      "word": "Molecule Man",
+      "difficulty": "hard",
+      "hints": [
+        "Potential",
+        "Control",
+        "Reality"
+      ],
+      "related": [
+        "marvel_beyonder",
+        "marvel_scarlet_witch",
+        "marvel_sentry"
+      ]
+    },
+    {
+      "id": "marvel_ares",
+      "word": "Ares",
+      "difficulty": "hard",
+      "hints": [
+        "Conflict",
+        "Strength",
+        "Ancient power"
+      ],
+      "related": [
+        "marvel_hercules",
+        "marvel_thor",
+        "marvel_hela"
+      ]
+    },
+    {
+      "id": "marvel_beyonder",
+      "word": "Beyonder",
+      "difficulty": "hard",
+      "hints": [
+        "Curiosity",
+        "Reality",
+        "Power"
+      ],
+      "related": [
+        "marvel_molecule_man",
+        "marvel_grandmaster",
+        "marvel_the_one_above_all"
+      ]
+    },
+    {
+      "id": "marvel_beta_ray_bill",
+      "word": "Beta Ray Bill",
+      "difficulty": "hard",
+      "hints": [
+        "Honor",
+        "Strength",
+        "Space"
+      ],
+      "related": [
+        "marvel_thor",
+        "marvel_jane_foster",
+        "marvel_hercules"
+      ]
+    },
+    {
+      "id": "marvel_annihilus",
+      "word": "Annihilus",
+      "difficulty": "hard",
+      "hints": [
+        "Survival",
+        "Conquest",
+        "Space"
+      ],
+      "related": [
+        "marvel_thanos",
+        "marvel_galactus",
+        "marvel_ronan_the_accuser"
+      ]
+    },
+    {
+      "id": "marvel_knull",
+      "word": "Knull",
+      "difficulty": "hard",
+      "hints": [
+        "Darkness",
+        "Creation",
+        "Control"
+      ],
+      "related": [
+        "marvel_venom",
+        "marvel_carnage",
+        "marvel_dormammu"
+      ]
+    },
+    {
+      "id": "marvel_mistress_death",
+      "word": "Mistress Death",
+      "difficulty": "hard",
+      "hints": [
+        "Existence",
+        "Influence",
+        "Finality"
+      ],
+      "related": [
+        "marvel_eternity",
+        "marvel_thanos",
+        "marvel_hela"
+      ]
+    },
+    {
+      "id": "marvel_eternity",
+      "word": "Eternity",
+      "difficulty": "hard",
+      "hints": [
+        "Existence",
+        "Scale",
+        "Space"
+      ],
+      "related": [
+        "marvel_living_tribunal",
+        "marvel_the_one_above_all",
+        "marvel_mistress_death"
+      ]
+    },
+    {
+      "id": "marvel_makkari",
+      "word": "Makkari",
+      "difficulty": "hard",
+      "hints": [
+        "Mobility",
+        "Loyalty",
+        "Ancient power"
+      ],
+      "related": [
+        "marvel_quicksilver",
+        "marvel_ikaris"
+      ]
+    },
+    {
+      "id": "marvel_ikaris",
+      "word": "Ikaris",
+      "difficulty": "hard",
+      "hints": [
+        "Duty",
+        "Energy",
+        "Loyalty"
+      ],
+      "related": [
+        "marvel_sentry",
+        "marvel_captain_marvel",
+        "marvel_makkari"
+      ]
+    },
+    {
+      "id": "marvel_arthur_harrow",
+      "word": "Arthur Harrow",
+      "difficulty": "hard",
+      "hints": [
+        "Devotion",
+        "Judgment",
+        "Conviction"
+      ],
+      "related": [
+        "marvel_khonshu",
+        "marvel_moon_knight"
+      ]
+    },
+    {
+      "id": "marvel_sprite",
+      "word": "Sprite",
+      "difficulty": "hard",
+      "hints": [
+        "Appearance",
+        "Deception",
+        "Longing"
+      ],
+      "related": [
+        "marvel_loki",
+        "marvel_mysterio",
+        "marvel_mystique"
+      ]
+    },
+    {
+      "id": "marvel_wenwu",
+      "word": "Wenwu",
+      "difficulty": "hard",
+      "hints": [
+        "Family",
+        "Legacy",
+        "Ambition"
+      ],
+      "related": [
+        "marvel_shang_chi",
+        "marvel_killmonger",
+        "marvel_odin"
+      ]
+    },
+    {
+      "id": "marvel_whiplash",
+      "word": "Whiplash",
+      "difficulty": "hard",
+      "hints": [
+        "Revenge",
+        "Engineering",
+        "Technology"
+      ],
+      "related": [
+        "marvel_iron_man",
+        "marvel_shocker",
+        "marvel_doctor_octopus"
+      ]
+    },
+    {
+      "id": "marvel_arnim_zola",
+      "word": "Arnim Zola",
+      "difficulty": "hard",
+      "hints": [
+        "Intelligence",
+        "Experimentation",
+        "Military"
+      ],
+      "related": [
+        "marvel_red_skull",
+        "marvel_modok",
+        "marvel_ultron"
+      ]
+    },
+    {
+      "id": "marvel_ghost",
+      "word": "Ghost",
+      "difficulty": "hard",
+      "hints": [
+        "Mobility",
+        "Survival",
+        "Stealth"
+      ],
+      "related": [
+        "marvel_kitty_pryde",
+        "marvel_invisible_woman",
+        "marvel_ant_man"
+      ]
+    },
+    {
+      "id": "marvel_black_bolt",
+      "word": "Black Bolt",
+      "difficulty": "hard",
+      "hints": [
+        "Duty",
+        "Restraint",
+        "Royalty"
+      ],
+      "related": [
+        "marvel_namor",
+        "marvel_black_panther",
+        "marvel_thor"
+      ]
+    }
+  ]
+}

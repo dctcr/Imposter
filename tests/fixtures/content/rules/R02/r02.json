@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "r02",
+  "name": "R02 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "r02_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "r02_beta"
+      ]
+    },
+    {
+      "id": "r02_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "r02_alpha"
+      ]
+    },
+    {
+      "id": "r02_gamma",
+      "word": "Gamma",
+      "difficulty": "hard",
+      "hints": [
+        "Third",
+        "Rays"
+      ],
+      "related": [
+        "r02_alpha",
+        "r02_gamma"
+      ]
+    }
+  ]
+}

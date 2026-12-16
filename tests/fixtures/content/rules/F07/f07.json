@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "f07",
+  "language": "en",
+  "words": [
+    {
+      "id": "f07_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "f07_beta"
+      ]
+    },
+    {
+      "id": "f07_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "f07_alpha"
+      ]
+    }
+  ]
+}

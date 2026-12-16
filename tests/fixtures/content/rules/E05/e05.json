@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "e05",
+  "name": "E05 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "e05_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "e05_beta"
+      ]
+    },
+    {
+      "id": "e05_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "e05_alpha"
+      ]
+    },
+    {
+      "id": "e05_gamma",
+      "word": "Supercalifragilistic Expialidocious Umbrella",
+      "difficulty": "hard",
+      "hints": [
+        "Nanny",
+        "Chimney"
+      ],
+      "related": [
+        "e05_alpha"
+      ]
+    }
+  ]
+}

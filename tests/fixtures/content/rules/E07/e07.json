@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "e07",
+  "name": "E07 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "e07_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "e07_beta"
+      ]
+    },
+    {
+      "id": "e07_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "e07_alpha"
+      ]
+    }
+  ]
+}

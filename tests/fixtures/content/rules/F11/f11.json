@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "f11",
+  "name": "F11 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "f11_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "f11_beta"
+      ]
+    },
+    {
+      "id": "f11_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "f11_alpha"
+      ]
+    }
+  ],
+  "description": 123
+}

@@ -1,0 +1,111 @@
+# PyInstaller spec: one-folder, windowed build of Imposter Game (spec §8.3, D-29).
+#
+# Build from the repository root with the build dependency group installed:
+#
+#     uv sync --locked --group build
+#     uv run pyinstaller packaging/imposter.spec --noconfirm --clean
+#
+# Output: dist/ImposterGame/ (Windows, Linux) or dist/ImposterGame.app (macOS).
+# Check it with:  <executable> --self-test   (QT_QPA_PLATFORM=offscreen when headless)
+
+import shutil
+import sys
+from pathlib import Path
+
+from PyInstaller.utils.hooks import collect_data_files
+
+ROOT = Path(SPECPATH).resolve().parent  # noqa: F821 (SPECPATH is set by PyInstaller)
+sys.path.insert(0, str(ROOT / "src"))
+
+from imposter import APP_DISPLAY_NAME, APP_ID, __version__  # noqa: E402
+
+LICENSES = [
+    (str(ROOT / "LICENSE"), "licenses"),  # Apache-2.0, this application
+    (str(ROOT / "packaging" / "licenses" / "LGPL-3.0.txt"), "licenses"),  # Qt, PySide6
+    (str(ROOT / "src" / "imposter" / "ui" / "assets" / "fonts" / "OFL.txt"), "licenses"),
+]
+
+# Category files, the font and the help text, at their package paths, so that
+# importlib.resources finds them exactly as it does in development.
+datas = collect_data_files("imposter", excludes=["**/__pycache__/**"]) + LICENSES
+
+# Only QtCore, QtGui and QtWidgets are used (§8.3: leave the rest of Qt out).
+excludes = [
+    "tkinter",
+    "unittest",
+    "pydoc",
+    "PySide6.QtNetwork",
+    "PySide6.QtQml",
+    "PySide6.QtQuick",
+    "PySide6.QtQuickWidgets",
+    "PySide6.QtOpenGL",
+    "PySide6.QtOpenGLWidgets",
+    "PySide6.QtPrintSupport",
+    "PySide6.QtSql",
+    "PySide6.QtTest",
+    "PySide6.QtConcurrent",
+    "PySide6.QtDBus",
+    "PySide6.QtDesigner",
+    "PySide6.QtHelp",
+    "PySide6.QtUiTools",
+    "PySide6.QtXml",
+]
+
+a = Analysis(  # noqa: F821
+    [str(ROOT / "src" / "imposter" / "__main__.py")],
+    pathex=[str(ROOT / "src")],
+    datas=datas,
+    excludes=excludes,
+    noarchive=False,
+    optimize=0,  # keep asserts: they guard invariants (audit T-5)
+)
+
+# Qt's own translations: the app installs no QTranslator (English only), so they are
+# 7 MB of dead weight (NFR-12, the 150 MB budget).
+a.datas = [d for d in a.datas if "/Qt/translations/" not in d[0].replace("\\", "/")]
+
+# Strip debug symbols on Linux only: the bundled libpython is not stripped (about 20 MB
+# of symbols). macOS signatures and Windows binaries must stay as they are.
+STRIP = sys.platform.startswith("linux")
+
+pyz = PYZ(a.pure)  # noqa: F821
+
+exe = EXE(  # noqa: F821
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name=APP_ID,
+    console=False,  # windowed: --self-test reports through its exit code
+    debug=False,
+    strip=STRIP,
+    upx=False,  # UPX slows start-up and upsets virus scanners
+)
+
+coll = COLLECT(  # noqa: F821
+    exe,
+    a.binaries,
+    a.datas,
+    name=APP_ID,
+    strip=STRIP,
+    upx=False,
+)
+
+if sys.platform == "darwin":
+    app = BUNDLE(  # noqa: F821
+        coll,
+        name=f"{APP_ID}.app",
+        bundle_identifier=f"io.github.dctcr.{APP_ID}",
+        version=__version__,
+        info_plist={
+            "CFBundleDisplayName": APP_DISPLAY_NAME,
+            "CFBundleShortVersionString": __version__,
+            "NSHighResolutionCapable": True,
+        },
+    )
+else:
+    # Also put the license texts next to the executable, where people look for them.
+    target = Path(DISTPATH) / APP_ID / "licenses"  # noqa: F821
+    target.mkdir(parents=True, exist_ok=True)
+    for source, _folder in LICENSES:
+        shutil.copy2(source, target / Path(source).name)

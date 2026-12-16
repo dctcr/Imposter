@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "r04",
+  "name": "R04 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "r04_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "r04_beta"
+      ]
+    },
+    {
+      "id": "r04_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "r04_alpha"
+      ]
+    },
+    {
+      "id": "r04_gamma",
+      "word": "Gamma",
+      "difficulty": "hard",
+      "hints": [
+        "Third",
+        "Rays"
+      ],
+      "related": [
+        "r04_alpha",
+        "r04_alpha"
+      ]
+    }
+  ]
+}

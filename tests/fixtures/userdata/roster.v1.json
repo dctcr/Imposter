@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "players": [
+    { "id": "8f14e45fceea4c2aa1f3b6d2c0e9a7b1", "name": "Alex", "active": true, "color": 0 },
+    { "id": "c9f0f895fb98443b9d1b2e3a4c5d6e7f", "name": "Sam", "active": false, "color": 5 },
+    { "id": "45c48cce2e2d4fbdaa1afc51c7c6ad26", "name": "Jordan", "active": true }
+  ]
+}

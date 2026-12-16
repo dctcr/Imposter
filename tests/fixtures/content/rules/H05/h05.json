@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "h05",
+  "name": "H05 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "h05_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "h05_beta"
+      ]
+    },
+    {
+      "id": "h05_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "h05_alpha"
+      ]
+    },
+    {
+      "id": "h05_gamma",
+      "word": "Gamma",
+      "difficulty": "hard",
+      "hints": [
+        "Third",
+        "An extremely long hint that keeps on going"
+      ],
+      "related": [
+        "h05_alpha"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "r07",
+  "name": "R07 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "r07_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "r07_beta"
+      ]
+    },
+    {
+      "id": "r07_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "r07_alpha"
+      ]
+    },
+    {
+      "id": "r07_gamma",
+      "word": "Beta Max",
+      "difficulty": "hard",
+      "hints": [
+        "Tape",
+        "Format"
+      ],
+      "related": [
+        "r07_beta"
+      ]
+    }
+  ]
+}

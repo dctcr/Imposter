@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "t01",
+  "name": "T01 Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "t01_alpha",
+      "word": "Alpha",
+      "difficulty": "easy",
+      "hints": [
+        "First",
+        "Greek"
+      ],
+      "related": [
+        "t01_beta"
+      ]
+    },
+    {
+      "id": "t01_beta",
+      "word": "Beta",
+      "difficulty": "medium",
+      "hints": [
+        "Second",
+        "Test"
+      ],
+      "related": [
+        "t01_alpha"
+      ]
+    },
+    {
+      "id": "t01_gamma",
+      "word": "Gamma",
+      "difficulty": "hard",
+      "hints": [
+        "Third",
+        "Rays"
+      ],
+      "related": [
+        "t01_alpha"
+      ],
+      "tags": [
+        "Bad Tag"
+      ]
+    }
+  ]
+}

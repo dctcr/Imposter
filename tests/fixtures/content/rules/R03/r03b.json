@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "r03b",
+  "name": "R03B Case",
+  "language": "en",
+  "words": [
+    {
+      "id": "r03b_epsilon",
+      "word": "Epsilon",
+      "difficulty": "easy",
+      "hints": [
+        "Fifth",
+        "Small"
+      ],
+      "related": [
+        "r03b_delta"
+      ]
+    },
+    {
+      "id": "r03b_delta",
+      "word": "Delta",
+      "difficulty": "medium",
+      "hints": [
+        "Fourth",
+        "River"
+      ],
+      "related": [
+        "r03b_epsilon"
+      ]
+    }
+  ]
+}

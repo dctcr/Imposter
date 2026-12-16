@@ -1,0 +1,2197 @@
+{
+  "schema_version": 1,
+  "id": "objects",
+  "name": "Objects",
+  "language": "en",
+  "words": [
+    {
+      "id": "objects_chair",
+      "word": "Chair",
+      "difficulty": "easy",
+      "hints": [
+        "Furniture",
+        "Support",
+        "Indoor"
+      ],
+      "related": [
+        "objects_stool",
+        "objects_couch"
+      ]
+    },
+    {
+      "id": "objects_table",
+      "word": "Table",
+      "difficulty": "easy",
+      "hints": [
+        "Surface",
+        "Gathering",
+        "Wooden"
+      ],
+      "related": [
+        "objects_desk",
+        "objects_bookshelf"
+      ]
+    },
+    {
+      "id": "objects_couch",
+      "word": "Couch",
+      "difficulty": "easy",
+      "hints": [
+        "Comfort",
+        "Living room",
+        "Cushioned"
+      ],
+      "related": [
+        "objects_chair",
+        "objects_bed",
+        "objects_mattress"
+      ]
+    },
+    {
+      "id": "objects_bed",
+      "word": "Bed",
+      "difficulty": "easy",
+      "hints": [
+        "Rest",
+        "Comfort",
+        "Night"
+      ],
+      "related": [
+        "objects_couch",
+        "objects_mattress"
+      ]
+    },
+    {
+      "id": "objects_pillow",
+      "word": "Pillow",
+      "difficulty": "easy",
+      "hints": [
+        "Soft",
+        "Support",
+        "Rest"
+      ],
+      "related": [
+        "objects_blanket",
+        "objects_mattress"
+      ]
+    },
+    {
+      "id": "objects_blanket",
+      "word": "Blanket",
+      "difficulty": "easy",
+      "hints": [
+        "Warmth",
+        "Soft",
+        "Layer"
+      ],
+      "related": [
+        "objects_towel",
+        "objects_pillow",
+        "objects_rug"
+      ]
+    },
+    {
+      "id": "objects_lamp",
+      "word": "Lamp",
+      "difficulty": "easy",
+      "hints": [
+        "Indoor",
+        "Brightness",
+        "Electric"
+      ],
+      "related": [
+        "objects_flashlight",
+        "objects_projector"
+      ]
+    },
+    {
+      "id": "objects_mirror",
+      "word": "Mirror",
+      "difficulty": "easy",
+      "hints": [
+        "Glass",
+        "Appearance",
+        "Mounted"
+      ],
+      "related": [
+        "objects_window",
+        "objects_magnifying_glass"
+      ]
+    },
+    {
+      "id": "objects_wall_clock",
+      "word": "Wall Clock",
+      "difficulty": "easy",
+      "hints": [
+        "Routine",
+        "Mounted",
+        "Numbers"
+      ],
+      "related": [
+        "objects_wristwatch",
+        "objects_hourglass",
+        "objects_sundial"
+      ]
+    },
+    {
+      "id": "objects_rug",
+      "word": "Rug",
+      "difficulty": "easy",
+      "hints": [
+        "Fabric",
+        "Decorative",
+        "Underfoot"
+      ],
+      "related": [
+        "objects_blanket",
+        "objects_towel",
+        "objects_curtain"
+      ]
+    },
+    {
+      "id": "objects_door",
+      "word": "Door",
+      "difficulty": "easy",
+      "hints": [
+        "Entrance",
+        "Barrier",
+        "Handle"
+      ],
+      "related": [
+        "objects_window",
+        "objects_curtain",
+        "objects_padlock"
+      ]
+    },
+    {
+      "id": "objects_window",
+      "word": "Window",
+      "difficulty": "easy",
+      "hints": [
+        "Frame",
+        "Glass",
+        "Opening"
+      ],
+      "related": [
+        "objects_door",
+        "objects_mirror",
+        "objects_curtain"
+      ]
+    },
+    {
+      "id": "objects_curtain",
+      "word": "Curtain",
+      "difficulty": "easy",
+      "hints": [
+        "Fabric",
+        "Privacy",
+        "Decorative"
+      ],
+      "related": [
+        "objects_blanket",
+        "objects_rug",
+        "objects_door"
+      ]
+    },
+    {
+      "id": "objects_bookshelf",
+      "word": "Bookshelf",
+      "difficulty": "easy",
+      "hints": [
+        "Storage",
+        "Wooden",
+        "Organized"
+      ],
+      "related": [
+        "objects_drawer",
+        "objects_desk",
+        "objects_table"
+      ]
+    },
+    {
+      "id": "objects_drawer",
+      "word": "Drawer",
+      "difficulty": "easy",
+      "hints": [
+        "Storage",
+        "Handle",
+        "Hidden"
+      ],
+      "related": [
+        "objects_bookshelf",
+        "objects_desk",
+        "objects_suitcase"
+      ]
+    },
+    {
+      "id": "objects_desk",
+      "word": "Desk",
+      "difficulty": "easy",
+      "hints": [
+        "Work",
+        "Surface",
+        "Furniture"
+      ],
+      "related": [
+        "objects_table",
+        "objects_bookshelf",
+        "objects_drawer"
+      ]
+    },
+    {
+      "id": "objects_stool",
+      "word": "Stool",
+      "difficulty": "easy",
+      "hints": [
+        "Support",
+        "Compact",
+        "Furniture"
+      ],
+      "related": [
+        "objects_chair",
+        "objects_ladder"
+      ]
+    },
+    {
+      "id": "objects_mattress",
+      "word": "Mattress",
+      "difficulty": "easy",
+      "hints": [
+        "Comfort",
+        "Support",
+        "Soft"
+      ],
+      "related": [
+        "objects_bed",
+        "objects_pillow",
+        "objects_couch"
+      ]
+    },
+    {
+      "id": "objects_vase",
+      "word": "Vase",
+      "difficulty": "easy",
+      "hints": [
+        "Decorative",
+        "Container",
+        "Fragile"
+      ],
+      "related": [
+        "objects_bottle",
+        "objects_mug",
+        "objects_bowl"
+      ]
+    },
+    {
+      "id": "objects_broom",
+      "word": "Broom",
+      "difficulty": "easy",
+      "hints": [
+        "Cleaning",
+        "Handle",
+        "Floor"
+      ],
+      "related": [
+        "objects_mop",
+        "objects_vacuum_cleaner",
+        "objects_rake"
+      ]
+    },
+    {
+      "id": "objects_mop",
+      "word": "Mop",
+      "difficulty": "easy",
+      "hints": [
+        "Cleaning",
+        "Handle",
+        "Moisture"
+      ],
+      "related": [
+        "objects_broom",
+        "objects_vacuum_cleaner",
+        "objects_sponge"
+      ]
+    },
+    {
+      "id": "objects_vacuum_cleaner",
+      "word": "Vacuum Cleaner",
+      "difficulty": "easy",
+      "hints": [
+        "Cleaning",
+        "Dust",
+        "Household"
+      ],
+      "related": [
+        "objects_broom",
+        "objects_mop",
+        "objects_hair_dryer"
+      ]
+    },
+    {
+      "id": "objects_trash_can",
+      "word": "Trash Can",
+      "difficulty": "easy",
+      "hints": [
+        "Container",
+        "Household",
+        "Disposal"
+      ],
+      "related": [
+        "objects_bucket",
+        "objects_paper_shredder"
+      ]
+    },
+    {
+      "id": "objects_bucket",
+      "word": "Bucket",
+      "difficulty": "easy",
+      "hints": [
+        "Container",
+        "Handle",
+        "Utility"
+      ],
+      "related": [
+        "objects_cooking_pot",
+        "objects_trash_can",
+        "objects_bowl"
+      ]
+    },
+    {
+      "id": "objects_sponge",
+      "word": "Sponge",
+      "difficulty": "easy",
+      "hints": [
+        "Absorbent",
+        "Cleaning",
+        "Soft"
+      ],
+      "related": [
+        "objects_towel",
+        "objects_mop",
+        "objects_soap"
+      ]
+    },
+    {
+      "id": "objects_towel",
+      "word": "Towel",
+      "difficulty": "easy",
+      "hints": [
+        "Fabric",
+        "Absorbent",
+        "Bathroom"
+      ],
+      "related": [
+        "objects_blanket",
+        "objects_sponge",
+        "objects_rug"
+      ]
+    },
+    {
+      "id": "objects_toothbrush",
+      "word": "Toothbrush",
+      "difficulty": "easy",
+      "hints": [
+        "Routine",
+        "Hygiene",
+        "Handle"
+      ],
+      "related": [
+        "objects_hairbrush",
+        "objects_razor",
+        "objects_comb"
+      ]
+    },
+    {
+      "id": "objects_toothpaste",
+      "word": "Toothpaste",
+      "difficulty": "easy",
+      "hints": [
+        "Routine",
+        "Hygiene",
+        "Squeezable"
+      ],
+      "related": [
+        "objects_soap",
+        "objects_toothbrush"
+      ]
+    },
+    {
+      "id": "objects_soap",
+      "word": "Soap",
+      "difficulty": "easy",
+      "hints": [
+        "Hygiene",
+        "Scented",
+        "Bathroom"
+      ],
+      "related": [
+        "objects_toothpaste",
+        "objects_sponge"
+      ]
+    },
+    {
+      "id": "objects_hairbrush",
+      "word": "Hairbrush",
+      "difficulty": "easy",
+      "hints": [
+        "Grooming",
+        "Handle",
+        "Routine"
+      ],
+      "related": [
+        "objects_comb",
+        "objects_toothbrush",
+        "objects_hair_dryer"
+      ]
+    },
+    {
+      "id": "objects_comb",
+      "word": "Comb",
+      "difficulty": "easy",
+      "hints": [
+        "Grooming",
+        "Portable",
+        "Plastic"
+      ],
+      "related": [
+        "objects_hairbrush",
+        "objects_toothbrush"
+      ]
+    },
+    {
+      "id": "objects_razor",
+      "word": "Razor",
+      "difficulty": "easy",
+      "hints": [
+        "Grooming",
+        "Precision",
+        "Handle"
+      ],
+      "related": [
+        "objects_nail_clippers",
+        "objects_scissors",
+        "objects_toothbrush"
+      ]
+    },
+    {
+      "id": "objects_scissors",
+      "word": "Scissors",
+      "difficulty": "easy",
+      "hints": [
+        "Cutting",
+        "Handheld",
+        "Metal"
+      ],
+      "related": [
+        "objects_nail_clippers",
+        "objects_knife",
+        "objects_pliers"
+      ]
+    },
+    {
+      "id": "objects_nail_clippers",
+      "word": "Nail Clippers",
+      "difficulty": "easy",
+      "hints": [
+        "Grooming",
+        "Compact",
+        "Metal"
+      ],
+      "related": [
+        "objects_scissors",
+        "objects_razor",
+        "objects_pliers"
+      ]
+    },
+    {
+      "id": "objects_hair_dryer",
+      "word": "Hair Dryer",
+      "difficulty": "easy",
+      "hints": [
+        "Electric",
+        "Grooming",
+        "Warmth"
+      ],
+      "related": [
+        "objects_hairbrush",
+        "objects_vacuum_cleaner"
+      ]
+    },
+    {
+      "id": "objects_umbrella",
+      "word": "Umbrella",
+      "difficulty": "easy",
+      "hints": [
+        "Portable",
+        "Weather",
+        "Protection"
+      ],
+      "related": [
+        "objects_hat",
+        "objects_curtain",
+        "objects_sunglasses"
+      ]
+    },
+    {
+      "id": "objects_backpack",
+      "word": "Backpack",
+      "difficulty": "easy",
+      "hints": [
+        "Storage",
+        "Travel",
+        "Straps"
+      ],
+      "related": [
+        "objects_purse",
+        "objects_suitcase"
+      ]
+    },
+    {
+      "id": "objects_purse",
+      "word": "Purse",
+      "difficulty": "easy",
+      "hints": [
+        "Personal",
+        "Portable",
+        "Storage"
+      ],
+      "related": [
+        "objects_wallet",
+        "objects_backpack",
+        "objects_suitcase"
+      ]
+    },
+    {
+      "id": "objects_wallet",
+      "word": "Wallet",
+      "difficulty": "easy",
+      "hints": [
+        "Personal",
+        "Pocket",
+        "Foldable"
+      ],
+      "related": [
+        "objects_purse",
+        "objects_backpack"
+      ]
+    },
+    {
+      "id": "objects_suitcase",
+      "word": "Suitcase",
+      "difficulty": "easy",
+      "hints": [
+        "Travel",
+        "Storage",
+        "Handle"
+      ],
+      "related": [
+        "objects_backpack",
+        "objects_purse"
+      ]
+    },
+    {
+      "id": "objects_shoes",
+      "word": "Shoes",
+      "difficulty": "easy",
+      "hints": [
+        "Clothing",
+        "Pair",
+        "Outdoors"
+      ],
+      "related": [
+        "objects_socks",
+        "objects_gloves"
+      ]
+    },
+    {
+      "id": "objects_socks",
+      "word": "Socks",
+      "difficulty": "easy",
+      "hints": [
+        "Fabric",
+        "Pair",
+        "Comfort"
+      ],
+      "related": [
+        "objects_shoes",
+        "objects_gloves"
+      ]
+    },
+    {
+      "id": "objects_hat",
+      "word": "Hat",
+      "difficulty": "easy",
+      "hints": [
+        "Clothing",
+        "Outdoors",
+        "Style"
+      ],
+      "related": [
+        "objects_sunglasses",
+        "objects_gloves",
+        "objects_umbrella"
+      ]
+    },
+    {
+      "id": "objects_sunglasses",
+      "word": "Sunglasses",
+      "difficulty": "easy",
+      "hints": [
+        "Outdoors",
+        "Accessory",
+        "Protection"
+      ],
+      "related": [
+        "objects_hat",
+        "objects_binoculars",
+        "objects_diving_helmet"
+      ]
+    },
+    {
+      "id": "objects_gloves",
+      "word": "Gloves",
+      "difficulty": "easy",
+      "hints": [
+        "Protection",
+        "Pair",
+        "Fabric"
+      ],
+      "related": [
+        "objects_socks",
+        "objects_shoes",
+        "objects_hat"
+      ]
+    },
+    {
+      "id": "objects_belt",
+      "word": "Belt",
+      "difficulty": "easy",
+      "hints": [
+        "Accessory",
+        "Adjustable",
+        "Fastener"
+      ],
+      "related": [
+        "objects_bracelet",
+        "objects_necklace",
+        "objects_wristwatch"
+      ]
+    },
+    {
+      "id": "objects_wristwatch",
+      "word": "Wristwatch",
+      "difficulty": "easy",
+      "hints": [
+        "Accessory",
+        "Routine",
+        "Numbers"
+      ],
+      "related": [
+        "objects_wall_clock",
+        "objects_bracelet",
+        "objects_hourglass"
+      ]
+    },
+    {
+      "id": "objects_necklace",
+      "word": "Necklace",
+      "difficulty": "easy",
+      "hints": [
+        "Jewelry",
+        "Decorative",
+        "Personal"
+      ],
+      "related": [
+        "objects_bracelet",
+        "objects_ring"
+      ]
+    },
+    {
+      "id": "objects_ring",
+      "word": "Ring",
+      "difficulty": "easy",
+      "hints": [
+        "Jewelry",
+        "Small",
+        "Metal"
+      ],
+      "related": [
+        "objects_bracelet",
+        "objects_necklace"
+      ]
+    },
+    {
+      "id": "objects_bracelet",
+      "word": "Bracelet",
+      "difficulty": "easy",
+      "hints": [
+        "Accessory",
+        "Decorative",
+        "Personal"
+      ],
+      "related": [
+        "objects_necklace",
+        "objects_ring",
+        "objects_wristwatch"
+      ]
+    },
+    {
+      "id": "objects_phone",
+      "word": "Phone",
+      "difficulty": "easy",
+      "hints": [
+        "Portable",
+        "Communication",
+        "Screen"
+      ],
+      "related": [
+        "objects_walkie_talkie",
+        "objects_laptop",
+        "objects_camera"
+      ]
+    },
+    {
+      "id": "objects_laptop",
+      "word": "Laptop",
+      "difficulty": "easy",
+      "hints": [
+        "Portable",
+        "Work",
+        "Screen"
+      ],
+      "related": [
+        "objects_phone",
+        "objects_computer_keyboard",
+        "objects_television"
+      ]
+    },
+    {
+      "id": "objects_computer_keyboard",
+      "word": "Computer Keyboard",
+      "difficulty": "easy",
+      "hints": [
+        "Input",
+        "Buttons",
+        "Work"
+      ],
+      "related": [
+        "objects_typewriter",
+        "objects_computer_mouse",
+        "objects_calculator"
+      ]
+    },
+    {
+      "id": "objects_computer_mouse",
+      "word": "Computer Mouse",
+      "difficulty": "easy",
+      "hints": [
+        "Input",
+        "Desk",
+        "Handheld"
+      ],
+      "related": [
+        "objects_computer_keyboard",
+        "objects_remote_control"
+      ]
+    },
+    {
+      "id": "objects_television",
+      "word": "Television",
+      "difficulty": "easy",
+      "hints": [
+        "Entertainment",
+        "Screen",
+        "Indoor"
+      ],
+      "related": [
+        "objects_projector",
+        "objects_laptop"
+      ]
+    },
+    {
+      "id": "objects_remote_control",
+      "word": "Remote Control",
+      "difficulty": "easy",
+      "hints": [
+        "Buttons",
+        "Handheld",
+        "Electronic"
+      ],
+      "related": [
+        "objects_computer_mouse",
+        "objects_calculator",
+        "objects_phone"
+      ]
+    },
+    {
+      "id": "objects_headphones",
+      "word": "Headphones",
+      "difficulty": "easy",
+      "hints": [
+        "Audio",
+        "Personal",
+        "Electronic"
+      ],
+      "related": [
+        "objects_speaker",
+        "objects_record_player"
+      ]
+    },
+    {
+      "id": "objects_speaker",
+      "word": "Speaker",
+      "difficulty": "easy",
+      "hints": [
+        "Audio",
+        "Electronic",
+        "Entertainment"
+      ],
+      "related": [
+        "objects_headphones",
+        "objects_megaphone",
+        "objects_record_player"
+      ]
+    },
+    {
+      "id": "objects_camera",
+      "word": "Camera",
+      "difficulty": "easy",
+      "hints": [
+        "Portable",
+        "Lens",
+        "Memories"
+      ],
+      "related": [
+        "objects_phone",
+        "objects_document_scanner",
+        "objects_binoculars"
+      ]
+    },
+    {
+      "id": "objects_flashlight",
+      "word": "Flashlight",
+      "difficulty": "easy",
+      "hints": [
+        "Portable",
+        "Brightness",
+        "Battery"
+      ],
+      "related": [
+        "objects_lamp",
+        "objects_projector"
+      ]
+    },
+    {
+      "id": "objects_refrigerator",
+      "word": "Refrigerator",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Appliance",
+        "Storage"
+      ],
+      "related": [
+        "objects_oven",
+        "objects_microwave"
+      ]
+    },
+    {
+      "id": "objects_microwave",
+      "word": "Microwave",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Appliance",
+        "Heating"
+      ],
+      "related": [
+        "objects_oven",
+        "objects_toaster",
+        "objects_kettle"
+      ]
+    },
+    {
+      "id": "objects_oven",
+      "word": "Oven",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Heating",
+        "Appliance"
+      ],
+      "related": [
+        "objects_microwave",
+        "objects_toaster"
+      ]
+    },
+    {
+      "id": "objects_toaster",
+      "word": "Toaster",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Heating",
+        "Breakfast"
+      ],
+      "related": [
+        "objects_oven",
+        "objects_microwave"
+      ]
+    },
+    {
+      "id": "objects_blender",
+      "word": "Blender",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Preparation",
+        "Electric"
+      ],
+      "related": [
+        "objects_whisk",
+        "objects_mortar_and_pestle"
+      ]
+    },
+    {
+      "id": "objects_kettle",
+      "word": "Kettle",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Heating",
+        "Handle"
+      ],
+      "related": [
+        "objects_cooking_pot",
+        "objects_microwave"
+      ]
+    },
+    {
+      "id": "objects_frying_pan",
+      "word": "Frying Pan",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Metal",
+        "Handle"
+      ],
+      "related": [
+        "objects_cooking_pot",
+        "objects_spatula"
+      ]
+    },
+    {
+      "id": "objects_cooking_pot",
+      "word": "Cooking Pot",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Metal",
+        "Container"
+      ],
+      "related": [
+        "objects_frying_pan",
+        "objects_kettle",
+        "objects_bucket"
+      ]
+    },
+    {
+      "id": "objects_spatula",
+      "word": "Spatula",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Handle",
+        "Preparation"
+      ],
+      "related": [
+        "objects_spoon",
+        "objects_whisk",
+        "objects_fork"
+      ]
+    },
+    {
+      "id": "objects_cutting_board",
+      "word": "Cutting Board",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Surface",
+        "Preparation"
+      ],
+      "related": [
+        "objects_plate",
+        "objects_table",
+        "objects_rolling_pin"
+      ]
+    },
+    {
+      "id": "objects_fork",
+      "word": "Fork",
+      "difficulty": "easy",
+      "hints": [
+        "Utensil",
+        "Metal",
+        "Meal"
+      ],
+      "related": [
+        "objects_spoon",
+        "objects_knife",
+        "objects_spatula"
+      ]
+    },
+    {
+      "id": "objects_spoon",
+      "word": "Spoon",
+      "difficulty": "easy",
+      "hints": [
+        "Utensil",
+        "Metal",
+        "Serving"
+      ],
+      "related": [
+        "objects_fork",
+        "objects_spatula",
+        "objects_whisk"
+      ]
+    },
+    {
+      "id": "objects_knife",
+      "word": "Knife",
+      "difficulty": "easy",
+      "hints": [
+        "Handle",
+        "Metal",
+        "Preparation"
+      ],
+      "related": [
+        "objects_scissors",
+        "objects_fork",
+        "objects_razor"
+      ]
+    },
+    {
+      "id": "objects_plate",
+      "word": "Plate",
+      "difficulty": "easy",
+      "hints": [
+        "Meal",
+        "Serving",
+        "Ceramic"
+      ],
+      "related": [
+        "objects_bowl",
+        "objects_cutting_board",
+        "objects_mug"
+      ]
+    },
+    {
+      "id": "objects_bowl",
+      "word": "Bowl",
+      "difficulty": "easy",
+      "hints": [
+        "Container",
+        "Serving",
+        "Round"
+      ],
+      "related": [
+        "objects_plate",
+        "objects_mug",
+        "objects_cooking_pot"
+      ]
+    },
+    {
+      "id": "objects_key",
+      "word": "Key",
+      "difficulty": "easy",
+      "hints": [
+        "Metal",
+        "Pocket",
+        "Access"
+      ],
+      "related": [
+        "objects_padlock",
+        "objects_carabiner"
+      ]
+    },
+    {
+      "id": "objects_mug",
+      "word": "Mug",
+      "difficulty": "easy",
+      "hints": [
+        "Container",
+        "Handle",
+        "Ceramic"
+      ],
+      "related": [
+        "objects_bowl",
+        "objects_bottle",
+        "objects_vase"
+      ]
+    },
+    {
+      "id": "objects_bottle",
+      "word": "Bottle",
+      "difficulty": "easy",
+      "hints": [
+        "Container",
+        "Portable",
+        "Liquid"
+      ],
+      "related": [
+        "objects_mug",
+        "objects_vase",
+        "objects_kettle"
+      ]
+    },
+    {
+      "id": "objects_straw",
+      "word": "Straw",
+      "difficulty": "easy",
+      "hints": [
+        "Drink",
+        "Lightweight",
+        "Hollow"
+      ],
+      "related": [
+        "objects_bottle",
+        "objects_funnel",
+        "objects_hose"
+      ]
+    },
+    {
+      "id": "objects_can_opener",
+      "word": "Can Opener",
+      "difficulty": "easy",
+      "hints": [
+        "Kitchen",
+        "Metal",
+        "Handheld"
+      ],
+      "related": [
+        "objects_corkscrew",
+        "objects_pliers",
+        "objects_cheese_grater"
+      ]
+    },
+    {
+      "id": "objects_hammer",
+      "word": "Hammer",
+      "difficulty": "easy",
+      "hints": [
+        "Tool",
+        "Metal",
+        "Handle"
+      ],
+      "related": [
+        "objects_wrench",
+        "objects_screwdriver",
+        "objects_gavel"
+      ]
+    },
+    {
+      "id": "objects_screwdriver",
+      "word": "Screwdriver",
+      "difficulty": "easy",
+      "hints": [
+        "Tool",
+        "Grip",
+        "Repair"
+      ],
+      "related": [
+        "objects_wrench",
+        "objects_pliers",
+        "objects_soldering_iron"
+      ]
+    },
+    {
+      "id": "objects_wrench",
+      "word": "Wrench",
+      "difficulty": "easy",
+      "hints": [
+        "Tool",
+        "Metal",
+        "Mechanical"
+      ],
+      "related": [
+        "objects_pliers",
+        "objects_screwdriver",
+        "objects_hammer"
+      ]
+    },
+    {
+      "id": "objects_pliers",
+      "word": "Pliers",
+      "difficulty": "easy",
+      "hints": [
+        "Tool",
+        "Grip",
+        "Metal"
+      ],
+      "related": [
+        "objects_wrench",
+        "objects_scissors",
+        "objects_nail_clippers"
+      ]
+    },
+    {
+      "id": "objects_tape_measure",
+      "word": "Tape Measure",
+      "difficulty": "easy",
+      "hints": [
+        "Numbers",
+        "Length",
+        "Portable"
+      ],
+      "related": [
+        "objects_ruler",
+        "objects_thermometer"
+      ]
+    },
+    {
+      "id": "objects_ladder",
+      "word": "Ladder",
+      "difficulty": "easy",
+      "hints": [
+        "Support",
+        "Height",
+        "Portable"
+      ],
+      "related": [
+        "objects_stool",
+        "objects_tripod"
+      ]
+    },
+    {
+      "id": "objects_shovel",
+      "word": "Shovel",
+      "difficulty": "easy",
+      "hints": [
+        "Outdoors",
+        "Handle",
+        "Garden"
+      ],
+      "related": [
+        "objects_rake",
+        "objects_scythe",
+        "objects_broom"
+      ]
+    },
+    {
+      "id": "objects_rake",
+      "word": "Rake",
+      "difficulty": "easy",
+      "hints": [
+        "Outdoors",
+        "Handle",
+        "Garden"
+      ],
+      "related": [
+        "objects_shovel",
+        "objects_broom",
+        "objects_scythe"
+      ]
+    },
+    {
+      "id": "objects_hose",
+      "word": "Hose",
+      "difficulty": "easy",
+      "hints": [
+        "Flexible",
+        "Outdoors",
+        "Water"
+      ],
+      "related": [
+        "objects_straw",
+        "objects_funnel",
+        "objects_syringe"
+      ]
+    },
+    {
+      "id": "objects_wheelbarrow",
+      "word": "Wheelbarrow",
+      "difficulty": "easy",
+      "hints": [
+        "Outdoors",
+        "Transport",
+        "Manual"
+      ],
+      "related": [
+        "objects_bucket",
+        "objects_shovel"
+      ]
+    },
+    {
+      "id": "objects_pencil",
+      "word": "Pencil",
+      "difficulty": "easy",
+      "hints": [
+        "Writing",
+        "School",
+        "Handheld"
+      ],
+      "related": [
+        "objects_pen",
+        "objects_paintbrush",
+        "objects_eraser"
+      ]
+    },
+    {
+      "id": "objects_pen",
+      "word": "Pen",
+      "difficulty": "easy",
+      "hints": [
+        "Writing",
+        "School",
+        "Pocket"
+      ],
+      "related": [
+        "objects_pencil",
+        "objects_paintbrush"
+      ]
+    },
+    {
+      "id": "objects_eraser",
+      "word": "Eraser",
+      "difficulty": "easy",
+      "hints": [
+        "School",
+        "Small",
+        "Correction"
+      ],
+      "related": [
+        "objects_pencil",
+        "objects_sponge"
+      ]
+    },
+    {
+      "id": "objects_notebook",
+      "word": "Notebook",
+      "difficulty": "easy",
+      "hints": [
+        "Paper",
+        "School",
+        "Portable"
+      ],
+      "related": [
+        "objects_clipboard",
+        "objects_pencil"
+      ]
+    },
+    {
+      "id": "objects_stapler",
+      "word": "Stapler",
+      "difficulty": "easy",
+      "hints": [
+        "Office",
+        "Paper",
+        "Pressure"
+      ],
+      "related": [
+        "objects_hole_punch",
+        "objects_glue_gun",
+        "objects_paper_shredder"
+      ]
+    },
+    {
+      "id": "objects_ruler",
+      "word": "Ruler",
+      "difficulty": "easy",
+      "hints": [
+        "School",
+        "Measurement",
+        "Straight"
+      ],
+      "related": [
+        "objects_tape_measure",
+        "objects_pencil"
+      ]
+    },
+    {
+      "id": "objects_calculator",
+      "word": "Calculator",
+      "difficulty": "easy",
+      "hints": [
+        "Numbers",
+        "Buttons",
+        "School"
+      ],
+      "related": [
+        "objects_abacus",
+        "objects_computer_keyboard",
+        "objects_remote_control"
+      ]
+    },
+    {
+      "id": "objects_paintbrush",
+      "word": "Paintbrush",
+      "difficulty": "easy",
+      "hints": [
+        "Craft",
+        "Handle",
+        "Strokes"
+      ],
+      "related": [
+        "objects_pencil",
+        "objects_pen",
+        "objects_hairbrush"
+      ]
+    },
+    {
+      "id": "objects_compass",
+      "word": "Compass",
+      "difficulty": "medium",
+      "hints": [
+        "Navigation",
+        "Portable",
+        "Outdoors"
+      ],
+      "related": [
+        "objects_sundial",
+        "objects_wristwatch",
+        "objects_binoculars"
+      ]
+    },
+    {
+      "id": "objects_binoculars",
+      "word": "Binoculars",
+      "difficulty": "medium",
+      "hints": [
+        "Observation",
+        "Outdoors",
+        "Lens"
+      ],
+      "related": [
+        "objects_telescope",
+        "objects_periscope",
+        "objects_camera"
+      ]
+    },
+    {
+      "id": "objects_telescope",
+      "word": "Telescope",
+      "difficulty": "medium",
+      "hints": [
+        "Observation",
+        "Lens",
+        "Distance"
+      ],
+      "related": [
+        "objects_binoculars",
+        "objects_periscope",
+        "objects_microscope"
+      ]
+    },
+    {
+      "id": "objects_microscope",
+      "word": "Microscope",
+      "difficulty": "medium",
+      "hints": [
+        "Observation",
+        "Precision",
+        "Lens"
+      ],
+      "related": [
+        "objects_magnifying_glass",
+        "objects_telescope"
+      ]
+    },
+    {
+      "id": "objects_magnifying_glass",
+      "word": "Magnifying Glass",
+      "difficulty": "medium",
+      "hints": [
+        "Lens",
+        "Detail",
+        "Handheld"
+      ],
+      "related": [
+        "objects_microscope",
+        "objects_binoculars",
+        "objects_mirror"
+      ]
+    },
+    {
+      "id": "objects_tripod",
+      "word": "Tripod",
+      "difficulty": "medium",
+      "hints": [
+        "Support",
+        "Adjustable",
+        "Equipment"
+      ],
+      "related": [
+        "objects_ladder",
+        "objects_stool"
+      ]
+    },
+    {
+      "id": "objects_projector",
+      "word": "Projector",
+      "difficulty": "medium",
+      "hints": [
+        "Presentation",
+        "Light",
+        "Electronic"
+      ],
+      "related": [
+        "objects_television",
+        "objects_lamp",
+        "objects_camera"
+      ]
+    },
+    {
+      "id": "objects_printer",
+      "word": "Printer",
+      "difficulty": "medium",
+      "hints": [
+        "Office",
+        "Paper",
+        "Electronic"
+      ],
+      "related": [
+        "objects_document_scanner",
+        "objects_typewriter",
+        "objects_paper_shredder"
+      ]
+    },
+    {
+      "id": "objects_document_scanner",
+      "word": "Document Scanner",
+      "difficulty": "medium",
+      "hints": [
+        "Office",
+        "Paper",
+        "Digital"
+      ],
+      "related": [
+        "objects_printer",
+        "objects_camera"
+      ]
+    },
+    {
+      "id": "objects_sewing_machine",
+      "word": "Sewing Machine",
+      "difficulty": "medium",
+      "hints": [
+        "Craft",
+        "Fabric",
+        "Precision"
+      ],
+      "related": [
+        "objects_loom",
+        "objects_scissors"
+      ]
+    },
+    {
+      "id": "objects_hourglass",
+      "word": "Hourglass",
+      "difficulty": "medium",
+      "hints": [
+        "Time",
+        "Decorative",
+        "Glass"
+      ],
+      "related": [
+        "objects_sundial",
+        "objects_wall_clock",
+        "objects_wristwatch"
+      ]
+    },
+    {
+      "id": "objects_metronome",
+      "word": "Metronome",
+      "difficulty": "medium",
+      "hints": [
+        "Rhythm",
+        "Repetition",
+        "Practice"
+      ],
+      "related": [
+        "objects_tuning_fork",
+        "objects_wall_clock",
+        "objects_record_player"
+      ]
+    },
+    {
+      "id": "objects_stethoscope",
+      "word": "Stethoscope",
+      "difficulty": "medium",
+      "hints": [
+        "Medical",
+        "Examination",
+        "Contact"
+      ],
+      "related": [
+        "objects_thermometer",
+        "objects_defibrillator",
+        "objects_syringe"
+      ]
+    },
+    {
+      "id": "objects_thermometer",
+      "word": "Thermometer",
+      "difficulty": "medium",
+      "hints": [
+        "Measurement",
+        "Reading",
+        "Conditions"
+      ],
+      "related": [
+        "objects_barometer",
+        "objects_stethoscope",
+        "objects_geiger_counter"
+      ]
+    },
+    {
+      "id": "objects_syringe",
+      "word": "Syringe",
+      "difficulty": "medium",
+      "hints": [
+        "Medical",
+        "Precision",
+        "Fluid"
+      ],
+      "related": [
+        "objects_piston",
+        "objects_stethoscope",
+        "objects_thermometer"
+      ]
+    },
+    {
+      "id": "objects_fire_extinguisher",
+      "word": "Fire Extinguisher",
+      "difficulty": "medium",
+      "hints": [
+        "Safety",
+        "Pressure",
+        "Emergency"
+      ],
+      "related": [
+        "objects_defibrillator",
+        "objects_hose"
+      ]
+    },
+    {
+      "id": "objects_megaphone",
+      "word": "Megaphone",
+      "difficulty": "medium",
+      "hints": [
+        "Sound",
+        "Portable",
+        "Crowd"
+      ],
+      "related": [
+        "objects_speaker",
+        "objects_walkie_talkie"
+      ]
+    },
+    {
+      "id": "objects_walkie_talkie",
+      "word": "Walkie-Talkie",
+      "difficulty": "medium",
+      "hints": [
+        "Communication",
+        "Portable",
+        "Buttons"
+      ],
+      "related": [
+        "objects_phone",
+        "objects_megaphone",
+        "objects_remote_control"
+      ]
+    },
+    {
+      "id": "objects_record_player",
+      "word": "Record Player",
+      "difficulty": "medium",
+      "hints": [
+        "Music",
+        "Mechanical",
+        "Entertainment"
+      ],
+      "related": [
+        "objects_speaker",
+        "objects_metronome"
+      ]
+    },
+    {
+      "id": "objects_typewriter",
+      "word": "Typewriter",
+      "difficulty": "medium",
+      "hints": [
+        "Writing",
+        "Mechanical",
+        "Office"
+      ],
+      "related": [
+        "objects_computer_keyboard",
+        "objects_printer"
+      ]
+    },
+    {
+      "id": "objects_abacus",
+      "word": "Abacus",
+      "difficulty": "medium",
+      "hints": [
+        "Numbers",
+        "Learning",
+        "Manual"
+      ],
+      "related": [
+        "objects_calculator",
+        "objects_ruler"
+      ]
+    },
+    {
+      "id": "objects_clipboard",
+      "word": "Clipboard",
+      "difficulty": "medium",
+      "hints": [
+        "Paper",
+        "Portable",
+        "Work"
+      ],
+      "related": [
+        "objects_notebook",
+        "objects_cutting_board"
+      ]
+    },
+    {
+      "id": "objects_hole_punch",
+      "word": "Hole Punch",
+      "difficulty": "medium",
+      "hints": [
+        "Office",
+        "Paper",
+        "Pressure"
+      ],
+      "related": [
+        "objects_stapler",
+        "objects_scissors",
+        "objects_paper_shredder"
+      ]
+    },
+    {
+      "id": "objects_paper_shredder",
+      "word": "Paper Shredder",
+      "difficulty": "medium",
+      "hints": [
+        "Office",
+        "Disposal",
+        "Privacy"
+      ],
+      "related": [
+        "objects_scissors",
+        "objects_hole_punch",
+        "objects_guillotine"
+      ]
+    },
+    {
+      "id": "objects_glue_gun",
+      "word": "Glue Gun",
+      "difficulty": "medium",
+      "hints": [
+        "Craft",
+        "Heat",
+        "Handheld"
+      ],
+      "related": [
+        "objects_soldering_iron",
+        "objects_stapler"
+      ]
+    },
+    {
+      "id": "objects_kaleidoscope",
+      "word": "Kaleidoscope",
+      "difficulty": "medium",
+      "hints": [
+        "Pattern",
+        "Light",
+        "Rotation"
+      ],
+      "related": [
+        "objects_telescope",
+        "objects_periscope"
+      ]
+    },
+    {
+      "id": "objects_rolling_pin",
+      "word": "Rolling Pin",
+      "difficulty": "medium",
+      "hints": [
+        "Kitchen",
+        "Preparation",
+        "Pressure"
+      ],
+      "related": [
+        "objects_mortar_and_pestle",
+        "objects_cutting_board"
+      ]
+    },
+    {
+      "id": "objects_colander",
+      "word": "Colander",
+      "difficulty": "medium",
+      "hints": [
+        "Kitchen",
+        "Container",
+        "Preparation"
+      ],
+      "related": [
+        "objects_bowl",
+        "objects_funnel",
+        "objects_cooking_pot"
+      ]
+    },
+    {
+      "id": "objects_whisk",
+      "word": "Whisk",
+      "difficulty": "medium",
+      "hints": [
+        "Kitchen",
+        "Preparation",
+        "Handheld"
+      ],
+      "related": [
+        "objects_blender",
+        "objects_spatula",
+        "objects_spoon"
+      ]
+    },
+    {
+      "id": "objects_cheese_grater",
+      "word": "Cheese Grater",
+      "difficulty": "medium",
+      "hints": [
+        "Kitchen",
+        "Metal",
+        "Preparation"
+      ],
+      "related": [
+        "objects_knife",
+        "objects_can_opener",
+        "objects_mortar_and_pestle"
+      ]
+    },
+    {
+      "id": "objects_corkscrew",
+      "word": "Corkscrew",
+      "difficulty": "medium",
+      "hints": [
+        "Kitchen",
+        "Grip",
+        "Metal"
+      ],
+      "related": [
+        "objects_can_opener",
+        "objects_screwdriver",
+        "objects_pliers"
+      ]
+    },
+    {
+      "id": "objects_mortar_and_pestle",
+      "word": "Mortar and Pestle",
+      "difficulty": "medium",
+      "hints": [
+        "Preparation",
+        "Pressure",
+        "Manual"
+      ],
+      "related": [
+        "objects_blender",
+        "objects_rolling_pin",
+        "objects_bowl"
+      ]
+    },
+    {
+      "id": "objects_funnel",
+      "word": "Funnel",
+      "difficulty": "medium",
+      "hints": [
+        "Pouring",
+        "Container",
+        "Utility"
+      ],
+      "related": [
+        "objects_straw",
+        "objects_colander",
+        "objects_hose"
+      ]
+    },
+    {
+      "id": "objects_boomerang",
+      "word": "Boomerang",
+      "difficulty": "medium",
+      "hints": [
+        "Outdoors",
+        "Curved",
+        "Motion"
+      ],
+      "related": [
+        "objects_scythe",
+        "objects_kaleidoscope"
+      ]
+    },
+    {
+      "id": "objects_sundial",
+      "word": "Sundial",
+      "difficulty": "medium",
+      "hints": [
+        "Time",
+        "Outdoors",
+        "Position"
+      ],
+      "related": [
+        "objects_hourglass",
+        "objects_wall_clock",
+        "objects_compass"
+      ]
+    },
+    {
+      "id": "objects_padlock",
+      "word": "Padlock",
+      "difficulty": "medium",
+      "hints": [
+        "Security",
+        "Metal",
+        "Portable"
+      ],
+      "related": [
+        "objects_key",
+        "objects_carabiner",
+        "objects_door"
+      ]
+    },
+    {
+      "id": "objects_carabiner",
+      "word": "Carabiner",
+      "difficulty": "medium",
+      "hints": [
+        "Metal",
+        "Attachment",
+        "Portable"
+      ],
+      "related": [
+        "objects_padlock",
+        "objects_key",
+        "objects_belt"
+      ]
+    },
+    {
+      "id": "objects_periscope",
+      "word": "Periscope",
+      "difficulty": "hard",
+      "hints": [
+        "Observation",
+        "Optics",
+        "Position"
+      ],
+      "related": [
+        "objects_telescope",
+        "objects_binoculars",
+        "objects_kaleidoscope"
+      ]
+    },
+    {
+      "id": "objects_geiger_counter",
+      "word": "Geiger Counter",
+      "difficulty": "hard",
+      "hints": [
+        "Measurement",
+        "Detection",
+        "Instrument"
+      ],
+      "related": [
+        "objects_seismograph",
+        "objects_barometer",
+        "objects_thermometer"
+      ]
+    },
+    {
+      "id": "objects_piston",
+      "word": "Piston",
+      "difficulty": "hard",
+      "hints": [
+        "Mechanical",
+        "Pressure",
+        "Motion"
+      ],
+      "related": [
+        "objects_syringe",
+        "objects_hole_punch"
+      ]
+    },
+    {
+      "id": "objects_seismograph",
+      "word": "Seismograph",
+      "difficulty": "hard",
+      "hints": [
+        "Measurement",
+        "Recording",
+        "Movement"
+      ],
+      "related": [
+        "objects_geiger_counter",
+        "objects_barometer"
+      ]
+    },
+    {
+      "id": "objects_barometer",
+      "word": "Barometer",
+      "difficulty": "hard",
+      "hints": [
+        "Measurement",
+        "Conditions",
+        "Reading"
+      ],
+      "related": [
+        "objects_thermometer",
+        "objects_geiger_counter",
+        "objects_seismograph"
+      ]
+    },
+    {
+      "id": "objects_defibrillator",
+      "word": "Defibrillator",
+      "difficulty": "hard",
+      "hints": [
+        "Medical",
+        "Emergency",
+        "Contact"
+      ],
+      "related": [
+        "objects_stethoscope",
+        "objects_fire_extinguisher"
+      ]
+    },
+    {
+      "id": "objects_gavel",
+      "word": "Gavel",
+      "difficulty": "hard",
+      "hints": [
+        "Wooden",
+        "Authority",
+        "Handle"
+      ],
+      "related": [
+        "objects_hammer",
+        "objects_anvil"
+      ]
+    },
+    {
+      "id": "objects_marionette",
+      "word": "Marionette",
+      "difficulty": "hard",
+      "hints": [
+        "Performance",
+        "Manual",
+        "Movement"
+      ],
+      "related": [
+        "objects_kaleidoscope",
+        "objects_loom"
+      ]
+    },
+    {
+      "id": "objects_tuning_fork",
+      "word": "Tuning Fork",
+      "difficulty": "hard",
+      "hints": [
+        "Sound",
+        "Precision",
+        "Metal"
+      ],
+      "related": [
+        "objects_metronome",
+        "objects_speaker"
+      ]
+    },
+    {
+      "id": "objects_diving_helmet",
+      "word": "Diving Helmet",
+      "difficulty": "hard",
+      "hints": [
+        "Protection",
+        "Equipment",
+        "Visibility"
+      ],
+      "related": [
+        "objects_hat",
+        "objects_sunglasses"
+      ]
+    },
+    {
+      "id": "objects_soldering_iron",
+      "word": "Soldering Iron",
+      "difficulty": "hard",
+      "hints": [
+        "Heat",
+        "Repair",
+        "Precision"
+      ],
+      "related": [
+        "objects_glue_gun",
+        "objects_screwdriver"
+      ]
+    },
+    {
+      "id": "objects_anvil",
+      "word": "Anvil",
+      "difficulty": "hard",
+      "hints": [
+        "Metal",
+        "Workshop",
+        "Heavy"
+      ],
+      "related": [
+        "objects_hammer",
+        "objects_wrench"
+      ]
+    },
+    {
+      "id": "objects_loom",
+      "word": "Loom",
+      "difficulty": "hard",
+      "hints": [
+        "Fabric",
+        "Craft",
+        "Mechanical"
+      ],
+      "related": [
+        "objects_sewing_machine",
+        "objects_typewriter"
+      ]
+    },
+    {
+      "id": "objects_guillotine",
+      "word": "Guillotine",
+      "difficulty": "hard",
+      "hints": [
+        "Mechanical",
+        "Cutting",
+        "Metal"
+      ],
+      "related": [
+        "objects_scythe",
+        "objects_paper_shredder",
+        "objects_knife"
+      ]
+    },
+    {
+      "id": "objects_scythe",
+      "word": "Scythe",
+      "difficulty": "hard",
+      "hints": [
+        "Outdoors",
+        "Handle",
+        "Blade"
+      ],
+      "related": [
+        "objects_shovel",
+        "objects_rake",
+        "objects_knife"
+      ]
+    }
+  ]
+}
