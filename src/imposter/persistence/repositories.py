@@ -2,8 +2,10 @@
 
 **Read:** a missing file gives defaults; a damaged one (unparseable, structurally invalid, or
 failing migration) is quarantined and replaced by its last good copy, else by defaults; an
-older version is migrated, the old file kept in ``backups/``, and the result saved; a newer
-version is left untouched for the whole session (read-only) while defaults are used.
+older version is migrated, the old file kept in ``backups/``, and the result saved (if the
+old file can't be copied there, the upgrade stays in memory and the file is left untouched
+for the session, U11, D-59); a newer version is left untouched for the whole session (read-only)
+while defaults are used.
 
 **Write:** atomic. The current file becomes ``backups/<name>.bak.json`` only when it is known
 good: it loaded cleanly at the current version, or this session wrote it. A save failure is
@@ -65,7 +67,7 @@ class Repository[T]:
 
     @property
     def read_only(self) -> bool:
-        """Whether the file was written by a newer version (never modified this session)."""
+        """Whether the file is left untouched this session (newer version, or U11)."""
         return self._read_only
 
     # ------------------------------------------------------------------ load
@@ -91,7 +93,12 @@ class Repository[T]:
             self._disk_good = not issues
             log.info("loaded %s.json (%d repairs)", self.name, len(issues))
             return Loaded(value, tuple(issues))
-        self.store.preserve_version(self.name, migrated_from)
+        if self.store.preserve_version(self.name, migrated_from) is None:
+            # Never overwrite the only copy of the old format: upgrade in memory only.
+            self._read_only = True
+            log.warning("%s.json upgraded in memory only: its old copy couldn't be kept", self.name)
+            issues.append(warning(codes.MIGRATION_NOT_SAVED, file=self.name))
+            return Loaded(value, tuple(issues))
         log.info("migrated %s.json from v%d to v%d", self.name, migrated_from, self._chain.current)
         issues.append(
             info(

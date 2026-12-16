@@ -25,3 +25,6 @@ SAVE_FAILED = "U09"
 """A file could not be saved; the next save retries. Params: file."""
 DATA_DIR_READ_ONLY = "U10"
 """The data directory cannot be written: changes cannot be saved."""
+MIGRATION_NOT_SAVED = "U11"
+"""An older file was upgraded in memory only: its pre-upgrade copy couldn't be kept, so the
+file is left untouched and not saved this session. Params: file."""

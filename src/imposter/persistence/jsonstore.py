@@ -163,11 +163,17 @@ class JsonStore:
         A failed backup is logged and does not stop the save.
 
         Raises:
-            PersistenceError: If the file could not be written; the previous file is intact.
+            PersistenceError: If the data can't be encoded as JSON (a value that is not
+                JSON, NaN or a cycle) or the file could not be written; either way the
+                previous file is intact.
         """
         target = self.path(name)
         tmp = target.with_name(target.name + ".tmp")
-        text = dumps(data)
+        try:
+            text = dumps(data)
+        except (TypeError, ValueError, RecursionError) as exc:  # a bug, never the disk
+            log.error("could not encode %s.json", name, exc_info=True)
+            raise PersistenceError(f"could not encode {name}.json ({type(exc).__name__})") from exc
         try:
             self.directory.mkdir(parents=True, exist_ok=True)
             with tmp.open("w", encoding="utf-8", newline="\n") as handle:

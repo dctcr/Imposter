@@ -48,7 +48,10 @@ def content_notices(report: ContentReport, catalog: ContentCatalog) -> list[Issu
 
 
 def reconcile(
-    settings: Settings, history: HistoryState, catalog: ContentCatalog
+    settings: Settings,
+    history: HistoryState,
+    catalog: ContentCatalog,
+    unavailable: frozenset[str] = frozenset(),
 ) -> tuple[Settings, bool, bool, list[Issue]]:
     """Align stored data with the loaded content (spec §9.5 step 8).
 
@@ -57,6 +60,14 @@ def reconcile(
     of players who left the roster are kept: they age out on their own. Nothing is changed
     when no content loaded at all, so a broken installation cannot wipe stored data.
 
+    Args:
+        settings: The stored settings.
+        history: The stored history (its word history is pruned in place).
+        catalog: The content that loaded.
+        unavailable: Categories whose file is present but failed to load this time
+            (:attr:`ContentReport.unavailable_category_ids`): they stay selected and keep
+            their word history, so fixing the file brings everything back (D-56).
+
     Returns:
         The settings, whether they changed, whether history changed, and notices.
     """
@@ -64,7 +75,11 @@ def reconcile(
         return settings, False, False, []
     notices: list[Issue] = []
     categories = settings.game.categories
-    known = tuple(c for c in categories.selected if catalog.has_category(c))
+
+    def kept(category_id: str) -> bool:
+        return catalog.has_category(category_id) or category_id in unavailable
+
+    known = tuple(c for c in categories.selected if kept(c))
     settings_changed = known != categories.selected
     if settings_changed:
         removed = len(categories.selected) - len(known)
@@ -75,6 +90,8 @@ def reconcile(
         settings = replace(settings, game=game)
 
     def known_word(category_id: str, word_id: str) -> bool:
+        if category_id in unavailable and not catalog.has_category(category_id):
+            return True  # can't tell yet: its file didn't load this time
         entry = catalog.get_entry(word_id)
         return entry is not None and entry.category_id == category_id
 
