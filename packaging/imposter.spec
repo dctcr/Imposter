@@ -21,8 +21,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from imposter import APP_DISPLAY_NAME, APP_ID, __version__  # noqa: E402
 
 # The oldest macOS the app supports (spec §8.3, D-55): Qt 6.12's frameworks are built for
-# 14.4. tools/inspect_bundle.py fails the build if any other binary needs a newer system;
-# the PySide6 bindings declare macOS 26.0 but are run on macOS 14 and 15 in CI instead.
+# 14.4. tools/inspect_bundle.py fails the build if any other binary needs a newer system.
+# The PySide6 bindings declare macOS 26.0, but import nothing macOS 14.4 lacks (audit R-2)
+# and run on macOS 15 in CI.
 MACOS_MINIMUM = "14.4"
 
 LICENSES = [

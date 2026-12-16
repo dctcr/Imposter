@@ -120,8 +120,9 @@ jobs:
       - name: Inspect the binaries (macOS minimum and architecture)
         if: runner.os == 'macOS'
         run: |
-          # The PySide6 bindings declare macOS 26.0 while Qt itself needs 14.4 (D-55): they
-          # are allowed here because verify-macos-14 runs this build on macOS 14 instead.
+          # The PySide6 bindings declare macOS 26.0 while Qt itself needs 14.4 (D-55). They
+          # are allowed: they import nothing macOS 14.4 lacks (docs/AUDIT.md, R-2), and they
+          # run here, on macOS 15, despite the 26.0. GitHub has no macOS 14 runners left.
           status=0
           uv run python tools/inspect_bundle.py macos "${{ steps.meta.outputs.app }}" \
             --arch "${{ matrix.arch }}" \
@@ -256,10 +257,11 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-  # The oldest macOS the app declares (LSMinimumSystemVersion): run the Apple silicon build there.
-  verify-macos-14:
+  # The newest macOS: the build jobs test macOS 15, the oldest GitHub still offers (the
+  # declared minimum, 14.4, is checked statically above and by hand before a release).
+  verify-macos:
     needs: build
-    runs-on: macos-14
+    runs-on: macos-26
     timeout-minutes: 20
     steps:
       - uses: actions/download-artifact@v4
@@ -316,8 +318,15 @@ jobs:
               pacman -Syu --noconfirm --needed mesa libxcb fontconfig
               xorg-server-xvfb xorg-xauth
     steps:
+      # Retried: a distribution mirror can be mid-sync for a minute.
       - name: Install the runtime packages (as the README lists them) and Xvfb
-        run: ${{ matrix.install }}
+        run: |
+          for attempt in 1 2 3; do
+            ${{ matrix.install }} && exit 0
+            echo "::warning::installing packages failed (attempt $attempt)"
+            sleep 30
+          done
+          exit 1
 
       - uses: actions/download-artifact@v4
         with:
@@ -349,7 +358,7 @@ jobs:
   # Draft GitHub Release with every archive and their checksums. Only for a version tag or
   # "Run workflow" with "Draft release"; it never publishes: that stays a manual step.
   release:
-    needs: [build, verify-macos-14, verify-linux]
+    needs: [build, verify-macos, verify-linux]
     if: >-
       startsWith(github.ref, 'refs/tags/v') ||
       (github.event_name == 'workflow_dispatch' && inputs.draft_release)

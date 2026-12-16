@@ -35,7 +35,7 @@ The first release (MVP).
 - **About:** the licenses, and a note that the game is independent and not affiliated with or endorsed by Marvel, Disney or their rights holders.
 - **Command line:** `--data-dir`, `--debug`, `--seed`, `--self-test`, `--gui-smoke-test` and `--version`. A second instance is refused.
 - **Builds:** one-folder app builds for Windows (x64), macOS (Apple silicon and Intel, macOS 14.4 or later) and Linux (x64, glibc 2.35 or later), each with the license texts in `licenses/`. Install, update and uninstall steps are in the README, with system requirements, checksums and Linux troubleshooting.
-- **Release checks:** each archive is unpacked and tested on its system's own display, on macOS 14 and on other Linux distributions. A draft GitHub Release collects the archives with their SHA-256 checksums.
+- **Release checks:** each archive is unpacked and tested on its system's own display, on macOS 26 and on other Linux distributions. A draft GitHub Release collects the archives with their SHA-256 checksums.
 - **Custom words:** a warning (W12) when the hint shares part of the secret word, e.g. "Grass" for *Grasshopper*. The round can still start.
 
 ### Changed

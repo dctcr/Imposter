@@ -23,7 +23,13 @@ One device goes around the table. Each player privately looks at a card: most se
 | macOS, Intel | `ImposterGame-<version>-macos-x64.zip` | macOS 14.4 (Sonoma) or later |
 | Linux | `ImposterGame-<version>-linux-x64.tar.gz` | x64 with glibc 2.35 or later, such as Ubuntu 22.04 or Debian 12 and newer, with an X11 or Wayland desktop |
 
-CI tests every archive after unpacking it. It runs Windows on GitHub's current Windows runner; macOS 15 on Apple silicon and Intel, and macOS 14 on Apple silicon; and Linux on Ubuntu 22.04 (X11 and Wayland), Ubuntu 24.04, Debian 12, Fedora and Arch Linux.
+CI tests every archive after unpacking it, on these systems:
+
+- Windows Server 2025, which shares its base with Windows 11 24H2.
+- macOS 15 on Apple silicon and Intel, and macOS 26 on Apple silicon.
+- Linux: Ubuntu 22.04 (X11 and Wayland), Ubuntu 24.04, Debian 12, Fedora and Arch Linux.
+
+GitHub no longer offers macOS 14 machines, so CI can't test 14.4 to 14.x. They are checked by hand before a release.
 
 Not supported:
 
@@ -202,7 +208,7 @@ dist/ImposterGame/ImposterGame --gui-smoke-test
 
 On macOS the executable is `dist/ImposterGame.app/Contents/MacOS/ImposterGame`. On a machine without a display, run `--self-test` with `QT_QPA_PLATFORM=offscreen` instead. `tools/inspect_bundle.py` checks the oldest system the build's binaries need: the macOS deployment targets against `LSMinimumSystemVersion`, and the Linux glibc symbol versions against the documented baseline.
 
-CI builds the four archives on version tags, on demand and whenever the packaging changes (`.github/workflows/build.yml`). Each archive is unpacked into a fresh folder, compared file by file with the build, and tested there: the self-test, then the GUI smoke test on the system's own display (Cocoa, Windows, X11 under Xvfb, Wayland under a headless Weston). The Apple silicon build is also tested on macOS 14 and the Linux build on other distributions.
+CI builds the four archives on version tags, on demand and whenever the packaging changes (`.github/workflows/build.yml`). Each archive is unpacked into a fresh folder, compared file by file with the build, and tested there: the self-test, then the GUI smoke test on the system's own display (Cocoa, Windows, X11 under Xvfb, Wayland under a headless Weston). The Apple silicon build is also tested on macOS 26, and the Linux build on other distributions.
 
 **Releasing:** set the version in `src/imposter/__init__.py` and date its changelog section (`## [x.y.z] - YYYY-MM-DD`). Then push the tag `vx.y.z`, or run the **Build** workflow with **Draft release** checked. Once every build and test has passed, the `release` job checks that the tag matches the version, writes `SHA256SUMS.txt` and creates a draft GitHub Release with the archives, the checksums and notes from this README and the changelog (`tools/release_notes.py`). Publishing the draft is a manual step.
 

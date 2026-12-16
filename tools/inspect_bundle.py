@@ -350,10 +350,7 @@ def check_macos(bundle: Path, arch: str | None, allow_newer: Sequence[str] = ())
                 f"{declared_text}: raise LSMinimumSystemVersion and the documented minimum"
             )
     if excepted:
-        report.say(
-            f"Allowed to declare a newer target ({len(excepted)}; checked by running the build "
-            f"on macOS {declared_text[:2]} instead):"
-        )
+        report.say(f"Allowed to declare a newer target ({len(excepted)}, --allow-newer):")
         report.lines.extend(f"  {entry}" for entry in excepted)
     return report
 
