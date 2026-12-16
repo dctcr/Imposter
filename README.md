@@ -33,7 +33,7 @@ Not supported:
 - 32-bit systems.
 - Linux on ARM64: there is no build yet. Windows on Arm may run the x64 build through emulation, but this is untested.
 
-**Linux libraries.** The archive bundles Qt and most of what it needs. The graphics and X11 base libraries come from the system. A desktop installation has them; a minimal or server installation may need:
+**Linux libraries.** The archive bundles Qt and most of what it needs. The OpenGL, EGL and X11 base libraries come from the system, and on Wayland the Wayland client libraries. A desktop installation has them; a minimal or server installation may need:
 
 ```bash
 sudo apt install libgl1 libegl1 libxcb1 libfontconfig1                # Debian, Ubuntu
