@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from PySide6.QtCore import QModelIndex, Qt
+from PySide6.QtGui import QFontInfo
 from PySide6.QtWidgets import QApplication, QWidget
 
 from imposter.core import codes
@@ -221,14 +222,17 @@ def fully_visible_rows(gui: Gui) -> int:
 
 def layout_report(gui: Gui) -> str:
     """Where the lobby's space went, for a failure message."""
-    lobby, font = gui.lobby, QApplication.font()
+    lobby, summary = gui.lobby, gui.lobby.summary
+    font, metrics = QFontInfo(summary.font()), summary.fontMetrics()
     rows = [lobby.list.visualItemRect(lobby.list.item(i)) for i in range(lobby.list.count())]
     parts = [
         f"platform {QApplication.platformName()}, style {QApplication.style().name()!r}",
-        f"font {font.family()!r} {font.pointSizeF()}pt/{font.pixelSize()}px",
+        f"font {font.family()!r} {font.pixelSize()}px, line {metrics.lineSpacing()}px",
         f"window {gui.window.size().toTuple()}, list {lobby.list.geometry().getRect()}",
         f"viewport {lobby.list.viewport().rect().getRect()}",
         "rows " + ", ".join(str(r.getRect()) for r in rows[:4]),
+        f"summary {summary.geometry().getRect()} for {metrics.horizontalAdvance(summary.text())}px"
+        f" of text, {summary.heightForWidth(summary.width())}px high at its width",
         "lobby children "
         + ", ".join(
             f"{w.objectName() or type(w).__name__}:{w.geometry().height()}"
