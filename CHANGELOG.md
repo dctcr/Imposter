@@ -52,6 +52,7 @@ The first release (MVP).
 - **Data folder:** if the system reports no per-user data folder, the app uses the usual one for the system instead of a folder relative to where it was started.
 - **Upgrades:** a second upgrade from the same data version keeps the earlier backup copy instead of overwriting it. If no copy can be kept at all, the upgrade now waits: the file stays as it was, and changes aren't saved that session (notice U11). Before, the file was upgraded without a copy.
 - **Lobby:** in an empty lobby the summary card no longer stretches to fill the window.
+- **Windows and macOS:** the app now draws its theme over Qt's Fusion style on every system, as designed, so sizes and spacing match the reviewed layout. Before, Windows and macOS used their own styles underneath: at the smallest window, the Windows lobby showed no complete player row.
 
 ### Not yet in this version
 

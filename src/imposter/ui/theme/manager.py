@@ -16,6 +16,8 @@ from imposter.ui.theme.stylesheet import (
 )
 from imposter.ui.theme.tokens import PALETTES, Palette, Scheme
 
+BASE_STYLE = "Fusion"
+
 
 class ThemeManager(QObject):
     """Owns the current scheme; re-styles the app when the preference or system changes."""
@@ -25,6 +27,10 @@ class ThemeManager(QObject):
     def __init__(self, app: QApplication, preference: Theme, font_family: str = "") -> None:
         super().__init__(app)
         self._app = app
+        # The style sheet is drawn over Fusion on every system (spec §2). A native style
+        # (Windows 11, macOS) would add its own sizes and margins, which no one reviewed.
+        # Set it even if it looks set: under a style sheet, style() names no base style.
+        app.setStyle(BASE_STYLE)
         self._preference = preference
         self._font_family = font_family
         self._scheme: Scheme | None = None

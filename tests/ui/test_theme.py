@@ -90,5 +90,20 @@ def test_manager_switches_when_the_preference_changes(qapp: QApplication) -> Non
     manager.deleteLater()
 
 
+def test_the_style_sheet_is_drawn_over_fusion_on_every_system(qapp: QApplication) -> None:
+    """Spec §2. Windows' and macOS' own styles changed sizes under the style sheet: at the
+    smallest window, the Windows lobby showed no complete player row."""
+    sheet = qapp.styleSheet()
+    qapp.setStyleSheet("")  # under a style sheet, style() doesn't name its base style
+    try:
+        qapp.setStyle("Windows")
+        assert qapp.style().name() == "windows"
+        manager = ThemeManager(qapp, Theme.LIGHT)
+        assert qapp.style().name() == "fusion"
+        manager.deleteLater()
+    finally:
+        qapp.setStyleSheet(sheet)
+
+
 def test_bundled_font_loads(qapp: QApplication) -> None:
     assert load_fonts() == tokens.FONT_FAMILY
