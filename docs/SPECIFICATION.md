@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | Authoritative development blueprint |
-| **Version** | 1.5 (MVP implemented, packaged and audited; see Appendix F and `docs/AUDIT.md`) |
-| **Date** | 2026-12-15 |
+| **Version** | 1.6 (MVP implemented, packaged, audited and release-hardened; see Appendix F and `docs/AUDIT.md`) |
+| **Date** | 2026-12-16 |
 | **Scope** | MVP (v0.1.0) plus the architectural groundwork for later versions |
 | **Status** | Being implemented. Progress: `docs/ROADMAP.md`. |
 
@@ -275,7 +275,7 @@ The preferred stack suits a desktop MVP. It is not a realistic route to mobile; 
 | NFR-3 | Reliability | Saves are atomic; missing or corrupt files are recovered; a crash never corrupts user data. | REC |
 | NFR-4 | Performance | On a mid-range 2020+ laptop: cold start ≤ 3 s (one-folder build); screen change ≤ 100 ms (excluding animation); content load (~600 words) ≤ 200 ms; round start ≤ 50 ms. | REC |
 | NFR-5 | Determinism | All randomness comes from an injected RNG; a seeded run is fully reproducible. | REQ |
-| NFR-6 | Platforms | Windows 10/11 x64 and macOS 13+ (Apple Silicon) are primary; Linux x64 is best effort. | ASM |
+| NFR-6 | Platforms | Windows 10/11 x64; macOS 14.4 or later on Apple silicon and Intel; Linux x64 with glibc 2.35 or later, on X11 or Wayland. Each is built and tested in CI (§8.3, D-55, D-60). | REC (E-3, resolved in 1.6) |
 | NFR-7 | Accessibility | WCAG 2.1 AA contrast in both themes; full keyboard operation; primary targets ≥ 48 px high, others ≥ 44 px; never rely on color alone. | REC |
 | NFR-8 | Maintainability | Enforced layering; mypy strict outside `ui`; ruff clean; core line coverage ≥ 90 %. | REC |
 | NFR-9 | Extensibility | A new category is a new JSON file; a new mode is one module plus a registry entry; every data file has a schema version and migrations. | REQ |
@@ -305,7 +305,7 @@ The preferred stack suits a desktop MVP. It is not a realistic route to mobile; 
 - **Content:** a schema v1 loader and validator, a CLI with strict mode, migrated bundled content, and a content report (P1).
 - **Persistence:** settings, roster and history in versioned JSON with atomic writes and recovery.
 - **App shell:** main menu, settings (theme, reduced motion, data resets, about), how to play, and system/light/dark themes.
-- **Delivery:** PyInstaller builds for Windows and macOS, with Linux best effort.
+- **Delivery:** PyInstaller builds for Windows (x64), macOS (Apple silicon and Intel) and Linux (x64), released as a draft GitHub Release with checksums (§8.3).
 
 ### 5.2 Deferred, with the groundwork done now
 
@@ -438,7 +438,7 @@ Rules, enforced by `tests/test_architecture.py` through an AST import scan:
 | `persistence/codecs.py` | Convert domain objects to and from JSON-ready dicts; supply defaults and issues for bad fields. | — |
 | `persistence/repositories.py` | Settings, roster and history repositories: load with recovery, save, read-only mode for files from newer versions. | — |
 | `persistence/model.py` | `Settings`, `AppPreferences` (theme, reduced motion, window), `HistoryState`. | Contain game rules. |
-| `persistence/codes.py` | User-data notice codes (U01–U10, §15.9). | Carry player names or words in parameters. |
+| `persistence/codes.py` | User-data notice codes (U01–U11, §15.9). | Carry player names or words in parameters. |
 | `app/services.py` | `AppServices`: every use case the UI needs (§9.6), persistence timing, notices. | Import Qt. |
 | `app/views.py` | Read models for the UI (`LobbyView`, `ConfigView`, `HandoffView`, `DiscussionView`, `ResultView`, …). | Carry secrets beyond their purpose. |
 | `app/timer.py` | `DiscussionTimer`: start, pause, resume, reset, remaining time (injected monotonic clock). | Import Qt. |
@@ -541,17 +541,28 @@ Notes:
   - `imposter/data/categories/*.json`;
   - `ui/assets` (fonts, icons, help);
   - license texts: the app's Apache-2.0, LGPL for Qt and PySide6, OFL for the fonts.
-- **Excluded:** unused Qt modules (WebEngine, 3D, Multimedia, Quick/QML unless adopted), tests and tools. Qt's own translations are left out too, because the app installs no translator. Linux binaries are stripped of debug symbols (D-54).
+- **Excluded:** unused Qt modules (WebEngine, 3D, Multimedia, Quick/QML unless adopted), tests and tools. Qt's own translations are left out too, because the app installs no translator. Linux binaries are stripped of debug symbols (D-54). On Linux, the GTK 3 platform theme and the embedded-device platform plugins (EGLFS, LinuxFB, VNC and others, with their input plugins) are left out, and so are the libraries only they need (D-63).
 - **License texts:** in a `licenses/` folder (next to the executable on Windows and Linux, inside the bundle on macOS). The LGPL-3.0 text includes the GPL-3.0 text it supplements.
-- **Builds:** GitHub Actions runs a matrix on tags and manual triggers. Each artifact is named `ImposterGame-<version>-<os>-<arch>`.
+- **Builds:** GitHub Actions (`build.yml`) builds each platform on its own runner, for that runner's processor architecture. PyInstaller builds for the Python that runs it, and uv installs a python-build-standalone interpreter on every runner (never a system or Homebrew Python, whose libraries can need a newer system). Each archive is named `ImposterGame-<version>-<os>-<arch>`.
 
-| Platform | Artifact | Later |
-|---|---|---|
-| Windows | Zip of the app folder | Optional installer, e.g. Inno Setup |
-| macOS (arm64) | Zipped `.app` | Signing and notarization (needs an Apple Developer account) |
-| Linux | `tar.gz` of the app folder, built on the oldest supported glibc | AppImage |
+| Platform | Runner | Archive | Oldest system | Later |
+|---|---|---|---|---|
+| Windows x64 | `windows-latest` | Zip of the app folder | Windows 10 or 11 (Qt's support) | Optional installer, e.g. Inno Setup; a Windows on Arm build |
+| macOS arm64 | `macos-15` | Zipped `.app` | macOS 14.4 (D-55) | Signing and notarization (needs an Apple Developer account) |
+| macOS x86-64 | `macos-15-intel` | Zipped `.app` | macOS 14.4 (D-55) | As for arm64 |
+| Linux x64 | `ubuntu-22.04` | `tar.gz` of the app folder | glibc 2.35, Ubuntu 22.04 (D-60) | AppImage; an ARM64 build |
 
-- **Verification:** `--self-test` runs on every built artifact in CI (offscreen on Linux), and the bundle size is recorded against the 150 MB budget.
+- **Separate macOS builds, not universal2 (D-55):** a universal2 app needs every binary in both architectures, including the Python interpreter, Qt and PySide6, and is about twice the download. With separate builds, each is tested on its own hardware, and a problem in one architecture doesn't block the other.
+- **Oldest system, checked (`tools/inspect_bundle.py`):**
+  - **macOS:** the bundle declares `LSMinimumSystemVersion` 14.4, so an older macOS refuses to open it with a clear message. The tool reads each Mach-O file's deployment target and fails the build if a file needs a newer macOS than the bundle declares, or lacks the build's architecture. The PySide6 binding modules are the exception (D-55).
+  - **Linux:** the tool reads every ELF file's glibc symbol versions and fails the build if any needs a newer glibc than 2.35. It also lists the libraries the system must provide.
+- **Verification (build, archive, extract, test):** each archive is unpacked into a fresh folder and compared with the build file by file (contents, symlinks, executable bits). The unpacked copy is then tested:
+  - `--self-test`, offscreen;
+  - `--gui-smoke-test` on the platform's own display (§9.5, D-61): Cocoa, Windows, X11 under Xvfb, and Wayland under a headless Weston;
+  - on macOS, `codesign --verify --deep --strict`: PyInstaller signs the bundle ad hoc, so this checks that the archive kept the bundle intact.
+
+  The arm64 build is also run on the newest macOS (26), and the Linux build on Debian 12, Ubuntu 24.04, Fedora and Arch Linux, with only the packages the README lists. GitHub no longer offers macOS 14 runners, so the oldest macOS tested in CI is 15. macOS 14.4 to 14.x is covered by the binary checks and by the manual first launch (§16.6). The bundle size is recorded against the 150 MB budget.
+- **Release (D-58):** for a `v*` tag, or a manual run with "Draft release", the `release` job waits for every build and verification job. It checks that the tag matches `__version__`, and that an existing tag names the built commit. It then writes `SHA256SUMS.txt` and creates, or replaces, a **draft** GitHub Release. The draft holds the four archives, the checksums, and notes generated from the README and the changelog (`tools/release_notes.py`). Only this job may write to the repository. Publishing is a manual step.
 - **Unsigned MVP builds:** expect Windows SmartScreen and macOS Gatekeeper warnings. Document the first-run steps; code signing comes later (§19).
 - **Updating:** users replace the app folder; their data persists (§10.9).
 
@@ -663,8 +674,9 @@ The 600 ms input lockout on handoff screens (§14.6) is enforced by the UI, not 
    - `--debug`
    - `--seed N` (development only)
    - `--self-test`
+   - `--gui-smoke-test[=PLATFORM]`
 2. Create the `QApplication` and set the display name and the constant internal app ID used for paths (D-32).
-3. Resolve the data directory (`QStandardPaths.AppDataLocation`, or `--data-dir`) and create it if missing.
+3. Resolve the data directory (`QStandardPaths.AppDataLocation`, or `--data-dir`) and create it if missing. If Qt reports no location or a relative one, use the system's usual folder instead (§10.4, D-57).
 4. Acquire the single-instance lock (`QLockFile` at `<data>/instance.lock`). If another instance holds it, say so and exit.
 5. Configure logging (§15.8).
 6. Load content from the content roots, producing the catalog and a content report.
@@ -672,6 +684,7 @@ The 600 ms input lockout on handoff screens (§14.6) is enforced by the UI, not 
 8. Reconcile stored data with the loaded content:
    - drop unknown category IDs from the configuration;
    - prune unknown word IDs and empty bags;
+   - keep the selection and word history of a category whose file failed to load: it is unavailable, not removed (D-56);
    - keep history entries for players no longer in the roster, since they age out on their own.
 9. Create the RNG (`random.Random()` seeded from OS entropy, or from `--seed`), then `GameSession` and `AppServices`.
 10. Apply the theme and fonts, build the main window, and show the main menu with any notices.
@@ -679,6 +692,8 @@ The 600 ms input lockout on handoff screens (§14.6) is enforced by the UI, not 
 **Shutdown:** closing the app during an active round asks for confirmation. If the user confirms, the round is committed or canceled per §9.3. Then pending saves are flushed and the lock is released.
 
 **`--self-test`** (used on frozen builds in CI): runs startup steps 1–9 headless against a temporary data directory, plays one seeded round through `AppServices`, and exits with code 0 on success, 1 on failure.
+
+**`--gui-smoke-test[=PLATFORM]`** (D-61): runs the real startup, steps 1–10, against a temporary data directory unless `--data-dir` is given. In the Qt event loop it then visits every screen and checks that each is drawn. It switches the theme, adds four players and plays one round through the reveal, discussion and results screens by clicking the real widgets. It starts a second instance, which must be refused (exit code 2), then closes the window and checks what was saved. It exits with code 0 on success, 1 on failure and 2 if another instance holds the data directory, and fails after 120 s. With `PLATFORM` (`cocoa`, `windows`, `xcb`, `wayland`, …) it also fails if Qt chose another display platform. Confirmation dialogs are answered automatically, and an error dialog fails the test.
 
 ### 9.6 `AppServices`: the UI-facing use cases
 
@@ -891,6 +906,7 @@ The CLI `stats` command prints the eligible-word matrix: per category, by mode (
   - Windows: `%APPDATA%\ImposterGame\`
   - macOS: `~/Library/Application Support/ImposterGame/`
   - Linux: `~/.local/share/ImposterGame/`
+- **Fallback (D-57):** if Qt reports an empty or relative location, the usual folder for the system is used: `%APPDATA%` (or `~/AppData/Roaming`), `~/Library/Application Support`, or `$XDG_DATA_HOME` (or `~/.local/share`), each with `ImposterGame`, and the system's temp folder if there is no home folder. A warning is logged. Before 1.6 the data went to a folder relative to the working directory.
 - **Override:** `--data-dir PATH`, for development, tests and portable use.
 
 ```
@@ -1005,7 +1021,7 @@ The CLI `stats` command prints the eligible-word matrix: per category, by mode (
    3. Show a notice either way, and save the result at once so the next start is normal.
 
    *Structurally invalid* means: not a JSON object, no valid `schema_version`, a failed migration, or, for the roster and history, a principal container of the wrong type (`players`, `imposter_rounds`, `word_bags`). Settings have a default for every field, so a wrong-typed settings section reverts field by field instead (D-40).
-3. **Older `schema_version`:** migrate step by step in memory, keep the pre-migration file as `backups/<name>.v<old>.json`, then save the migrated version.
+3. **Older `schema_version`:** migrate step by step in memory, keep the pre-migration file as `backups/<name>.v<old>.json`, then save the migrated version. If that copy can't be kept, the file is not written: it stays as it was for the whole session (read-only, like a newer file), the migrated data is used in memory, and U11 is shown. The next start tries again (D-59).
 4. **Newer `schema_version`:** leave the file untouched for the whole session (read-only), use defaults in memory, and show a notice that it was created by a newer version.
 5. **Valid:** repair individual fields, applying defaults for missing or invalid ones; each repair produces a warning issue.
 
@@ -1014,7 +1030,7 @@ The CLI `stats` command prints the eligible-word matrix: per category, by mode (
 - **Location:** app updates replace the bundle only; user data lives outside it.
 - **Versioning:** every file is versioned and migrated forward, with a backup kept.
 - **Stable IDs:** player UUIDs and word and category IDs are permanent contracts, while display text may change freely.
-- **Removed content:** IDs that an update removed are pruned from histories and configuration at load. This is never an error.
+- **Removed content:** IDs that an update removed are pruned from histories and configuration at load. This is never an error. A user pack that fails to load is not removed content: its selection and history are kept until the file is fixed or deleted (D-56).
 - **Downgrades:** a file written by a newer version is never modified (§10.8).
 - **Folder name:** the data directory name is a constant, independent of the display title.
 
@@ -1610,10 +1626,11 @@ The core reports problems as codes with numeric or ID parameters; the UI maps ea
 | U08 | Warning | More than 20 players were marked as playing; the rest now sit out |
 | U09 | Warning | A save failed; the next save retries |
 | U10 | Error | The data directory cannot be written; changes are not saved (replaces U09) |
+| U11 | Warning | A file was upgraded in memory, but its old version couldn't be kept in `backups/`, so the file is left untouched and not saved this session (D-59) |
 | **Content notices (§15.4)** | | |
 | K01 | Error | No content could be loaded: database rounds are unavailable, custom words still work |
 | K02 | Warning | Invalid content files were skipped |
-| K03 | Warning | Selected categories no longer exist and were removed from the configuration |
+| K03 | Warning | Selected categories no longer exist and were removed from the configuration. A category whose file failed to load (K02) still exists: it stays selected (D-56) |
 | K04 | Info | Problems were found in user content packs (see Settings → Content) |
 
 ---
@@ -1716,23 +1733,29 @@ The core reports problems as codes with numeric or ID parameters; the UI maps ea
     - no word, hint or alias may be visible outside a shown card, the results or the custom-word form.
 
   The walk found the defect recorded as D-51.
+- **Native display (1.6):** `--gui-smoke-test` (§9.5) is itself tested offscreen, covering a full pass, a wrong platform, another instance, a timeout, a failed step and unsaved data. CI runs it on each OS's own display (§16.5).
 - **Beyond the minimum (M4):** lobby operations (add, rename, remove and undo, keyboard reordering, drag and drop, sitting out, quick fixes), immediate saving of options, the custom-word form (no preselected setter, database matches, setter excluded, nothing kept on leave), the discussion timer on a fake clock, full games with replay and restart, closing during a round, notices, error recovery, settings resets and the content report, accessible names on every visible control, and the entry point (`--self-test`, single-instance lock). Test helpers let the event loop run after every simulated input, because Qt shows widgets added to a visible layout through a queued call.
 
 ### 16.5 Continuous integration
 
-- **`ci.yml`** (every push and pull request, on Ubuntu):
-  1. `ruff check` and `ruff format --check`
-  2. mypy
-  3. pytest, including the slow suites, offscreen
-  4. `python -m imposter.content validate --strict`
-  5. `python -m imposter --self-test`, from source (the packaged self-test stays in `build.yml`)
+- **`ci.yml`** (every push and pull request):
+  - **checks** (Ubuntu, Python 3.13):
+    1. `ruff check` and `ruff format --check`
+    2. mypy
+    3. pytest, including the slow suites, offscreen
+    4. `python -m imposter.content validate --strict`
+    5. `python -m imposter --self-test`, from source (the packaged self-test stays in `build.yml`)
+  - **tests** (D-62): the full suite on Ubuntu with Python 3.12, the declared minimum, and the suite without the slow tests, plus the self-test, on Windows and macOS with Python 3.13.
 
   Headless Qt needs extra system packages on the runner. Confirmed during M0: on Ubuntu 24.04 the `offscreen` platform needs `libegl1` (xkbcommon, fontconfig and libGL were already present).
-- **`build.yml`** (tags and manual runs, and also pushes and pull requests that change `packaging/`, the workflow or the dependencies; D-54):
-  1. Build with PyInstaller on Windows, macOS and Linux.
-  2. Run `--self-test` on each artifact.
-  3. Record the bundle size.
-  4. Upload the artifacts.
+- **`build.yml`** (tags and manual runs, and also pushes and pull requests that change `packaging/`, the workflow, the dependencies, the entry point or the build tools; D-54):
+  1. Build with PyInstaller on Windows, macOS (arm64 and x86-64) and Linux.
+  2. Check the oldest system the binaries need (§8.3) and record the bundle size.
+  3. Archive the build, extract it into a fresh folder and compare the two.
+  4. On the extracted copy, run `--self-test` and `--gui-smoke-test` on the native display.
+  5. Upload the archives.
+  6. Run the macOS arm64 build on macOS 26, and the Linux build on other distributions.
+  7. For a release only, create the draft release (§8.3, D-58).
 
 ### 16.6 Manual QA and playtesting (before each release)
 
@@ -1743,6 +1766,7 @@ The core reports problems as codes with numeric or ID parameters; the UI maps ea
 - Play a full round using only the keyboard.
 - Spot-check with a screen reader.
 - Do a fresh install, then upgrade over a previous version that has data.
+- Download each archive from the draft release, check it against `SHA256SUMS.txt`, and open it the way a player would: from Finder on macOS 14 and 15, Apple silicon and Intel, through the Gatekeeper steps in the README; from Explorer on Windows 10 and 11, through SmartScreen; and from a Linux desktop on both X11 and Wayland. CI starts the executables directly, so it never meets these first-launch checks.
 - Have at least one group playtest with people who did not build the app.
 
 ---
@@ -1802,7 +1826,8 @@ Milestones are listed in dependency order. M7 can run in parallel with M2–M6 o
 ### 18.3 Release definition of done (v0.1.0)
 
 - All P0 requirements are complete. Each P1 requirement is complete or explicitly deferred in CHANGELOG.
-- CI builds every target OS, and each build passes `--self-test` and a manual smoke test on a clean machine.
+- CI builds every target OS, and each build passes `--self-test` and the GUI smoke test after being archived and extracted (§8.3). A manual first launch on a clean machine passes (§16.6).
+- The tag matches the app version, and the draft release holds every archive and `SHA256SUMS.txt`.
 - License texts are bundled, and About lists the versions and third-party notices.
 - The fresh-install and upgrade paths have been tested.
 - Content quality warnings have been reviewed: each is fixed or consciously accepted.
@@ -1824,8 +1849,8 @@ Milestones are listed in dependency order. M7 can run in parallel with M2–M6 o
 | Overengineering (plugin systems, frameworks) | Medium / medium | The "deliberately not used" list (§2.6), an explicit mode registry, and a requirement to justify every new dependency. |
 | Unsigned builds alarm users (SmartScreen, Gatekeeper) | High / low–medium | Document the first-run steps; add code signing and notarization when distributing publicly (Later). |
 | LGPL obligations when distributing | Low / medium | One-folder builds, bundled licenses, About notice; review before public release [ASM]. |
-| Trademarks in content (the "Marvel Characters" category) | Low / medium (public release only) | Use names descriptively, with no logos or imagery. Review the category before any public distribution. |
-| Python, PySide6 and PyInstaller version drift | Medium / medium | Exact pins, a lockfile, deliberate upgrades with full test and smoke runs. |
+| Trademarks in content (the "Marvel Characters" category) | Low / medium (public release only) | Use names descriptively, with no logos or imagery. The README, the release notes and About state that the game is independent and not affiliated with or endorsed by Marvel, Disney or their rights holders. Review the category before any public distribution. |
+| Python, PySide6 and PyInstaller version drift | Medium / medium | Exact pins, a lockfile, deliberate upgrades with full test and smoke runs. A Qt upgrade can raise the oldest supported system (Qt 6.12 needs macOS 14.4 and glibc 2.34): `inspect_bundle.py` fails the build until the documented minimums are updated (D-55, D-60). |
 
 **Trade-offs this spec accepts deliberately:**
 
@@ -1916,6 +1941,15 @@ Listed in rough priority order. **Groundwork** is what the MVP already does to m
 | D-52 | Custom hints that share a word stem with the secret word get warning W12; only a hint containing the whole word is an error (W07) | Blocking such hints; no check | Same rule as the content lint H04, which found eight such leaks in the bundled content. The setter may know better (a pun, a deliberate giveaway for beginners), so it warns rather than blocks | 13.5, 15.9 |
 | D-53 | Atomic renames are retried after `PermissionError` up to 4 times (50–200 ms apart, ≤ 0.5 s), on Windows only | No retry (the save waits for the next one, U09); retrying on every OS | Virus scanners, indexers and sync tools briefly hold files on Windows. Elsewhere the error lasts (e.g. a read-only folder), and retrying would only delay the notice | 10.8 |
 | D-54 | Builds leave out Qt's translations and strip Linux binaries; `build.yml` also runs when the packaging or dependencies change | Shipping translations; building only on tags | No translator is installed, and both changes bring the Linux build from 165 MB to 145 MB (budget 150 MB). Path-filtered runs catch a broken build before the release tag | 8.3, 16.5 |
+| D-55 | macOS: separate arm64 and x86-64 builds, each declaring `LSMinimumSystemVersion` 14.4, the deployment target of Qt 6.12's frameworks. `inspect_bundle.py` checks every binary against it. The PySide6 binding modules declare macOS 26.0 but are allowed. They import nothing that macOS 14.4 lacks (`docs/AUDIT.md`, R-2), and CI runs them on macOS 15 | One universal2 build; Apple silicon only (spec 1.5); a minimum below 14.4; Qt 6.11, whose frameworks need macOS 13; a minimum of 15.0, the oldest macOS GitHub can test | 1.5 listed only arm64, for scope, not for a technical reason. Qt sets the true minimum: the frameworks say 14.4 (measured in the PyPI wheels; 6.11.3 says 13.0), and the PySide6 wheels are tagged for macOS 14. The binding modules' 26.0 is the build machine's SDK default, not a real need: dyld doesn't enforce it, and their imports exist on far older systems. GitHub retired its macOS 14 runners, so 14.x gets a manual check before each release (§16.6) rather than a higher minimum that would turn away supported Macs. Downgrading Qt would need an API review and a full test run for one older macOS | 8.3 |
+| D-56 | A content file that fails to load keeps its category selected and its word history ("unavailable"). Only a category with no file left, or a file that loads without it, is pruned (K03) | Pruning on any load failure, as before | A typo in a pack must not erase the group's selection and history. Fixing the file brings everything back. The configuration editor already keeps IDs it doesn't know | 9.5, 10.9, 15.9 |
+| D-57 | If Qt reports an empty or relative data location, use the system's usual folder (`%APPDATA%`, `~/Library/Application Support`, `$XDG_DATA_HOME` or `~/.local/share`), or the temp folder if there is no home folder | The working folder, as before (by accident); refusing to start | Data must not depend on where the app was started from. The fallback matches what Qt returns normally | 10.4 |
+| D-58 | A release is a draft GitHub Release made by CI after every build and test passes, with `SHA256SUMS.txt` and notes generated from the README and the changelog; a person publishes it | Publishing automatically; hand-written notes; a separate release workflow | Every asset is tested before anyone can download it, and nothing ships without approval. Generated notes repeat no text by hand | 8.3 |
+| D-59 | If a migration's pre-migration copy can't be kept, the file is not written. The session uses the migrated data read-only (U11), and the next start tries again | Migrating without the copy, as before | The copy is the only way back from a faulty migration. Waiting costs one session's changes to that file | 10.8 |
+| D-60 | Linux: x64 only, with glibc 2.35 (Ubuntu 22.04) as the baseline. Builds run on Ubuntu 22.04 and are checked against it; ARM64 is deferred | Building on an older glibc; an ARM64 build now | PySide6 6.12's wheels need glibc 2.34 on x64 and 2.39 on ARM64, so older distributions (Ubuntu 20.04, Debian 11) can't be supported. The libraries PyInstaller copies from the build machine (such as `libgcc_s`) need its glibc, so the floor is 2.35, not 2.34. 22.04 is the oldest tested system, and the build checks for drift | 8.3 |
+| D-61 | `--gui-smoke-test`: the app plays a scripted round in its real window, on the system's own display | External UI automation (AppleScript, UI Automation, xdotool); offscreen checks only | The offscreen platform never loads the Cocoa, Windows, xcb or Wayland plugin, so it can't show that a build starts on a real display. One script in the app runs the same way on every OS and needs no extra tools | 9.5, 16.5 |
+| D-62 | Test the declared minimum Python (3.12) in CI, and keep `requires-python >= 3.12` | Raising the minimum to 3.13 | A declared minimum must be tested. Supporting 3.12 costs one CI job | 16.5 |
+| D-63 | Linux builds leave out Qt's GTK 3 platform theme and the embedded-device platform plugins. The spec file wraps PyInstaller's plugin collector, so their libraries are never collected | Bundling every plugin (PyInstaller's default) | The GTK theme brought the build machine's GTK, Pango and Cairo, which can clash with a newer desktop's GTK modules. The app draws its own theme, and Qt's built-in GNOME theme still follows the system's dark mode through the desktop portal. EGLFS, LinuxFB and VNC serve devices without a desktop. Leaving them out took the CI build from 197 native libraries and 143 MB to 136 and 118 MB | 8.3 |
 
 ---
 
@@ -2069,11 +2103,11 @@ Implementation can proceed on these defaults. Confirm or override them before th
 |---|---|---|---|
 | E-1 | How to fix the dodo reference | **Resolved (M1):** replaced `animals_pigeon` with `animals_ostrich` | M1 |
 | E-2 | Move content into the package, or keep `/categories` | **Resolved (M1):** moved into the package (D-08) | M1 |
-| E-3 | Primary target operating systems | Windows and macOS; Linux best effort | M10 |
+| E-3 | Primary target operating systems | **Resolved (1.6):** Windows x64, macOS 14.4+ on Apple silicon and Intel, and Linux x64 with glibc 2.35+. Each is built and tested in CI (§8.3, D-55, D-60) | M10 |
 | E-4 | Default for Classic hints | Off | M8 |
 | E-5 | Visual identity: typeface and accent color | **Resolved (M4):** Nunito (bundled, OFL) with a violet primary (`#6D28D9` light, `#A78BFA` dark) and an amber accent | M7 |
 | E-6 | Final product name | "Imposter Game" (display only; the data directory uses a constant ID, D-32) | M10 |
-| E-7 | Exact Python and PySide6 versions | **Resolved (M0):** Python 3.13 (`.python-version`; `requires-python >= 3.12`), `PySide6-Essentials==6.12.1`, PyInstaller ≥ 6.22 | M0 |
+| E-7 | Exact Python and PySide6 versions | **Resolved (M0):** Python 3.13 (`.python-version`; `requires-python >= 3.12`, tested in CI, D-62), `PySide6-Essentials==6.12.1`, PyInstaller ≥ 6.22 | M0 |
 | E-8 | Category descriptions for the v1 envelope | Written by the content owner (optional field) | M1 |
 
 ---
@@ -2088,3 +2122,4 @@ Implementation can proceed on these defaults. Confirm or override them before th
 | 1.3 | 2026-12-15 | Implementation of M4 (GUI): UI module layout (§8.1), decisions D-42 to D-50, icon deviation (§14.2, D-44), quick fixes for G04 and G08 (§15.2, D-46), extended GUI test scope (§16.4), E-5 resolved. |
 | 1.4 | 2026-12-15 | Implementation of M5 (integration and verification): scenario, long-session, statistics, keyboard and random-walk suites (§16.3, §16.4); `ci.yml` also runs the self-test (§16.5); D-51. |
 | 1.5 | 2026-12-15 | Post-MVP audit (`docs/AUDIT.md`). Packaging (§8.3): translations excluded, Linux binaries stripped, license folder. Lobby layout (§13.2). W12 (§15.9). The hint-leak status in Appendix B. `build.yml` triggers (§16.5). D-52 to D-54. |
+| 1.6 | 2026-12-16 | Release hardening (`docs/AUDIT.md`, Follow-up). Platforms and oldest systems, build checks, archive verification and draft releases (§8.3). `--gui-smoke-test` (§9.5, §16.4–16.5). The data-folder fallback (§10.4). Migration without a kept copy (§10.8, U11). Unavailable content keeps its selection and history (§9.5, §10.9, K03). CI tests Python 3.12, Windows and macOS (§16.5). Release QA (§16.6, §18.3). Trademark notice (§19). E-3 resolved (NFR-6, §5.1). D-55 to D-63. |

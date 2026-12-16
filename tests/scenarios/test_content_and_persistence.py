@@ -454,3 +454,51 @@ def test_files_from_a_newer_version_are_never_overwritten(data_dir: Path) -> Non
     services.shutdown()
     assert (data_dir / "settings.json").read_bytes() == before
     assert (data_dir / "roster.json").is_file() and (data_dir / "history.json").is_file()
+
+
+# ------------------------------------------------------------------ broken packs (D-56)
+def test_a_broken_pack_keeps_its_selection_and_history_until_fixed_or_removed(
+    data_dir: Path, wild: Path
+) -> None:
+    packs = data_dir / "packs"
+    space = [entry("space", w, hints=["Sky"]) for w in ("Comet", "Nebula", "Quasar", "Pulsar")]
+    write_category(packs, "space", "Space", space)
+    roots = [bundled(wild), ContentRoot(packs, Source.USER, "user")]
+
+    services = open_services(data_dir, seed=4, roots=roots)
+    add(services, 4)
+    restricted(services, "space")
+    deal(services)
+    assert finish(services).category_label == "Space"
+    services.shutdown()
+    history = (data_dir / "history.json").read_text()
+    assert "space" in json.loads(history)["word_bags"]
+
+    # Half-edited: the file is there but invalid. Nothing is forgotten.
+    (packs / "space.json").write_text('{"schema_version": 1, "id": "space", "words": [', "utf-8")
+    broken = open_services(data_dir, seed=4, roots=roots)
+    notices = {i.code for i in broken.pending_notices()}
+    assert content_codes.CONTENT_FILES_SKIPPED in notices
+    assert content_codes.CATEGORIES_REMOVED not in notices
+    assert broken.config.categories.selected == ("space",)
+    assert codes.NO_CATEGORY_ENABLED in error_codes(broken)  # explained, never guessed
+    broken.shutdown()
+    assert (data_dir / "history.json").read_text() == history
+
+    # Fixed again: the selection and the history are back as they were.
+    write_category(packs, "space", "Space", space)
+    fixed = open_services(data_dir, seed=4, roots=roots)
+    assert fixed.pending_notices() == []
+    assert fixed.config.categories.selected == ("space",)
+    assert fixed.setup_check().can_start
+    fixed.shutdown()
+    assert json.loads((data_dir / "history.json").read_text())["word_bags"]["space"]
+
+    # Removed: now it is gone, with the usual notice.
+    (packs / "space.json").unlink()
+    removed = open_services(data_dir, seed=4, roots=roots)
+    notices = {i.code: dict(i.params) for i in removed.pending_notices()}
+    assert notices == {content_codes.CATEGORIES_REMOVED: {"count": 1}}
+    assert removed.config.categories.selected == ()
+    removed.shutdown()
+    assert "space" not in json.loads((data_dir / "history.json").read_text())["word_bags"]

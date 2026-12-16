@@ -6,6 +6,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from PySide6.QtCore import QUrl
+from PySide6.QtWidgets import QLabel
 
 from imposter.persistence.model import Theme
 from imposter.ui.theme.tokens import Scheme
@@ -95,6 +96,14 @@ def test_about_names_the_licenses(gui: Gui) -> None:
     text = " ".join(w.text() for w in gui.settings.findChildren(type(gui.settings.data_note)))
     for name in ("Apache License 2.0", "LGPL", "SIL Open Font License", "offline"):
         assert name in text
+
+
+def test_about_says_the_game_is_independent(gui: Gui) -> None:
+    """The bundled "Marvel Characters" category: no affiliation is implied (README, Trademarks)."""
+    settings(gui)
+    notice = gui.settings.findChild(QLabel, "trademarks")
+    assert notice is not None
+    assert "not affiliated with or endorsed by Marvel, Disney" in notice.text()
 
 
 def test_the_destructive_reset_comes_last(gui: Gui) -> None:

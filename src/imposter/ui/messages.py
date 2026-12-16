@@ -84,6 +84,8 @@ _TEMPLATES: dict[str, str | Callable[[Mapping[str, ParamValue]], str]] = {
     "U08": "Only {limit} players can play at once: {count} now sit out.",
     "U09": "Your {file} couldn't be saved. The game will try again.",
     "U10": "The game can't save to its data folder: changes won't be kept.",
+    "U11": "Your {file} were upgraded to the new format, but a copy of the old file couldn't"
+    " be kept, so they are left as they were: changes won't be saved this session.",
     # content notices
     "K01": "No word lists could be loaded. You can still play with custom words.",
     "K02": "{count} word {files} could not be loaded.",

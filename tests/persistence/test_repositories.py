@@ -182,3 +182,36 @@ def test_save_failure_is_reported_and_retried(
     monkeypatch.undo()
     assert r.roster.save(players) == []
     assert repos(tmp_path).roster.load().value == players
+
+
+def test_unencodable_data_is_a_save_failure_not_a_crash(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    r = repos(tmp_path)
+    monkeypatch.setattr(r.settings._codec, "encode", lambda value: {"broken": float("nan")})
+    issues = r.settings.save(Settings())
+    assert [(i.code, i.param("file")) for i in issues] == [(codes.SAVE_FAILED, "settings")]
+    assert not (tmp_path / "settings.json").exists()
+
+
+def test_migration_without_a_kept_old_copy_stays_in_memory(tmp_path: Path) -> None:
+    store = JsonStore(tmp_path, durable=False)
+    old = {"schema_version": 1, "people": [{"uid": ALEX, "label": "Alex"}]}
+    original = json.dumps(old)
+    (tmp_path / "roster.json").write_text(original)
+    (tmp_path / "backups").write_text("a file where the backup folder should be")
+    chain = MigrationChain(current=2, steps=MappingProxyType({1: legacy_v1_to_v2}))
+    repo = Repository(store, RosterCodec(SequentialIds()), chain)
+    loaded = repo.load()
+    assert [p.name for p in loaded.value] == ["Alex"]  # upgraded for this session
+    assert [(i.code, i.param("file")) for i in loaded.issues] == [
+        (codes.MIGRATION_NOT_SAVED, "roster")
+    ]
+    assert repo.read_only
+    assert repo.save((Player(ALEX, "Alex"),)) == []  # nothing is written...
+    assert (tmp_path / "roster.json").read_text() == original  # ...the old file is untouched
+    # Once the copy can be kept, the next start migrates for real.
+    (tmp_path / "backups").unlink()
+    again = Repository(store, RosterCodec(SequentialIds()), chain).load()
+    assert codes_of(again.issues) == [codes.FILE_MIGRATED]
+    assert json.loads((tmp_path / "backups" / "roster.v1.json").read_text()) == old

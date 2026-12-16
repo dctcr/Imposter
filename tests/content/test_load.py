@@ -180,3 +180,26 @@ def test_bundled_root_points_at_package_data() -> None:
     root = bundled_root()
     assert root.source is Source.BUNDLED
     assert root.path.joinpath("animals.json").is_file()
+
+
+def test_files_that_fail_to_load_name_their_category(tmp_path: Path) -> None:
+    root = tmp_path / "content"
+    shutil.copytree(VALID_CONTENT, root)
+    (root / "broken.json").write_text("{ not json", encoding="utf-8")
+    _write(root / "pack.json", {"schema_version": 1, "id": "space", "name": "Space", "words": 7})
+    report = load_content([_root(root)]).report
+    by_origin = {f.origin: f for f in report.files}
+    assert (
+        by_origin["bundled/broken.json"].stem,
+        by_origin["bundled/broken.json"].declared_id,
+    ) == (
+        "broken",
+        None,
+    )
+    assert (by_origin["bundled/pack.json"].stem, by_origin["bundled/pack.json"].declared_id) == (
+        "pack",
+        "space",
+    )
+    assert by_origin["bundled/fruit.json"].stem == "fruit"
+    # A file that is present but broken is unavailable for now, not gone.
+    assert report.unavailable_category_ids == frozenset({"broken", "pack", "space"})

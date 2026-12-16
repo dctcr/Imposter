@@ -142,7 +142,7 @@ class AppServices:
         history = repos.history.load()
         notices.extend([*settings.issues, *roster.issues, *history.issues])
         reconciled, settings_changed, history_changed, reconcile_notices = reconcile(
-            settings.value, history.value, catalog
+            settings.value, history.value, catalog, report.unavailable_category_ids
         )
         notices.extend(reconcile_notices)
         if settings_changed:

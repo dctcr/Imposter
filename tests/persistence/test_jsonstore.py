@@ -192,3 +192,30 @@ def test_probe_writable(tmp_path: Path) -> None:
 def test_dumps_rejects_nan() -> None:
     with pytest.raises(ValueError):
         dumps({"x": float("nan")})
+
+
+@pytest.mark.parametrize(
+    ("value", "reason"),
+    [
+        (float("nan"), "ValueError"),
+        ({1, 2}, "TypeError"),
+        (object(), "TypeError"),
+    ],
+)
+def test_data_that_is_not_json_fails_like_a_failed_write(
+    tmp_path: Path, value: object, reason: str
+) -> None:
+    store = make_store(tmp_path)
+    store.write("settings", {"v": 1}, backup_current=False)
+    with pytest.raises(PersistenceError, match=rf"could not encode settings\.json \({reason}\)"):
+        store.write("settings", {"v": value}, backup_current=True)
+    assert store.read("settings").data == {"v": 1}  # the previous file is intact
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["settings.json"]
+
+
+def test_a_cycle_fails_like_a_failed_write(tmp_path: Path) -> None:
+    looped: dict[str, object] = {}
+    looped["self"] = looped
+    with pytest.raises(PersistenceError, match=r"could not encode history\.json"):
+        make_store(tmp_path).write("history", looped, backup_current=False)
+    assert not (tmp_path / "history.json").exists()

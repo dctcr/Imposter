@@ -5,8 +5,9 @@
 #     uv sync --locked --group build
 #     uv run pyinstaller packaging/imposter.spec --noconfirm --clean
 #
-# Output: dist/ImposterGame/ (Windows, Linux) or dist/ImposterGame.app (macOS).
-# Check it with:  <executable> --self-test   (QT_QPA_PLATFORM=offscreen when headless)
+# Output: dist/ImposterGame/ (Windows, Linux) or dist/ImposterGame.app (macOS), for the
+# architecture of the Python that runs PyInstaller (macOS builds are thinned to it).
+# Check it with:  <executable> --self-test   and   <executable> --gui-smoke-test
 
 import shutil
 import sys
@@ -18,6 +19,12 @@ ROOT = Path(SPECPATH).resolve().parent  # noqa: F821 (SPECPATH is set by PyInsta
 sys.path.insert(0, str(ROOT / "src"))
 
 from imposter import APP_DISPLAY_NAME, APP_ID, __version__  # noqa: E402
+
+# The oldest macOS the app supports (spec §8.3, D-55): Qt 6.12's frameworks are built for
+# 14.4. tools/inspect_bundle.py fails the build if any other binary needs a newer system.
+# The PySide6 bindings declare macOS 26.0, but import nothing macOS 14.4 lacks (audit R-2)
+# and run on macOS 15 in CI.
+MACOS_MINIMUM = "14.4"
 
 LICENSES = [
     (str(ROOT / "LICENSE"), "licenses"),  # Apache-2.0, this application
@@ -50,6 +57,44 @@ excludes = [
     "PySide6.QtUiTools",
     "PySide6.QtXml",
 ]
+
+# Linux: Qt plugins a desktop game doesn't use are never collected, so neither are the
+# libraries only they need (spec §8.3, D-63). PyInstaller has no option for this, hence
+# the wrapped collector, which its Qt hooks call during Analysis.
+# - The GTK 3 theme would bring the build machine's GTK, Pango and Cairo, which can clash
+#   with a newer desktop's own GTK modules. Qt's built-in GNOME and KDE themes still
+#   follow the system's light or dark mode, through the desktop portal.
+# - The embedded-device platforms (EGLFS, LinuxFB, VNC, ...) and their input plugins run
+#   without a desktop. Kept: xcb, wayland, offscreen (--self-test) and minimal.
+LINUX_LEFT_OUT_PLUGINS = {
+    "platformthemes": ("libqgtk3.so",),
+    "platforms": (
+        "libqeglfs.so",
+        "libqlinuxfb.so",
+        "libqminimalegl.so",
+        "libqvkkhrdisplay.so",
+        "libqvnc.so",
+    ),
+    "egldeviceintegrations": ("*",),
+    "generic": ("*",),
+}
+
+if sys.platform.startswith("linux"):
+    from fnmatch import fnmatch
+
+    from PyInstaller.utils.hooks import qt as qt_hooks
+
+    _collect_plugins = qt_hooks.QtLibraryInfo.collect_plugins
+
+    def _collect_wanted_plugins(self, plugin_type):
+        left_out = LINUX_LEFT_OUT_PLUGINS.get(plugin_type, ())
+        return [
+            (source, target)
+            for source, target in _collect_plugins(self, plugin_type)
+            if not any(fnmatch(Path(source).name, pattern) for pattern in left_out)
+        ]
+
+    qt_hooks.QtLibraryInfo.collect_plugins = _collect_wanted_plugins
 
 a = Analysis(  # noqa: F821
     [str(ROOT / "src" / "imposter" / "__main__.py")],
@@ -100,6 +145,7 @@ if sys.platform == "darwin":
         info_plist={
             "CFBundleDisplayName": APP_DISPLAY_NAME,
             "CFBundleShortVersionString": __version__,
+            "LSMinimumSystemVersion": MACOS_MINIMUM,
             "NSHighResolutionCapable": True,
         },
     )

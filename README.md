@@ -5,7 +5,7 @@ One device goes around the table. Each player privately looks at a card: most se
 
 ## Project status
 
-**MVP implemented and audited (v0.1.0).** CI builds the app for Windows, macOS and Linux. Before tagging the release, three things are still open: manual playtesting, a content review and an app icon. See [`docs/AUDIT.md`](docs/AUDIT.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md).
+**MVP implemented and audited (v0.1.0).** CI builds and tests the app for Windows, macOS (Apple silicon and Intel) and Linux, and collects the archives into a draft GitHub Release, which is published by hand. Still open before publishing: manual playtesting, a content review, an app icon, and a first launch from Finder and Explorer on real machines (Gatekeeper and SmartScreen). See [`docs/AUDIT.md`](docs/AUDIT.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 - Two modes: **Classic** (with optional shared hints) and **Hidden** (imposters get a related word), 1 or more imposters, 3–20 players.
 - Fair imposter rotation (Balanced selection over a 20-round history) and words that don't repeat until a category is used up (word bags).
@@ -14,15 +14,102 @@ One device goes around the table. Each player privately looks at a card: most se
 - A persistent roster, configuration and history, with atomic saves, backups and recovery from damaged files.
 - 602 bundled words in 4 categories, plus user content packs. Fully offline.
 
+## System requirements
+
+| System | Download | Needs |
+|---|---|---|
+| Windows | `ImposterGame-<version>-windows-x64.zip` | Windows 10 or 11, 64-bit (x64) |
+| macOS, Apple silicon | `ImposterGame-<version>-macos-arm64.zip` | macOS 14.4 (Sonoma) or later |
+| macOS, Intel | `ImposterGame-<version>-macos-x64.zip` | macOS 14.4 (Sonoma) or later |
+| Linux | `ImposterGame-<version>-linux-x64.tar.gz` | x64 with glibc 2.35 or later, such as Ubuntu 22.04 or Debian 12 and newer, with an X11 or Wayland desktop |
+
+CI tests every archive after unpacking it, on these systems:
+
+- Windows Server 2025, which shares its base with Windows 11 24H2.
+- macOS 15 on Apple silicon and Intel, and macOS 26 on Apple silicon.
+- Linux: Ubuntu 22.04 (X11 and Wayland), Ubuntu 24.04, Debian 12, Fedora and Arch Linux.
+
+GitHub no longer offers macOS 14 machines, so CI can't test 14.4 to 14.x. They are checked by hand before a release.
+
+Not supported:
+
+- macOS before 14.4: Qt 6.12 needs 14.4. On an older Mac, macOS says the app needs a newer version.
+- Linux with an older glibc, such as Ubuntu 20.04, Debian 11 or RHEL 8.
+- Linux distributions built on musl, such as Alpine.
+- 32-bit systems.
+- Linux on ARM64: there is no build yet. Windows on Arm may run the x64 build through emulation, but this is untested.
+
+**Linux libraries.** The archive bundles Qt and most of what it needs. The OpenGL, EGL and X11 base libraries come from the system, and on Wayland the Wayland client libraries. A desktop installation has them; a minimal or server installation may need:
+
+```bash
+sudo apt install libgl1 libegl1 libxcb1 libfontconfig1                # Debian, Ubuntu
+```
+
+```bash
+sudo dnf install mesa-libGL mesa-libEGL libxcb fontconfig             # Fedora
+```
+
+```bash
+sudo pacman -S --needed mesa libxcb fontconfig                        # Arch Linux
+```
+
 ## Installing a release build
 
-The builds need no Python. Download the archive for your system: `ImposterGame-<version>-<os>-<arch>`, from the **Build** workflow's artifacts or a release. Unpack it anywhere.
+The builds need no Python. Download the archive for your system (see [System requirements](#system-requirements)) from the [Releases](https://github.com/dctcr/Imposter/releases) page. Each **Build** workflow run also keeps them as artifacts for 30 days. Unpack the archive anywhere.
 
-- **Windows:** run `ImposterGame\ImposterGame.exe`. The build is not signed, so SmartScreen may warn on the first launch: choose **More info**, then **Run anyway**.
-- **macOS (Apple silicon):** move `ImposterGame.app` to Applications. The build is not signed or notarized, so the first time, Control-click the app and choose **Open**. If macOS still refuses, open **System Settings → Privacy & Security** and choose **Open Anyway**.
-- **Linux (x64):** run `ImposterGame/ImposterGame`. Qt needs the usual X11 libraries. On a minimal system, install `libxcb-cursor0` if the app doesn't start.
+- **Windows:** right-click the archive, choose **Extract All**, then run `ImposterGame\ImposterGame.exe` from the extracted folder. Opening the `.exe` inside the zip doesn't work. The build is not signed, so SmartScreen may warn on the first launch: choose **More info**, then **Run anyway**.
+- **macOS:** move `ImposterGame.app` to Applications and open it. The build is not signed with an Apple Developer ID or notarized, so macOS refuses to open it the first time: close the message, but don't move the app to the Bin. Then open **System Settings → Privacy & Security**, scroll to **Security**, choose **Open Anyway** next to the message about ImposterGame, and confirm. Later launches open normally.
+- **Linux:** run `ImposterGame/ImposterGame` from the extracted folder.
 
-**Updating:** replace the app folder (or `.app`) with the new one. Players, settings, history and your own word packs live in the per-user data folder (below), so an update keeps them.
+### Checking a download
+
+Each release lists the SHA-256 checksum of every archive in `SHA256SUMS.txt`. To check a download, compute its checksum and compare it with the archive's line in that file. PowerShell prints the checksum in capitals.
+
+```powershell
+Get-FileHash ImposterGame-<version>-windows-x64.zip
+```
+
+```bash
+shasum -a 256 ImposterGame-<version>-macos-arm64.zip
+```
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS.txt
+```
+
+The last command is for Linux: run it in the folder that holds the archive and `SHA256SUMS.txt`.
+
+### Linux troubleshooting
+
+If the app doesn't start, run it from a terminal. Qt then names what's missing. To see which platform plugins Qt tries and why one fails, run:
+
+```bash
+QT_DEBUG_PLUGINS=1 ./ImposterGame/ImposterGame
+```
+
+Qt uses Wayland on a Wayland desktop and X11 elsewhere. To choose one yourself, use X11 (XWayland on a Wayland desktop):
+
+```bash
+QT_QPA_PLATFORM=xcb ./ImposterGame/ImposterGame
+```
+
+or native Wayland:
+
+```bash
+QT_QPA_PLATFORM=wayland ./ImposterGame/ImposterGame
+```
+
+- *Could not load the Qt platform plugin "xcb"*: a system library is missing. Install the packages under [System requirements](#system-requirements). To list what's missing, run `ldd ImposterGame/_internal/PySide6/Qt/plugins/platforms/libqxcb.so | grep "not found"`.
+- ``version `GLIBC_2.35' not found``: the system is older than the glibc baseline above.
+- The log is in the data folder: `~/.local/share/ImposterGame/logs/imposter.log`.
+
+### Updating, uninstalling and known issues
+
+**Updating:** replace the app folder (or `.app`) with the new one. Players, settings, history and your own word packs (in `packs/`) live in the per-user data folder, so an update keeps them:
+
+- Windows: `%APPDATA%\ImposterGame\`
+- macOS: `~/Library/Application Support/ImposterGame/`
+- Linux: `~/.local/share/ImposterGame/` (or under `$XDG_DATA_HOME`)
 
 **Uninstalling:** delete the app folder. To also remove players and history, delete the data folder.
 
@@ -36,7 +123,7 @@ More in [`docs/AUDIT.md`](docs/AUDIT.md#known-issues).
 
 ## Requirements (running from source)
 
-- Python 3.13 (see `.python-version`)
+- Python 3.12 or newer. Development and the release builds use 3.13 (`.python-version`); CI also runs the tests on 3.12.
 - [uv](https://docs.astral.sh/uv/) (recommended). Plain `pip` works too.
 - On Linux without a desktop, the offscreen Qt platform needs `libegl1`.
 
@@ -58,15 +145,10 @@ uv run imposter-game
 | `--debug` | Verbose logging, also to the console |
 | `--seed N` | Seed the random generator (development only) |
 | `--self-test` | Run a headless check and exit (0 on success) |
+| `--gui-smoke-test[=PLATFORM]` | Open the real window and play one round by itself, with a throwaway data folder unless `--data-dir` is given, then exit (0 on success). With `PLATFORM` (`cocoa`, `windows`, `xcb`, `wayland`), fail if Qt uses another display platform |
 | `--version` | Print the version |
 
-By default, user data lives in the per-user app data folder (spec §10.4):
-
-- Linux: `~/.local/share/ImposterGame/`
-- Windows: `%APPDATA%\ImposterGame\`
-- macOS: `~/Library/Application Support/ImposterGame/`
-
-User content packs go in its `packs/` folder.
+By default, user data lives in the per-user data folder listed under [Updating](#updating-uninstalling-and-known-issues) (spec §10.4). User content packs go in its `packs/` folder.
 
 Without uv, run the setup inside a virtual environment:
 
@@ -118,13 +200,17 @@ Build the release app for the current OS (PyInstaller, one-folder). The result i
 uv sync --group build && uv run pyinstaller packaging/imposter.spec --noconfirm --clean
 ```
 
-Then check the built app:
+The build is for the system and processor architecture of the Python that runs PyInstaller. Then check the built app on the real display:
 
 ```bash
-dist/ImposterGame/ImposterGame --self-test
+dist/ImposterGame/ImposterGame --gui-smoke-test
 ```
 
-On macOS the executable is `dist/ImposterGame.app/Contents/MacOS/ImposterGame`. Headless machines need `QT_QPA_PLATFORM=offscreen`. CI builds all three systems on version tags and whenever the packaging changes (`.github/workflows/build.yml`).
+On macOS the executable is `dist/ImposterGame.app/Contents/MacOS/ImposterGame`. On a machine without a display, run `--self-test` with `QT_QPA_PLATFORM=offscreen` instead. `tools/inspect_bundle.py` checks the oldest system the build's binaries need: the macOS deployment targets against `LSMinimumSystemVersion`, and the Linux glibc symbol versions against the documented baseline.
+
+CI builds the four archives on version tags, on demand and whenever the packaging changes (`.github/workflows/build.yml`). Each archive is unpacked into a fresh folder, compared file by file with the build, and tested there: the self-test, then the GUI smoke test on the system's own display (Cocoa, Windows, X11 under Xvfb, Wayland under a headless Weston). The Apple silicon build is also tested on macOS 26, and the Linux build on other distributions.
+
+**Releasing:** set the version in `src/imposter/__init__.py` and date its changelog section (`## [x.y.z] - YYYY-MM-DD`). Then push the tag `vx.y.z`, or run the **Build** workflow with **Draft release** checked. Once every build and test has passed, the `release` job checks that the tag matches the version, writes `SHA256SUMS.txt` and creates a draft GitHub Release with the archives, the checksums and notes from this README and the changelog (`tools/release_notes.py`). Publishing the draft is a manual step, and it creates the tag on the commit the draft was built from, so build the draft from the commit you mean to release (normally `main`).
 
 `tools/simulate_selection.py` reproduces the imposter-selection statistics (spec Appendix C). `tools/convert_legacy_content.py` converts legacy word lists. CI runs the same checks on every push (`.github/workflows/ci.yml`).
 
@@ -140,7 +226,7 @@ src/imposter/
   ui/               PySide6 window, screens, widgets, theme, assets (the only layer importing Qt)
   data/categories/  bundled categories (JSON, schema v1)
 tests/              unit suites per layer, scenarios/, stats/, ui/, fixtures/
-tools/              selection simulator, legacy content converter
+tools/              selection simulator, legacy content converter, build inspector, release notes
 packaging/          PyInstaller spec and the bundled license texts
 docs/               specification, content guide, roadmap, audit
 ```
@@ -153,6 +239,10 @@ Layers depend only downward (`shared ← content ← core ← persistence ← ap
 - [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md): how to write and validate word categories and user packs.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): milestone checklist and what's next.
 - [`docs/AUDIT.md`](docs/AUDIT.md): the post-MVP audit. It covers findings, fixes, release readiness and the feature roadmap.
+
+## Trademarks
+
+Imposter Game is an independent project. It is not affiliated with or endorsed by Marvel, Disney or their rights holders. The "Marvel Characters" word category uses character names only to refer to the characters, with no logos or artwork. All third-party names and trademarks belong to their respective owners.
 
 ## License
 

@@ -35,7 +35,7 @@ from imposter.ui.messages import (
 from imposter.ui.navigator import Screen
 from imposter.ui.screens.fixes import quick_fixes
 from imposter.ui.theme import tokens
-from imposter.ui.widgets.common import Avatar, Card, IssueList, Page, button, label
+from imposter.ui.widgets.common import Avatar, Card, ElidedLabel, IssueList, Page, button, label
 
 PLAYER_ID = Qt.ItemDataRole.UserRole
 
@@ -92,7 +92,7 @@ class PlayerRow(QWidget):
         handle.setCursor(Qt.CursorShape.OpenHandCursor)
         line.addWidget(handle)
         line.addWidget(Avatar(player.initials, player.color, 36))
-        self.name = label(player.name, wrap=False, name="player-name")
+        self.name = ElidedLabel(player.name, name="player-name")  # never widens the row
         line.addWidget(self.name, 1)
         self.editor = QLineEdit(player.name)
         self.editor.setObjectName("rename")

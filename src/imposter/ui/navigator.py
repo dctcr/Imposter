@@ -79,6 +79,12 @@ class Navigator(QObject):
         return self._current
 
     @property
+    def animating(self) -> bool:
+        """Whether a screen is still fading in."""
+        animation = self._animation
+        return animation is not None and animation.state() == QPropertyAnimation.State.Running
+
+    @property
     def current_name(self) -> str:
         """The visible screen's name ("" before the first navigation)."""
         return self._current.name if self._current is not None else ""

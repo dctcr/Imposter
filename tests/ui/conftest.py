@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 from typing import Any, TypeVar, cast
 
@@ -35,11 +36,20 @@ from imposter.ui.screens.main_menu import MainMenuScreen
 from imposter.ui.screens.results import ResultsScreen
 from imposter.ui.screens.reveal import RevealScreen
 from imposter.ui.screens.settings import SettingsScreen
+from imposter.ui.theme.fonts import load_fonts
 from imposter.ui.theme.manager import ThemeManager
 from imposter.ui.window import MainWindow
 from tests.app.helpers import NAMES, open_services
 
 W = TypeVar("W", bound=QWidget)
+
+
+@cache
+def bundled_font() -> str:
+    """The font the game ships with, registered once. Without it the tests would measure
+    the test platform's fallback font, which no player sees (on Windows that is a bitmap
+    font with its own sizes)."""
+    return load_fonts()
 
 
 @dataclass
@@ -257,7 +267,7 @@ def make_gui(qtbot: QtBot, tmp_path: Path, dialogs: Dialogs) -> Iterator[Callabl
             services = open_services(data_dir or tmp_path / "data", seed=seed)
         app = QApplication.instance()
         assert isinstance(app, QApplication)
-        manager = ThemeManager(app, theme)
+        manager = ThemeManager(app, theme, font_family=bundled_font())
         managers.append(manager)
         manager.apply()
         window = MainWindow(

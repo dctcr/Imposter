@@ -47,7 +47,12 @@ class ContentFile:
 
 @dataclass(frozen=True, slots=True)
 class FileReport:
-    """Load outcome for one file."""
+    """Load outcome for one file.
+
+    ``stem`` is the file name without ``.json`` (``None`` for an issue not tied to a
+    discovered file), and ``declared_id`` the ``id`` the file's JSON declares, if it could be
+    read: together they name the category a file that failed to load is meant to hold.
+    """
 
     origin: str
     source: Source
@@ -56,6 +61,8 @@ class FileReport:
     loaded: bool
     word_count: int
     issues: tuple[Issue, ...]
+    stem: str | None = None
+    declared_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,6 +91,18 @@ class ContentReport:
     def skipped_files(self) -> tuple[FileReport, ...]:
         """Files that were skipped entirely."""
         return tuple(f for f in self.files if not f.loaded)
+
+    @property
+    def unavailable_category_ids(self) -> frozenset[str]:
+        """Categories whose file is present but failed to load (spec §9.5 step 8).
+
+        A pack that is broken for now (half-edited, a syntax error) is not a deleted one:
+        its saved selection and word history are kept until it loads again or is removed.
+        """
+        ids: set[str] = set()
+        for report in self.skipped_files:
+            ids.update(i for i in (report.stem, report.declared_id) if i)
+        return frozenset(ids)
 
     @property
     def has_errors(self) -> bool:
@@ -172,11 +191,14 @@ def load_files(
     parsed: list[Category] = []
     file_issues: dict[str, list[Issue]] = {f.origin: [] for f in files}
     loaded_ids: dict[str, str] = {}
+    declared_ids: dict[str, str] = {}
     for content_file in files:
         issues = file_issues[content_file.origin]
         data = _read_json(content_file, issues)
         if data is None:
             continue
+        if isinstance(data, dict) and isinstance(data.get("id"), str) and data["id"]:
+            declared_ids[content_file.origin] = data["id"]
         result = parse_category(
             data, origin=content_file.origin, stem=content_file.stem, source=content_file.source
         )
@@ -199,6 +221,7 @@ def load_files(
 
     by_origin = {c.origin: c for c in validation.categories}
     source_by_origin = {f.origin: f.source for f in files}
+    stem_by_origin = {f.origin: f.stem for f in files}
     reports: list[FileReport] = []
     for origin, issues in file_issues.items():
         category = by_origin.get(origin)
@@ -212,6 +235,8 @@ def load_files(
                 loaded=category is not None,
                 word_count=len(category.words) if category else 0,
                 issues=tuple(final_issues),
+                stem=stem_by_origin.get(origin),
+                declared_id=declared_ids.get(origin),
             )
         )
     catalog = ContentCatalog(validation.categories)

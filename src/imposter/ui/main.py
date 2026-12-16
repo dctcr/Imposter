@@ -1,7 +1,8 @@
 """Composition root (spec §9.5): flags, Qt application, data directory, lock, logging, window.
 
 This is the only module that wires the layers together. ``--self-test`` runs the startup
-steps headless against a temporary data directory and plays one seeded round.
+steps headless against a temporary data directory and plays one seeded round;
+``--gui-smoke-test`` runs the real window on the system's display (``imposter.ui.smoke``).
 """
 
 from __future__ import annotations
@@ -9,11 +10,12 @@ from __future__ import annotations
 import argparse
 import contextlib
 import logging
+import os
 import platform
 import random
 import sys
 import tempfile
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 import PySide6
@@ -44,6 +46,15 @@ def parse_args(argv: Sequence[str]) -> tuple[argparse.Namespace, list[str]]:
     parser.add_argument("--debug", action="store_true", help="verbose logging, also to the console")
     parser.add_argument("--seed", type=int, help="seed the random generator (development only)")
     parser.add_argument("--self-test", action="store_true", help="run a headless check and exit")
+    parser.add_argument(
+        "--gui-smoke-test",
+        nargs="?",
+        const="",
+        metavar="PLATFORM",
+        help="open the window, play a round through it and exit (with PLATFORM, e.g. cocoa, "
+        "windows, xcb or wayland, also fail unless Qt uses it); uses a temporary data folder "
+        "unless --data-dir is given",
+    )
     parser.add_argument("--version", action="version", version=f"{APP_DISPLAY_NAME} {__version__}")
     return parser.parse_known_args(list(argv))
 
@@ -61,8 +72,36 @@ def create_application(qt_args: Sequence[str]) -> QApplication:
 
 
 def default_data_dir() -> Path:
-    """``QStandardPaths.AppDataLocation`` for the constant app ID."""
-    return Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppDataLocation))
+    """``QStandardPaths.AppDataLocation`` for the constant app ID.
+
+    Qt returns an empty string when it can't determine the location; ``Path("")`` would be
+    the working folder, so the usual location is then computed here instead (D-57).
+    """
+    location = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppDataLocation)
+    if location and Path(location).is_absolute():
+        return Path(location)
+    fallback = fallback_data_dir()
+    log.warning("Qt reported no data folder (%r); using %s", location, fallback)
+    return fallback
+
+
+def fallback_data_dir(
+    platform_name: str = sys.platform, environ: Mapping[str, str] = os.environ
+) -> Path:
+    """Where Qt keeps the data folder on each system, without Qt (never a relative path)."""
+    try:
+        home = Path.home()
+    except RuntimeError:  # no home folder at all: better kept in the temp folder than lost
+        return Path(tempfile.gettempdir()) / APP_ID
+    if platform_name == "win32":
+        appdata = environ.get("APPDATA", "")
+        base = Path(appdata) if Path(appdata).is_absolute() else home / "AppData" / "Roaming"
+    elif platform_name == "darwin":
+        base = home / "Library" / "Application Support"
+    else:
+        xdg = environ.get("XDG_DATA_HOME", "")
+        base = Path(xdg) if xdg and Path(xdg).is_absolute() else home / ".local" / "share"
+    return base / APP_ID
 
 
 def acquire_lock(data_dir: Path) -> tuple[QLockFile | None, bool]:
@@ -146,19 +185,47 @@ def self_test(seed: int = SELF_TEST_SEED) -> int:
 
 
 def run_gui(app: QApplication, args: argparse.Namespace) -> int:
-    """Steps 3–10 of spec §9.5, then the event loop."""
-    from imposter.ui.screens import build_screens
-    from imposter.ui.window import MainWindow
+    """Steps 3–10 of spec §9.5, then the event loop (also for ``--gui-smoke-test``)."""
+    smoke: str | None = getattr(args, "gui_smoke_test", None)
+    if smoke is not None and args.data_dir is None:
+        with tempfile.TemporaryDirectory(
+            prefix="imposter-smoke-", ignore_cleanup_errors=True
+        ) as tmp:
+            try:
+                return _run_gui(app, args, Path(tmp), smoke)
+            finally:
+                configure_logging(None)  # release the log file before the folder goes
+    return _run_gui(app, args, args.data_dir or default_data_dir(), smoke)
 
-    data_dir: Path = args.data_dir or default_data_dir()
+
+def _run_gui(app: QApplication, args: argparse.Namespace, data_dir: Path, smoke: str | None) -> int:
+    from imposter.ui.smoke import EXIT_OTHER_INSTANCE
+
     with contextlib.suppress(OSError):  # the services report a read-only folder (U10)
         data_dir.mkdir(parents=True, exist_ok=True)
     lock, other_instance = acquire_lock(data_dir)
     if other_instance:
+        if smoke is not None:  # no dialog: a test waits for the exit code
+            _say("gui smoke test: another instance holds the data folder")
+            return EXIT_OTHER_INSTANCE
         QMessageBox.information(
             None, APP_DISPLAY_NAME, tr("Imposter Game is already open in another window.")
         )
         return 1
+    try:
+        return _open_window(app, args, data_dir, smoke)
+    finally:
+        if lock is not None:
+            lock.unlock()
+
+
+def _open_window(
+    app: QApplication, args: argparse.Namespace, data_dir: Path, smoke: str | None
+) -> int:
+    from imposter.ui.screens import build_screens
+    from imposter.ui.smoke import SmokeTest
+    from imposter.ui.window import MainWindow
+
     configure_logging(data_dir, debug=args.debug)
     log_versions()
     rng = random.Random(args.seed) if args.seed is not None else random.Random()
@@ -166,6 +233,9 @@ def run_gui(app: QApplication, args: argparse.Namespace) -> int:
         services = AppServices.open(data_dir, rng=rng)
     except Exception:
         log.exception("startup failed")
+        if smoke is not None:
+            _say("gui smoke test failed: the game could not start (see the log)")
+            return 1
         QMessageBox.critical(
             None,
             APP_DISPLAY_NAME,
@@ -196,13 +266,18 @@ def run_gui(app: QApplication, args: argparse.Namespace) -> int:
 
     install_exception_hooks(on_error)
     app.aboutToQuit.connect(window.shutdown)
+    test = SmokeTest(window, data_dir, smoke) if smoke is not None else None
     window.navigator.go("main_menu")
     window.show_restored()
+    if test is not None:
+        QTimer.singleShot(0, window, test.start)
     code = app.exec()
+    app.aboutToQuit.disconnect(window.shutdown)
     window.shutdown()
-    if lock is not None:
-        lock.unlock()
     log.info("exit %d", code)
+    if test is not None:
+        code, summary = test.result(code)
+        _say(summary)
     return code
 
 

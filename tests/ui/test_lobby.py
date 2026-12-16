@@ -5,7 +5,8 @@ from __future__ import annotations
 from dataclasses import replace
 
 from PySide6.QtCore import QModelIndex, Qt
-from PySide6.QtWidgets import QApplication
+from PySide6.QtGui import QFontInfo
+from PySide6.QtWidgets import QApplication, QWidget
 
 from imposter.core import codes
 from imposter.core.rules import NAME_MAX_LENGTH
@@ -219,13 +220,59 @@ def fully_visible_rows(gui: Gui) -> int:
     )
 
 
+def layout_report(gui: Gui) -> str:
+    """Where the lobby's space went, for a failure message."""
+    lobby, summary = gui.lobby, gui.lobby.summary
+    font, metrics = QFontInfo(summary.font()), summary.fontMetrics()
+    rows = [lobby.list.visualItemRect(lobby.list.item(i)) for i in range(lobby.list.count())]
+    parts = [
+        f"platform {QApplication.platformName()}, style {QApplication.style().name()!r}",
+        f"font {font.family()!r} {font.pixelSize()}px, line {metrics.lineSpacing()}px",
+        f"window {gui.window.size().toTuple()}, list {lobby.list.geometry().getRect()}",
+        f"viewport {lobby.list.viewport().rect().getRect()}",
+        "rows " + ", ".join(str(r.getRect()) for r in rows[:4]),
+        f"summary {summary.geometry().getRect()} for {metrics.horizontalAdvance(summary.text())}px"
+        f" of text, {summary.heightForWidth(summary.width())}px high at its width",
+        "lobby children "
+        + ", ".join(
+            f"{w.objectName() or type(w).__name__}:{w.geometry().height()}"
+            for w in lobby.findChildren(QWidget)
+            if w.parent() is lobby.list.parent() and w.isVisible()
+        ),
+    ]
+    return "; ".join(parts)
+
+
 def test_the_minimum_window_still_shows_four_players(gui: Gui) -> None:
     """Audit U-2: at 720 × 540 the actions shared the height with only two rows."""
     gui.add_players(6)
     gui.window.resize(720, 540)
     settle()
     assert gui.window.height() == 540
-    assert fully_visible_rows(gui) >= 4
+    assert fully_visible_rows(gui) >= 4, layout_report(gui)
+
+
+def test_long_names_never_make_the_list_scroll_sideways(gui: Gui) -> None:
+    """Audit T-10: a row was as wide as its name. Long names (or Windows' wider font
+    metrics, with short ones) pushed it past the list, and the horizontal scroll bar
+    that appeared left no row fully visible at the smallest window size."""
+    names = tuple(f"{i}" + "W" * (NAME_MAX_LENGTH - 1) for i in range(6))
+    gui.add_players(6, names)
+    gui.window.resize(720, 540)
+    settle()
+    assert not gui.lobby.list.horizontalScrollBar().isVisible(), layout_report(gui)
+    assert fully_visible_rows(gui) >= 4, layout_report(gui)
+    name = gui.lobby.rows()[0].name
+    assert name.text() == names[0]  # the whole name stays the text (and accessible name)
+    assert name.shown_text.endswith("…") and len(name.shown_text) < len(names[0])
+    assert name.toolTip() == names[0]  # shown in full on hover while it is cut
+
+
+def test_short_names_are_shown_whole_without_a_tooltip(gui: Gui) -> None:
+    gui.add_players(3)
+    for row in gui.lobby.rows():
+        assert row.name.shown_text == row.name.text()
+        assert row.name.toolTip() == ""
 
 
 def test_the_empty_lobby_keeps_the_summary_compact(gui: Gui) -> None:
