@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from PySide6.QtCore import QModelIndex, Qt
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QWidget
 
 from imposter.core import codes
 from imposter.core.rules import NAME_MAX_LENGTH
@@ -219,13 +219,33 @@ def fully_visible_rows(gui: Gui) -> int:
     )
 
 
+def layout_report(gui: Gui) -> str:
+    """Where the lobby's space went, for a failure message."""
+    lobby, font = gui.lobby, QApplication.font()
+    rows = [lobby.list.visualItemRect(lobby.list.item(i)) for i in range(lobby.list.count())]
+    parts = [
+        f"platform {QApplication.platformName()}, style {QApplication.style().name()!r}",
+        f"font {font.family()!r} {font.pointSizeF()}pt/{font.pixelSize()}px",
+        f"window {gui.window.size().toTuple()}, list {lobby.list.geometry().getRect()}",
+        f"viewport {lobby.list.viewport().rect().getRect()}",
+        "rows " + ", ".join(str(r.getRect()) for r in rows[:4]),
+        "lobby children "
+        + ", ".join(
+            f"{w.objectName() or type(w).__name__}:{w.geometry().height()}"
+            for w in lobby.findChildren(QWidget)
+            if w.parent() is lobby.list.parent() and w.isVisible()
+        ),
+    ]
+    return "; ".join(parts)
+
+
 def test_the_minimum_window_still_shows_four_players(gui: Gui) -> None:
     """Audit U-2: at 720 × 540 the actions shared the height with only two rows."""
     gui.add_players(6)
     gui.window.resize(720, 540)
     settle()
     assert gui.window.height() == 540
-    assert fully_visible_rows(gui) >= 4
+    assert fully_visible_rows(gui) >= 4, layout_report(gui)
 
 
 def test_the_empty_lobby_keeps_the_summary_compact(gui: Gui) -> None:
