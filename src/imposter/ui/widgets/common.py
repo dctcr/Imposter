@@ -216,6 +216,62 @@ class Avatar(QWidget):
         painter.end()
 
 
+class ElidedLabel(QLabel):
+    """One line of text that ends in "…" when the label is too narrow for it.
+
+    ``text()`` and the accessible name keep the whole text; only the painting is cut,
+    and then the tooltip shows the whole text. The label asks for no width of its own,
+    so a long text never makes its row wider than the space it gets (a player's name in
+    the lobby list).
+    """
+
+    def __init__(self, text: str = "", *, name: str | None = None) -> None:
+        super().__init__(text)
+        self.setTextFormat(Qt.TextFormat.PlainText)
+        self.setWordWrap(False)
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        if name:
+            self.setObjectName(name)
+        self._update_tooltip()
+
+    @property
+    def shown_text(self) -> str:
+        """The text as painted at the current width."""
+        return self.fontMetrics().elidedText(
+            self.text(), Qt.TextElideMode.ElideRight, max(0, self.contentsRect().width())
+        )
+
+    @override
+    def setText(self, text: str) -> None:
+        super().setText(text)
+        self._update_tooltip()
+
+    @override
+    def minimumSizeHint(self) -> QSize:
+        return QSize(0, super().minimumSizeHint().height())
+
+    @override
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        self._update_tooltip()
+
+    @override
+    def paintEvent(self, event: QPaintEvent) -> None:
+        painter = QPainter(self)
+        self.style().drawItemText(
+            painter,
+            self.contentsRect(),
+            int(self.alignment().value),
+            self.palette(),
+            self.isEnabled(),
+            self.shown_text,
+            self.foregroundRole(),
+        )
+
+    def _update_tooltip(self) -> None:
+        self.setToolTip("" if self.shown_text == self.text() else self.text())
+
+
 class FitLabel(QLabel):
     """A label whose font shrinks to fit its width (the reveal word, spec §14.2)."""
 
