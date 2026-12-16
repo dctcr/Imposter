@@ -154,6 +154,17 @@ class SettingsScreen(Screen):
                 "muted",
             )
         )
+        about.body.addWidget(
+            label(
+                tr(
+                    "An independent project, not affiliated with or endorsed by Marvel, Disney "
+                    "or their rights holders. Third-party names and trademarks belong to their "
+                    "respective owners."
+                ),
+                "muted",
+                name="trademarks",
+            )
+        )
         column.addWidget(about)
         column.addStretch(1)
 
