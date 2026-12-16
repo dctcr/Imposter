@@ -65,13 +65,25 @@ Findings, fixes and the readiness assessment are in [`AUDIT.md`](AUDIT.md).
 - [x] Update safety: `tests/scenarios/test_upgrade.py`
 - [x] User documentation: install, first run, update, uninstall, known issues (README)
 
-## Before tagging v0.1.0
+## Release hardening (audit follow-up)
 
-- [ ] Manual QA and playtests on Windows and macOS (§16.6), including a cold-start check on a mid-range laptop (NFR-4)
+What was raised and what changed is in [`AUDIT.md`](AUDIT.md#8-follow-up-release-hardening).
+
+- [x] macOS: separate Apple silicon and Intel builds for macOS 14.4 or later, checked file by file (`tools/inspect_bundle.py`)
+- [x] Linux: the glibc 2.35 baseline, checked in every build; Qt's GTK theme left out; tested on five distributions
+- [x] `--gui-smoke-test` on each unpacked archive: Cocoa, Windows, X11 and Wayland
+- [x] Persistence: encoding errors, unavailable packs keep their selection and history, no migration without its copy, the data-folder fallback
+- [x] CI tests Python 3.12, Windows and macOS
+- [x] Release job: a draft GitHub Release with the four archives, `SHA256SUMS.txt` and generated notes
+- [x] Trademark notice; system requirements, checksums and Linux troubleshooting in the README
+
+## Before publishing v0.1.0
+
+- [ ] Manual QA and playtests (§16.6): the first launch from Finder on macOS 14 and 15, from Explorer on Windows 10 and 11, and on a Linux desktop; a cold-start check on a mid-range laptop (NFR-4)
 - [ ] Content review of the remaining quality findings (`docs/CONTENT_GUIDE.md`, audit G-7)
 - [ ] App icon, plus a Windows version resource
 - [ ] Line-icon set (deferred, D-44)
-- [ ] Tag `v0.1.0`: `build.yml` builds the release archives
+- [ ] Review and publish the draft release `v0.1.0` that the Build workflow made; publishing creates the tag
 
 ## Next versions (proposed; see [`AUDIT.md`](AUDIT.md#6-feature-expansion-roadmap))
 
