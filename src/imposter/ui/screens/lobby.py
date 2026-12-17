@@ -1,16 +1,17 @@
-"""Lobby (screen 2): players, playing toggles, order, summary card, Start round."""
+"""Lobby (screen 2): the players at the left, the next round and Start at the right."""
 
 from __future__ import annotations
 
 from typing import Any, override
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtGui import QKeySequence, QResizeEvent, QShortcut
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
     QCheckBox,
     QHBoxLayout,
+    QLabel,
     QLineEdit,
     QListWidget,
     QListWidgetItem,
@@ -35,13 +36,23 @@ from imposter.ui.messages import (
 from imposter.ui.navigator import Screen
 from imposter.ui.screens.fixes import quick_fixes
 from imposter.ui.theme import tokens
-from imposter.ui.widgets.common import Avatar, Card, ElidedLabel, IssueList, Page, button, label
+from imposter.ui.widgets.common import (
+    Avatar,
+    ElidedLabel,
+    IssueList,
+    Page,
+    SidePanel,
+    button,
+    label,
+    restyle,
+)
 
 PLAYER_ID = Qt.ItemDataRole.UserRole
+NARROW_ROW = 440
 
 
 def summary_text(config: GameConfig, enabled: int, total: int) -> str:
-    """The summary card line: "Classic · 1 imposter · 4 categories · Hints off · Balanced"."""
+    """The round's settings, one per line: "Classic", "1 imposter", "4 categories" and so on."""
     parts = [mode_name(config.mode)]
     count = config.imposter_count
     parts.append(tr("1 imposter") if count == 1 else tr("{n} imposters").format(n=count))
@@ -60,7 +71,7 @@ def summary_text(config: GameConfig, enabled: int, total: int) -> str:
     parts.append(strategy_text(config.selection.strategy.value)[0])
     if config.timer.enabled:
         parts.append(tr("Timer {time}").format(time=clock_text(config.timer.seconds)))
-    return " · ".join(parts)
+    return "\n".join(parts)
 
 
 def moved_player(before: list[str], after: list[str]) -> str | None:
@@ -83,16 +94,21 @@ class PlayerRow(QWidget):
         self.setProperty("player_id", player.id)
         self.setObjectName(f"player-{player.id}")
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(8, 4, 8, 4)
+        outer.setContentsMargins(4, 4, 4, 4)
         outer.setSpacing(2)
         line = QHBoxLayout()
+        line.setSpacing(12)
         outer.addLayout(line)
-        handle = label("⋮⋮", "muted", wrap=False)
+        handle = QLabel()
+        handle.setProperty("glyph", "grip")
+        handle.setFixedSize(20, 24)
         handle.setToolTip(tr("Drag to change the order (or Alt+↑ / Alt+↓)"))
         handle.setCursor(Qt.CursorShape.OpenHandCursor)
         line.addWidget(handle)
         line.addWidget(Avatar(player.initials, player.color, 36))
         self.name = ElidedLabel(player.name, name="player-name")  # never widens the row
+        if not player.active:
+            self.name.setProperty("role", "muted")
         line.addWidget(self.name, 1)
         self.editor = QLineEdit(player.name)
         self.editor.setObjectName("rename")
@@ -103,21 +119,33 @@ class PlayerRow(QWidget):
         line.addWidget(self.editor, 1)
         self.playing = QCheckBox(tr("Playing"))
         self.playing.setObjectName("playing")
+        self.playing.setToolTip(tr("Playing"))
         self.playing.setChecked(player.active)
         self.playing.setAccessibleName(tr("{name} is playing").format(name=player.name))
         self.playing.toggled.connect(lambda on: screen.set_active(player.id, on))
         line.addWidget(self.playing)
-        self.edit = button(tr("Rename"), "ghost", on_click=self._edit_or_save, name="edit")
+        actions = QHBoxLayout()
+        actions.setSpacing(0)
+        line.addLayout(actions)
+        self.edit = button("", "icon", on_click=self._edit_or_save, name="edit")
+        self.edit.setProperty("glyph", "pencil")
+        self.edit.setToolTip(tr("Rename"))
         self.edit.setAccessibleName(tr("Rename {name}").format(name=player.name))
-        line.addWidget(self.edit)
-        self.remove = button(
-            tr("Remove"), "ghost", on_click=lambda: screen.remove(player.id), name="remove"
-        )
+        actions.addWidget(self.edit)
+        self.remove = button("", "icon", on_click=lambda: screen.remove(player.id), name="remove")
+        self.remove.setProperty("glyph", "trash")
+        self.remove.setToolTip(tr("Remove"))
         self.remove.setAccessibleName(tr("Remove {name}").format(name=player.name))
-        line.addWidget(self.remove)
+        actions.addWidget(self.remove)
         self.error = label("", "error", name="rename-error")
         self.error.hide()
         outer.addWidget(self.error)
+
+    @override
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        """In a narrow row the name needs the room more than the checkbox's word does."""
+        super().resizeEvent(event)
+        self.playing.setText(tr("Playing") if event.size().width() >= NARROW_ROW else "")
 
     @property
     def editing(self) -> bool:
@@ -128,7 +156,10 @@ class PlayerRow(QWidget):
         """Open the rename field."""
         self.name.hide()
         self.editor.show()
-        self.edit.setText(tr("Save"))
+        self.edit.setProperty("glyph", "save")
+        self.edit.setToolTip(tr("Save"))
+        self.edit.setAccessibleName(tr("Save the name"))
+        restyle(self.edit)
         self.editor.setFocus()
         self.editor.selectAll()
 
@@ -158,14 +189,19 @@ class LobbyScreen(Screen):
         self._view: LobbyView | None = None
         self._undo_token: str | None = None
         self._building = False
-        page = Page(self, spacing=12)  # tighter than other screens: the list needs the height
-        column = page.column
+        page = Page(self, width=tokens.WIDE_MAX_WIDTH)
+        panes = QHBoxLayout()
+        panes.setSpacing(28)
+        page.column.addLayout(panes)
+        column = QVBoxLayout()
+        column.setSpacing(12)
+        panes.addLayout(column, 1)
         header = QHBoxLayout()
+        header.addStrut(tokens.CONTROL_HEIGHT + 4)  # as tall as "Main menu" beside it
         header.addWidget(label(tr("Players"), "title"))
         self.count = label("", "muted", name="count")  # beside the title, not on its own line
         header.addSpacing(8)
         header.addWidget(self.count, 1, Qt.AlignmentFlag.AlignBaseline)
-        header.addWidget(button(tr("Main menu"), "ghost", on_click=self.on_escape, name="menu"))
         column.addLayout(header)
 
         add_row = QHBoxLayout()
@@ -193,31 +229,30 @@ class LobbyScreen(Screen):
         self.list.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
         self.list.setDefaultDropAction(Qt.DropAction.MoveAction)
         self.list.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
-        self.list.setSpacing(2)
         model = self.list.model()
         model.rowsMoved.connect(lambda *_args: self._schedule_sync())
         model.rowsInserted.connect(lambda *_args: self._schedule_sync())
         column.addWidget(self.list, 1)
 
-        summary = Card(spacing=8, margins=16)
-        summary.body.setContentsMargins(16, 8, 16, 8)
-        line = QHBoxLayout()
-        self.summary = label("", name="summary")
-        line.addWidget(self.summary, 1)
-        line.addWidget(button(tr("Change"), on_click=self._options, name="change"))
-        summary.body.addLayout(line)
-        column.addWidget(summary)
-
         self.issues = IssueList()
         column.addWidget(self.issues)
-        # One row for both ways to start, so the list keeps its height in a small window.
-        actions = QHBoxLayout()
-        self.start = button(tr("Start round"), "primary", on_click=self._start, name="start")
-        actions.addWidget(self.start, 2)
+
+        side = QVBoxLayout()
+        side.setSpacing(12)
+        panes.addLayout(side)
+        menu = button(tr("Main menu"), "ghost", on_click=self.on_escape, name="menu")
+        side.addWidget(menu, 0, Qt.AlignmentFlag.AlignRight)
+        round_panel = SidePanel()
+        round_panel.body.addWidget(label(tr("Next round"), "subtitle"))
+        self.summary = label("", name="summary")
+        round_panel.body.addWidget(self.summary)
+        round_panel.body.addWidget(button(tr("Change"), on_click=self._options, name="change"))
+        side.addWidget(round_panel)
+        side.addStretch(1)
         self.custom = button(tr("Custom word…"), on_click=self._custom, name="custom-word")
-        self.custom.setMinimumHeight(tokens.PRIMARY_BUTTON_HEIGHT)
-        actions.addWidget(self.custom, 1)
-        column.addLayout(actions)
+        side.addWidget(self.custom)
+        self.start = button(tr("Start round"), "primary", on_click=self._start, name="start")
+        side.addWidget(self.start)
 
         shortcuts = (
             (QKeySequence(Qt.Key.Key_Delete), self._remove_focused),

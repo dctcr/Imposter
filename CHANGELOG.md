@@ -31,7 +31,7 @@ The first release (MVP).
   - user content packs in the data folder's `packs/`;
   - a content report in Settings;
   - the `imposter-content validate|stats` command.
-- **Appearance and access:** light and dark themes that can follow the system, reduced motion, fullscreen (F11), full keyboard operation, and the bundled Nunito font.
+- **Appearance and access:** light and dark themes that can follow the system, reduced motion, fullscreen (F11), full keyboard operation, and the bundled Gabarito and Nunito fonts. The background tells the table who should look: green while one player sees a card, pink for the results.
 - **About:** the licenses, and a note that the game is independent and not affiliated with or endorsed by Marvel, Disney or their rights holders.
 - **Command line:** `--data-dir`, `--debug`, `--seed`, `--self-test`, `--gui-smoke-test` and `--version`. A second instance is refused.
 - **Builds:** one-folder app builds for Windows (x64), macOS (Apple silicon and Intel, macOS 14.4 or later) and Linux (x64, glibc 2.35 or later), each with the license texts in `licenses/`. Install, update and uninstall steps are in the README, with system requirements, checksums and Linux troubleshooting.

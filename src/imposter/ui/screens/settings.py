@@ -9,17 +9,19 @@ from functools import partial
 from typing import Any, override
 
 import PySide6
-from PySide6.QtCore import QUrl, qVersion
+from PySide6.QtCore import Qt, QUrl, qVersion
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QButtonGroup,
     QCheckBox,
+    QGridLayout,
     QHBoxLayout,
     QHeaderView,
     QRadioButton,
     QTableWidget,
     QTableWidgetItem,
+    QWidget,
 )
 
 from imposter import APP_DISPLAY_NAME, __version__
@@ -28,7 +30,8 @@ from imposter.content.model import Difficulty, Source
 from imposter.persistence.model import Theme
 from imposter.ui.messages import difficulty_name, issue_text, mode_name, tr
 from imposter.ui.navigator import Screen
-from imposter.ui.widgets.common import Card, Page, button, label
+from imposter.ui.theme.tokens import SETTINGS_WIDTH
+from imposter.ui.widgets.common import Page, Section, button, label
 
 _THEMES = ((Theme.SYSTEM, "Match the system"), (Theme.LIGHT, "Light"), (Theme.DARK, "Dark"))
 
@@ -41,15 +44,16 @@ class SettingsScreen(Screen):
     def __init__(self, window: Any) -> None:
         super().__init__(window)
         self.open_folder: Callable[[QUrl], bool] = QDesktopServices.openUrl
-        page = Page(self, scroll=True)
+        page = Page(self, scroll=True, width=SETTINGS_WIDTH)
         column = page.column
         header = QHBoxLayout()
         header.addWidget(label(tr("Settings"), "title"), 1)
-        header.addWidget(button(tr("Back"), on_click=self.on_escape, name="back"))
+        header.addWidget(button(tr("Back"), "ghost", on_click=self.on_escape, name="back"))
         column.addLayout(header)
 
-        appearance = Card()
-        appearance.body.addWidget(label(tr("Appearance"), "subtitle"))
+        appearance = Section(tr("Appearance"))
+        themes = QHBoxLayout()
+        themes.setSpacing(24)
         self.theme_group = QButtonGroup(self)
         self.theme_buttons: dict[Theme, QRadioButton] = {}
         for theme, text in _THEMES:
@@ -58,19 +62,27 @@ class SettingsScreen(Screen):
             radio.toggled.connect(lambda on, t=theme: self._set_theme(t) if on else None)
             self.theme_group.addButton(radio)
             self.theme_buttons[theme] = radio
-            appearance.body.addWidget(radio)
+            themes.addWidget(radio)
+        themes.addStretch(1)
+        appearance.body.addLayout(themes)
         self.reduced_motion = QCheckBox(tr("Reduce motion"))
         self.reduced_motion.setObjectName("reduced-motion")
         self.reduced_motion.toggled.connect(self._set_reduced_motion)
         appearance.body.addWidget(self.reduced_motion)
         column.addWidget(appearance)
 
-        data = Card()
-        data.body.addWidget(label(tr("Data"), "subtitle"))
+        data = Section(tr("Data"))
         self.data_note = label("", "warning", name="data-note")
         data.body.addWidget(self.data_note)
-        data.body.addWidget(
-            button(tr("Open data folder"), on_click=self._open_folder, name="open-folder")
+        rows = QWidget()
+        grid = QGridLayout(rows)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setHorizontalSpacing(20)
+        grid.setVerticalSpacing(10)
+        grid.setColumnStretch(0, 1)
+        grid.addWidget(label(tr("Your players, history and word packs."), "muted"), 0, 0)
+        grid.addWidget(
+            button(tr("Open data folder"), on_click=self._open_folder, name="open-folder"), 0, 1
         )
         resets = (
             (
@@ -102,21 +114,22 @@ class SettingsScreen(Screen):
                 tr("Everything was reset"),
             ),
         )
-        for name, text, question, action, done in resets:
-            if name == "reset-all":
-                data.body.addSpacing(8)  # the one red button stands apart, last (audit U-3)
-            data.body.addWidget(
-                button(
+        for row, (name, text, question, action, done) in enumerate(resets, start=1):
+            grid.addWidget(label(question, "muted"), row, 0)
+            grid.addWidget(
+                button(  # the one red button comes last (audit U-3)
                     text,
                     "danger" if name == "reset-all" else None,
                     name=name,
                     on_click=partial(self._reset, text, question, action, done),
-                )
+                ),
+                row,
+                1,
             )
+        data.body.addWidget(rows)
         column.addWidget(data)
 
-        content = Card()
-        content.body.addWidget(label(tr("Content"), "subtitle"))
+        content = Section(tr("Content"), stacked=True)
         self.content_summary = label("", "muted", name="content-summary")
         content.body.addWidget(self.content_summary)
         self.table = QTableWidget()
@@ -124,14 +137,14 @@ class SettingsScreen(Screen):
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
         self.table.verticalHeader().setVisible(False)
+        self.table.setShowGrid(False)
         self.table.setMinimumHeight(220)
         content.body.addWidget(self.table)
         self.content_issues = label("", "muted", name="content-issues")
         content.body.addWidget(self.content_issues)
         column.addWidget(content)
 
-        about = Card()
-        about.body.addWidget(label(tr("About"), "subtitle"))
+        about = Section(tr("About"))
         about.body.addWidget(
             label(
                 tr("{app} {version}\nPython {python} · Qt {qt} · PySide6 {pyside}").format(
@@ -148,8 +161,9 @@ class SettingsScreen(Screen):
             label(
                 tr(
                     "Licensed under the Apache License 2.0. Uses Qt and Qt for Python (PySide6) "
-                    "under the GNU LGPL v3, and the Nunito typeface under the SIL Open Font "
-                    "License 1.1. Works fully offline: nothing you enter leaves this device."
+                    "under the GNU LGPL v3, and the Gabarito and Nunito typefaces under the SIL "
+                    "Open Font License 1.1. Works fully offline: nothing you enter leaves this "
+                    "device."
                 ),
                 "muted",
             )
@@ -216,6 +230,7 @@ class SettingsScreen(Screen):
             for c, value in enumerate(values):
                 self.table.setItem(r, c, QTableWidgetItem(value))
         header = self.table.horizontalHeader()
+        header.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
         header.setStretchLastSection(True)
         words = sum(row.words for row in overview.rows)

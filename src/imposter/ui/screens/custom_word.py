@@ -10,7 +10,6 @@ from PySide6.QtWidgets import (
     QComboBox,
     QHBoxLayout,
     QLineEdit,
-    QStackedWidget,
     QVBoxLayout,
     QWidget,
 )
@@ -48,44 +47,51 @@ class CustomWordScreen(Screen):
         self._context: CustomWordContext | None = None
         self._matches: tuple[WordMatch, ...] = ()
         self._accepted: WordMatch | None = None
+        self.set_ground("stage")
         page = Page(self, scroll=True)
         header = QHBoxLayout()
-        header.addWidget(label(tr("Custom word"), "title"), 1)
-        header.addWidget(button(tr("Cancel"), "ghost", on_click=self.on_escape, name="cancel"))
+        header.addWidget(label(tr("Custom word"), "stage-title"), 1)
+        header.addWidget(
+            button(tr("Cancel"), "stage-ghost", on_click=self.on_escape, name="cancel")
+        )
         page.column.addLayout(header)
-        self.panels = QStackedWidget()
-        page.column.addWidget(self.panels, 1)
         self.prompt = self._build_prompt()
         self.form = self._build_form()
-        self.panels.addWidget(self.prompt)
-        self.panels.addWidget(self.form)
+        page.column.addWidget(self.prompt, 1)  # not a stack: it would be as tall as the form
+        page.column.addWidget(self.form, 1)
 
     # ------------------------------------------------------------------ construction
     def _build_prompt(self) -> QWidget:
         panel = QWidget()
         column = QVBoxLayout(panel)
         column.addStretch(1)
-        text = label(tr("Only the word setter should see the screen now."), "title")
+        text = label(tr("Only the word setter should see the screen now."), "stage-title")
         text.setAlignment(Qt.AlignmentFlag.AlignCenter)
         column.addWidget(text)
-        more = label(tr("You pick the word, so you host this round and don't play it."), "muted")
+        more = label(
+            tr("You pick the word, so you host this round and don't play it."), "stage-text"
+        )
         more.setAlignment(Qt.AlignmentFlag.AlignCenter)
         column.addWidget(more)
         column.addStretch(2)
         self.continue_button = button(
             tr("I'm the word setter: continue"),
-            "primary",
+            "stage-primary",
             on_click=self._open_form,
             name="continue",
         )
-        column.addWidget(self.continue_button)
+        self.continue_button.setMinimumWidth(360)
+        column.addWidget(self.continue_button, 0, Qt.AlignmentFlag.AlignHCenter)
         return panel
 
     def _build_form(self) -> QWidget:
         panel = QWidget()
-        column = QVBoxLayout(panel)
-        column.setContentsMargins(0, 0, 0, 0)
-        column.setSpacing(12)
+        outer = QVBoxLayout(panel)
+        outer.setContentsMargins(0, 0, 0, 0)
+        card = Card(spacing=8, margins=28)
+        outer.addWidget(card)
+        outer.addStretch(1)
+        column = card.body
         column.addWidget(label(tr("Who sets the word?"), "subtitle"))
         self.setter = QComboBox()
         self.setter.setObjectName("setter")
@@ -93,6 +99,7 @@ class CustomWordScreen(Screen):
         self.setter.currentIndexChanged.connect(lambda _i: self._changed())
         column.addWidget(self.setter)
 
+        column.addSpacing(10)
         column.addWidget(label(tr("Secret word"), "subtitle"))
         self.word = QLineEdit()
         self.word.setObjectName("secret-word")
@@ -116,7 +123,8 @@ class CustomWordScreen(Screen):
 
         self.hint_box = QWidget()
         hint_column = QVBoxLayout(self.hint_box)
-        hint_column.setContentsMargins(0, 0, 0, 0)
+        hint_column.setContentsMargins(0, 10, 0, 0)
+        hint_column.setSpacing(8)
         hint_column.addWidget(label(tr("Hint for the imposters"), "subtitle"))
         self.hint = _editable_combo("hint", tr("Hint for the imposters"))
         self.hint.editTextChanged.connect(lambda _t: self._changed())
@@ -129,7 +137,8 @@ class CustomWordScreen(Screen):
 
         self.alternate_box = QWidget()
         alt_column = QVBoxLayout(self.alternate_box)
-        alt_column.setContentsMargins(0, 0, 0, 0)
+        alt_column.setContentsMargins(0, 10, 0, 0)
+        alt_column.setSpacing(8)
         alt_column.addWidget(label(tr("The imposters' word"), "subtitle"))
         alt_column.addWidget(label(tr("A similar word from the same topic."), "muted"))
         self.alternate = _editable_combo("alternate", tr("The imposters' word"))
@@ -137,6 +146,7 @@ class CustomWordScreen(Screen):
         alt_column.addWidget(self.alternate)
         column.addWidget(self.alternate_box)
 
+        column.addSpacing(10)
         column.addWidget(label(tr("Category label (optional)"), "subtitle"))
         self.category = QLineEdit()
         self.category.setObjectName("category-label")
@@ -148,7 +158,7 @@ class CustomWordScreen(Screen):
 
         self.issues = IssueList()
         column.addWidget(self.issues)
-        column.addStretch(1)
+        column.addSpacing(10)
         self.start = button(tr("Start round"), "primary", on_click=self._start, name="start")
         column.addWidget(self.start)
         return panel
@@ -158,7 +168,7 @@ class CustomWordScreen(Screen):
     def on_enter(self, **kwargs: Any) -> None:
         self._back = str(kwargs.get("back", "lobby"))
         self._clear()
-        self.panels.setCurrentWidget(self.prompt)
+        self._show_panel(self.prompt)
         self.continue_button.setFocus()
 
     @override
@@ -184,6 +194,11 @@ class CustomWordScreen(Screen):
         self.match_card.hide()
         self.issues.set_issues(())
 
+    def _show_panel(self, panel: QWidget) -> None:
+        """Show the prompt or the form."""
+        for other in (self.prompt, self.form):
+            other.setVisible(other is panel)
+
     def _open_form(self) -> None:
         context = self.services.custom_word_context()
         self._context = context
@@ -198,7 +213,7 @@ class CustomWordScreen(Screen):
         fields = context.fields
         self.hint_box.setVisible(fields.hint is not FieldRequirement.HIDDEN)
         self.alternate_box.setVisible(fields.alternate is not FieldRequirement.HIDDEN)
-        self.panels.setCurrentWidget(self.form)
+        self._show_panel(self.form)
         self.setter.setFocus()
         self._changed()
 

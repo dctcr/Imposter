@@ -6,7 +6,7 @@ from dataclasses import replace
 
 from imposter.core.round import Phase
 from tests.app.helpers import NAMES
-from tests.ui.conftest import Gui, texts
+from tests.ui.conftest import Gui, settle, texts
 
 
 def open_form(gui: Gui, players: int = 4) -> None:
@@ -14,10 +14,10 @@ def open_form(gui: Gui, players: int = 4) -> None:
     gui.click(gui.lobby.custom)
     assert gui.current == "custom_word"
     screen = gui.custom
-    assert screen.panels.currentWidget() is screen.prompt  # hand the device over first
+    assert screen.prompt.isVisible()  # hand the device over first
     assert not screen.word.isVisible()
     gui.click(screen.continue_button)
-    assert screen.panels.currentWidget() is screen.form
+    assert screen.form.isVisible()
 
 
 def choose_setter(gui: Gui, name: str) -> None:
@@ -110,7 +110,7 @@ def test_nothing_typed_survives_leaving(gui: Gui) -> None:
     held = texts(screen)
     assert not any("Lantern" in t or "Secret stuff" in t for t in held)
     gui.click(gui.lobby.custom)
-    assert screen.panels.currentWidget() is screen.prompt
+    assert screen.prompt.isVisible()
     assert screen.word.text() == "" and screen.setter.count() == 0
 
 
@@ -144,3 +144,13 @@ def test_a_give_away_hint_warns_but_does_not_block(gui: Gui) -> None:
     assert not any("may guess it" in t for t in screen.issues.texts())
     gui.click(screen.start)
     assert gui.current == "reveal"
+
+
+def test_the_prompt_fits_the_minimum_window(gui: Gui) -> None:
+    """The hidden form's height must not push Continue out of view."""
+    gui.add_players(4)
+    gui.window.resize(720, 540)
+    gui.navigator.go("custom_word")
+    settle()
+    button = gui.custom.continue_button
+    assert button.visibleRegion().boundingRect().height() == button.height()

@@ -6,7 +6,7 @@ from dataclasses import replace
 from functools import partial
 from typing import Any, override
 
-from PySide6.QtCore import QSignalBlocker
+from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
@@ -41,11 +41,12 @@ from imposter.ui.messages import (
 )
 from imposter.ui.navigator import Screen
 from imposter.ui.screens.fixes import quick_fixes
+from imposter.ui.theme.tokens import SETTINGS_WIDTH
 from imposter.ui.widgets.common import (
-    Card,
     IssueList,
     ModeCard,
     Page,
+    Section,
     Stepper,
     button,
     clear_layout,
@@ -53,7 +54,7 @@ from imposter.ui.widgets.common import (
     restyle,
 )
 
-CHIP_COLUMNS = 3
+CHIP_COLUMNS = 2
 _MODE_NOTES = {
     "hidden": "Hints don't apply in Hidden mode: the imposters get a similar word instead."
 }
@@ -67,15 +68,15 @@ class GameOptionsScreen(Screen):
     def __init__(self, window: Any) -> None:
         super().__init__(window)
         self._view: ConfigView | None = None
-        page = Page(self, scroll=True)
+        page = Page(self, scroll=True, width=SETTINGS_WIDTH)
         column = page.column
         header = QHBoxLayout()
         header.addWidget(label(tr("Game options"), "title"), 1)
         column.addLayout(header)
 
-        # mode
-        column.addWidget(label(tr("Mode"), "subtitle"))
+        mode = Section(tr("Mode"))
         modes = QHBoxLayout()
+        modes.setSpacing(12)
         self.mode_group = QButtonGroup(self)
         self.mode_buttons: dict[str, QPushButton] = {}
         for info in self.services.config_view().modes:
@@ -85,11 +86,19 @@ class GameOptionsScreen(Screen):
             self.mode_group.addButton(card)
             self.mode_buttons[info.id] = card
             modes.addWidget(card)
-        column.addLayout(modes)
+        mode.body.addLayout(modes)
+        # Options of every mode, under the modes they belong to (spec §13.4).
+        self.options_box = QWidget()
+        self.options_layout = QGridLayout(self.options_box)
+        self.options_layout.setContentsMargins(0, 0, 0, 0)
+        mode.body.addWidget(self.options_box)
+        self.mode_note = label("", "muted", name="mode-note")
+        mode.body.addWidget(self.mode_note)
+        column.addWidget(mode)
 
-        # imposters
-        column.addWidget(label(tr("Imposters"), "subtitle"))
+        count = Section(tr("Imposters"))
         imposters = QHBoxLayout()
+        imposters.setSpacing(16)
         self.imposters = Stepper("imposters")
         self.imposters.set_accessible_names(
             tr("Number of imposters"), tr("Fewer imposters"), tr("More imposters")
@@ -98,36 +107,27 @@ class GameOptionsScreen(Screen):
         imposters.addWidget(self.imposters)
         self.imposter_info = label("", "muted", name="imposter-info")
         imposters.addWidget(self.imposter_info, 1)
-        column.addLayout(imposters)
+        count.body.addLayout(imposters)
+        column.addWidget(count)
 
-        # categories
-        column.addWidget(label(tr("Categories"), "subtitle"))
+        categories = Section(tr("Categories"))
         self.all_categories = QCheckBox(tr("All categories"))
         self.all_categories.setObjectName("all-categories")
         self.all_categories.toggled.connect(self._set_use_all)
-        column.addWidget(self.all_categories)
+        categories.body.addWidget(self.all_categories)
         self.chips_box = QWidget()
         self.chips = QGridLayout(self.chips_box)
         self.chips.setContentsMargins(0, 0, 0, 0)
-        column.addWidget(self.chips_box)
+        self.chips.setSpacing(8)
+        categories.body.addWidget(self.chips_box)
         self.category_buttons: dict[str, QPushButton] = {}
         self.pool_note = label("", "muted", name="pool-note")
-        column.addWidget(self.pool_note)
+        categories.body.addWidget(self.pool_note)
+        column.addWidget(categories)
 
-        # word selection
-        column.addWidget(label(tr("Word selection"), "subtitle"))
-        self.weighting_group = QButtonGroup(self)
-        self.weighting_buttons: dict[CategoryWeighting, QRadioButton] = {}
-        for weighting in CategoryWeighting:
-            name, explanation = weighting_text(weighting.value)
-            radio = QRadioButton(f"{name}: {explanation}")
-            radio.setObjectName(f"weighting-{weighting.value}")
-            radio.toggled.connect(lambda on, w=weighting: self._set_weighting(w) if on else None)
-            self.weighting_group.addButton(radio)
-            self.weighting_buttons[weighting] = radio
-            column.addWidget(radio)
+        difficulty = Section(tr("Difficulty"))
         difficulties = QHBoxLayout()
-        difficulties.addWidget(label(tr("Difficulty"), wrap=False))
+        difficulties.setSpacing(8)
         self.difficulty_buttons: dict[Difficulty, QPushButton] = {}
         for level in Difficulty:
             chip = button(difficulty_name(level.value), "chip", name=f"difficulty-{level.value}")
@@ -136,28 +136,32 @@ class GameOptionsScreen(Screen):
             self.difficulty_buttons[level] = chip
             difficulties.addWidget(chip)
         difficulties.addStretch(1)
-        column.addLayout(difficulties)
+        difficulty.body.addLayout(difficulties)
+        column.addWidget(difficulty)
 
-        # mode options
-        self.options_card = Card()
-        self.options_title = label(tr("Mode options"), "subtitle")
-        self.options_card.body.addWidget(self.options_title)
-        self.options_box = QWidget()
-        self.options_layout = QGridLayout(self.options_box)
-        self.options_layout.setContentsMargins(0, 0, 0, 0)
-        self.options_card.body.addWidget(self.options_box)
-        self.mode_note = label("", "muted", name="mode-note")
-        self.options_card.body.addWidget(self.mode_note)
-        column.addWidget(self.options_card)
+        words = Section(tr("Word selection"))
+        self.weighting_group = QButtonGroup(self)
+        self.weighting_buttons: dict[CategoryWeighting, QRadioButton] = {}
+        for weighting in CategoryWeighting:
+            name, explanation = weighting_text(weighting.value)
+            radio = QRadioButton(name)
+            radio.setObjectName(f"weighting-{weighting.value}")
+            radio.toggled.connect(lambda on, w=weighting: self._set_weighting(w) if on else None)
+            self.weighting_group.addButton(radio)
+            self.weighting_buttons[weighting] = radio
+            words.add_choice(radio, explanation)
+        column.addWidget(words)
 
-        # cards and timer
-        column.addWidget(label(tr("Cards"), "subtitle"))
+        cards = Section(tr("Cards"))
         self.show_category = QCheckBox(tr("Show the category on the cards"))
         self.show_category.setObjectName("show-category")
         self.show_category.toggled.connect(self._set_show_category)
-        column.addWidget(self.show_category)
-        column.addWidget(label(tr("Discussion timer"), "subtitle"))
+        cards.body.addWidget(self.show_category)
+        column.addWidget(cards)
+
+        discussion = Section(tr("Discussion timer"))
         timer = QHBoxLayout()
+        timer.setSpacing(16)
         self.timer_on = QCheckBox(tr("Use a timer"))
         self.timer_on.setObjectName("timer-on")
         self.timer_on.toggled.connect(self._set_timer_enabled)
@@ -170,26 +174,28 @@ class GameOptionsScreen(Screen):
         self.timer_length.currentIndexChanged.connect(self._set_timer_length)
         timer.addWidget(self.timer_length)
         timer.addStretch(1)
-        column.addLayout(timer)
+        discussion.body.addLayout(timer)
+        column.addWidget(discussion)
 
-        # advanced
-        column.addWidget(label(tr("Advanced: choosing the imposters"), "subtitle"))
+        choosing = Section(tr("Choosing the imposters"))
         self.strategy_group = QButtonGroup(self)
         self.strategy_buttons: dict[Strategy, QRadioButton] = {}
         for strategy in Strategy:
             name, explanation = strategy_text(strategy.value)
-            radio = QRadioButton(f"{name}: {explanation}")
+            radio = QRadioButton(name)
             radio.setObjectName(f"strategy-{strategy.value}")
             radio.toggled.connect(lambda on, s=strategy: self._set_strategy(s) if on else None)
             self.strategy_group.addButton(radio)
             self.strategy_buttons[strategy] = radio
-            column.addWidget(radio)
+            choosing.add_choice(radio, explanation)
+        column.addWidget(choosing)
+        column.addStretch(1)
 
         self.issues = IssueList()
-        column.addWidget(self.issues)
-        column.addStretch(1)
         self.done = button(tr("Done"), "primary", on_click=self.on_escape, name="done")
-        column.addWidget(self.done)
+        self.done.setMinimumWidth(240)
+        page.add_footer(self.issues)
+        page.footer.addWidget(self.done, 0, Qt.AlignmentFlag.AlignRight)
 
     # ------------------------------------------------------------------ lifecycle
     @override
@@ -303,7 +309,7 @@ class GameOptionsScreen(Screen):
         note = _MODE_NOTES.get(config.mode, "")
         self.mode_note.setText(tr(note) if note else "")
         self.mode_note.setVisible(bool(note))
-        self.options_card.setVisible(row > 0 or bool(note))
+        self.options_box.setVisible(row > 0)
 
     def _option_widget(
         self, mode_id: str, descriptor: OptionDescriptor, value: OptionValue, active: bool

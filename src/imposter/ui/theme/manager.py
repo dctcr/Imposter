@@ -13,6 +13,7 @@ from imposter.ui.theme.stylesheet import (
     build_stylesheet,
     check_icon_svg,
     chevron_icon_svg,
+    glyph_svgs,
 )
 from imposter.ui.theme.tokens import PALETTES, Palette, Scheme
 
@@ -64,6 +65,11 @@ class ThemeManager(QObject):
                 font_family=self._font_family or self._app.font().family(),
                 check_icon=self._write_icon(f"check-{scheme}.svg", check_icon_svg(palette)),
                 chevron_icon=self._write_icon(f"chevron-{scheme}.svg", chevron_icon_svg(palette)),
+                glyphs={
+                    name: path
+                    for name, svg in glyph_svgs(palette).items()
+                    if (path := self._write_icon(f"{name}-{scheme}.svg", svg))
+                },
             )
         )
         self._app.setPalette(_qt_palette(palette))
@@ -113,6 +119,7 @@ def _qt_palette(p: Palette) -> QPalette:
         QPalette.ColorRole.ToolTipBase: p.surface,
         QPalette.ColorRole.ToolTipText: p.text,
         QPalette.ColorRole.Link: p.primary,
+        QPalette.ColorRole.Mid: p.hairline,  # unfilled part of the timer ring
     }
     for role, color in roles.items():
         palette.setColor(role, QColor(color))

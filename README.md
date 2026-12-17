@@ -246,4 +246,4 @@ Imposter Game is an independent project. It is not affiliated with or endorsed b
 
 ## License
 
-Apache License 2.0 (see `LICENSE`). The bundled Nunito font is under the SIL Open Font License (`src/imposter/ui/assets/fonts/OFL.txt`). Release builds include Qt and Qt for Python (PySide6) under the GNU LGPL v3. They ship all three license texts in their `licenses/` folder.
+Apache License 2.0 (see `LICENSE`). The bundled Gabarito and Nunito fonts are under the SIL Open Font License (`OFL-Gabarito.txt` and `OFL.txt` in `src/imposter/ui/assets/fonts/`). Release builds include Qt and Qt for Python (PySide6) under the GNU LGPL v3. They ship all the license texts in their `licenses/` folder.

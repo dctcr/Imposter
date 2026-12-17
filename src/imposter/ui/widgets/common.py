@@ -152,39 +152,118 @@ class Card(QFrame):
         self.body.setSpacing(spacing)
 
 
-class Page(QWidget):
-    """A centered content column of at most ``CONTENT_MAX_WIDTH`` px, optionally scrollable."""
+class SidePanel(Card):
+    """The fixed-width card at the right of a two-pane screen; its last row is the main action."""
 
-    def __init__(self, parent: QWidget, *, scroll: bool = False, spacing: int = 16) -> None:
+    def __init__(self) -> None:
+        super().__init__(spacing=10, margins=20)
+        self.setFixedWidth(tokens.SIDE_PANEL_WIDTH)
+
+
+class Section(QFrame):
+    """One settings group: its title at the left, its controls at the right, a rule above."""
+
+    def __init__(self, title: str, *, stacked: bool = False) -> None:
+        super().__init__()
+        self.setProperty("role", "section")
+        outer = QVBoxLayout(self) if stacked else QHBoxLayout(self)
+        outer.setContentsMargins(0, 18, 0, 10)
+        outer.setSpacing(8 if stacked else 16)
+        self.title = label(title, "subtitle")
+        if not stacked:
+            self.title.setFixedWidth(tokens.SECTION_LABEL_WIDTH)
+        outer.addWidget(self.title, 0, Qt.AlignmentFlag.AlignTop)
+        self.body = QVBoxLayout()
+        self.body.setSpacing(8)
+        outer.addLayout(self.body, 1)
+
+    def add_choice(self, control: QWidget, explanation: str) -> None:
+        """A radio button or checkbox with its explanation underneath."""
+        control.setAccessibleDescription(explanation)
+        choice = QVBoxLayout()
+        choice.setSpacing(0)
+        choice.addWidget(control)
+        note = label(explanation, "muted")
+        note.setContentsMargins(34, 0, 0, 6)  # under the control's text, past its indicator
+        choice.addWidget(note)
+        self.body.addLayout(choice)
+
+
+class Page(QWidget):
+    """A centered content column of at most ``width`` px, optionally scrollable.
+
+    ``footer`` stays in view below the scrolling content, in line with the column.
+    """
+
+    def __init__(
+        self,
+        parent: QWidget,
+        *,
+        scroll: bool = False,
+        spacing: int = 16,
+        width: int = tokens.CONTENT_MAX_WIDTH,
+    ) -> None:
         outer = QVBoxLayout(parent)
         outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
         super().__init__()
+        margin = tokens.PAGE_MARGIN
         self.column = QVBoxLayout(self)
-        self.column.setContentsMargins(24, 24, 24, 24)
+        self.column.setContentsMargins(margin, 24, margin, 24)
         self.column.setSpacing(spacing)
-        holder = QWidget()
-        row = QHBoxLayout(holder)
-        row.setContentsMargins(0, 0, 0, 0)
-        row.addStretch(1)
-        self.setMaximumWidth(tokens.CONTENT_MAX_WIDTH)
-        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-        row.addWidget(self, 100)
-        row.addStretch(1)
+        holder = self._centered(self, width)
         if scroll:
             area = QScrollArea()
             area.setWidgetResizable(True)
             area.setFrameShape(QFrame.Shape.NoFrame)
             area.setWidget(holder)
-            outer.addWidget(area)
+            outer.addWidget(area, 1)
         else:
-            outer.addWidget(holder)
+            outer.addWidget(holder, 1)
+        footer = QWidget()
+        self.footer = QVBoxLayout(footer)
+        self.footer.setContentsMargins(margin, 0, margin, 0)
+        strip = self._centered(footer, width)
+        outer.addWidget(strip)
+        if scroll:
+            bar = area.verticalScrollBar()
+            bar.rangeChanged.connect(  # keep the edges in line when the scroll bar appears
+                lambda _low, high: strip.setContentsMargins(
+                    0, 0, bar.sizeHint().width() if high > 0 else 0, 0
+                )
+            )
+
+    @staticmethod
+    def _centered(content: QWidget, width: int) -> QWidget:
+        holder = QWidget()
+        row = QHBoxLayout(holder)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(0)
+        row.addStretch(1)
+        content.setMaximumWidth(width)
+        content.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        row.addWidget(content, 100)
+        row.addStretch(1)
+        return holder
+
+    def add_footer(self, *widgets: QWidget) -> None:
+        """Put widgets in the footer."""
+        self.footer.setContentsMargins(tokens.PAGE_MARGIN, 12, tokens.PAGE_MARGIN, 20)
+        for widget in widgets:
+            self.footer.addWidget(widget)
 
 
 class Avatar(QWidget):
-    """A colored circle with initials (the name is always shown next to it)."""
+    """A colored circle with initials (the name is always shown next to it).
 
-    def __init__(self, initials: str = "", color: int = 0, size: int = 40) -> None:
+    ``ring`` adds a white edge, so every color stands out on the stage and the finale.
+    """
+
+    def __init__(
+        self, initials: str = "", color: int = 0, size: int = 40, *, ring: bool = False
+    ) -> None:
         super().__init__()
+        self._ring = ring
         self._initials = initials
         self._color = color
         self._size = size
@@ -206,7 +285,12 @@ class Avatar(QWidget):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(QColor(tokens.AVATAR_COLORS[self._color % len(tokens.AVATAR_COLORS)]))
-        painter.drawEllipse(self.rect())
+        circle = QRectF(self.rect())
+        if self._ring:
+            width = max(3.0, self._size * 0.04)
+            painter.setPen(QPen(QColor(tokens.AVATAR_TEXT), width))
+            circle.adjust(width / 2, width / 2, -width / 2, -width / 2)
+        painter.drawEllipse(circle)
         font = QFont(self.font())
         font.setPixelSize(max(10, int(self._size * 0.4)))
         font.setWeight(QFont.Weight.Bold)
@@ -276,11 +360,14 @@ class FitLabel(QLabel):
     """A label whose font shrinks to fit its width (the reveal word, spec §14.2)."""
 
     def __init__(
-        self, maximum: int = tokens.REVEAL_WORD_MAX, minimum: int = tokens.REVEAL_WORD_MIN
+        self,
+        maximum: int = tokens.REVEAL_WORD_MAX,
+        minimum: int = tokens.REVEAL_WORD_MIN,
+        alignment: Qt.AlignmentFlag = Qt.AlignmentFlag.AlignCenter,
     ):
         super().__init__()
         self._max, self._min = maximum, minimum
-        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setAlignment(alignment)
         self.setTextFormat(Qt.TextFormat.PlainText)
         self.setWordWrap(True)
 
@@ -288,6 +375,10 @@ class FitLabel(QLabel):
     def setText(self, text: str) -> None:
         super().setText(text)
         self._fit()
+
+    @override
+    def minimumSizeHint(self) -> QSize:
+        return QSize(0, super().minimumSizeHint().height())  # the text adapts, not the layout
 
     @override
     def resizeEvent(self, event: QResizeEvent) -> None:
@@ -317,6 +408,7 @@ class ProgressDots(QWidget):
     def __init__(self) -> None:
         super().__init__()
         self._index, self._total = 0, 0
+        self.setObjectName("dots")
         self.setFixedHeight(16)
 
     def set_progress(self, index: int, total: int) -> None:
@@ -331,12 +423,13 @@ class ProgressDots(QWidget):
             return
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        palette = self.palette()
+        done = self.palette().windowText().color()
+        ahead = QColor(done)
+        ahead.setAlphaF(0.35)
         step = min(20, max(8, (self.width() - 8) // self._total))
         start = (self.width() - step * self._total) / 2
         for i in range(self._total):
-            color = palette.highlight().color() if i <= self._index else palette.mid().color()
-            painter.setBrush(color)
+            painter.setBrush(done if i <= self._index else ahead)
             painter.setPen(Qt.PenStyle.NoPen)
             painter.drawEllipse(QRectF(start + i * step + step / 2 - 5, 3, 10, 10))
         painter.end()

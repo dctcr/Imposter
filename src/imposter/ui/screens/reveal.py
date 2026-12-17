@@ -41,9 +41,11 @@ from imposter.ui.widgets.common import (
     ProgressDots,
     button,
     label,
+    restyle,
 )
 
 LOCKOUT_MS = 600
+BUTTON_WIDTH = 360
 
 
 class RevealButton(ActionButton):
@@ -64,13 +66,16 @@ class RevealScreen(Screen):
     def __init__(self, window: Any) -> None:
         super().__init__(window)
         self._peek = False
+        self.set_ground("stage")
         page = Page(self)
         top = QHBoxLayout()
-        self.progress = label("", "muted", wrap=False, name="progress")
+        self.progress = label("", "stage-text", wrap=False, name="progress")
         top.addWidget(self.progress)
         self.dots = ProgressDots()
         top.addWidget(self.dots, 1)
-        self.pause_button = button(tr("Pause"), "ghost", on_click=self.on_escape, name="pause")
+        self.pause_button = button(
+            tr("Pause"), "stage-ghost", on_click=self.on_escape, name="pause"
+        )
         top.addWidget(self.pause_button)
         page.column.addLayout(top)
 
@@ -95,36 +100,45 @@ class RevealScreen(Screen):
     def _build_handoff(self) -> QWidget:
         panel = QWidget()
         column = QVBoxLayout(panel)
+        column.setContentsMargins(0, 0, 0, 0)
         column.setSpacing(16)
         column.addStretch(1)
-        self.avatar = Avatar(size=112)
+        self.avatar = Avatar(size=128, ring=True)
         column.addWidget(self.avatar, 0, Qt.AlignmentFlag.AlignHCenter)
-        self.pass_to = label("", "title", name="pass-to")
-        self.pass_to.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        lead = label(tr("Pass the device to"), "stage-text")
+        lead.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        column.addWidget(lead)
+        self.pass_to = FitLabel(maximum=88, minimum=28)
+        self.pass_to.setObjectName("pass-to")
+        self.pass_to.setProperty("role", "stage-name")
         column.addWidget(self.pass_to)
-        self.only_you = label("", "muted", name="only-you")
+        self.only_you = label("", "stage-text", name="only-you")
         self.only_you.setAlignment(Qt.AlignmentFlag.AlignCenter)
         column.addWidget(self.only_you)
         column.addStretch(2)
         self.reveal_button = RevealButton("")
-        self.reveal_button.setProperty("variant", "primary")
+        self.reveal_button.setProperty("variant", "stage-primary")
+        self.reveal_button.setMinimumWidth(BUTTON_WIDTH)
         self.reveal_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.reveal_button.setObjectName("reveal")
         self.reveal_button.clicked.connect(self._reveal)
-        column.addWidget(self.reveal_button)
+        column.addWidget(self.reveal_button, 0, Qt.AlignmentFlag.AlignHCenter)
         self.back_button = button(
-            tr("Back to the discussion"), "ghost", on_click=self._back, name="peek-back"
+            tr("Back to the discussion"), "stage-ghost", on_click=self._back, name="peek-back"
         )
-        column.addWidget(self.back_button)
+        column.addWidget(self.back_button, 0, Qt.AlignmentFlag.AlignHCenter)
         return panel
 
     def _build_card(self) -> QWidget:
         panel = QWidget()
         column = QVBoxLayout(panel)
+        column.setContentsMargins(0, 0, 0, 0)
         column.setSpacing(16)
         row = QHBoxLayout()
         row.addStretch(1)
-        self.hide_button = button(tr("Hide && pass"), "primary", on_click=self._hide, name="hide")
+        self.hide_button = button(
+            tr("Hide && pass"), "stage-primary", on_click=self._hide, name="hide"
+        )
         self.hide_button.setMinimumWidth(220)
         row.addWidget(self.hide_button)
         column.addLayout(row)
@@ -148,8 +162,9 @@ class RevealScreen(Screen):
     def _build_done(self) -> QWidget:
         panel = QWidget()
         column = QVBoxLayout(panel)
+        column.setContentsMargins(0, 0, 0, 0)
         column.addStretch(1)
-        done = label(tr("Everyone has seen their card"), "title", name="all-seen")
+        done = label(tr("Everyone has seen their card"), "heading", name="all-seen")
         done.setAlignment(Qt.AlignmentFlag.AlignCenter)
         column.addWidget(done)
         hint = label(tr("Put the device where everyone can see it."), "muted")
@@ -159,7 +174,8 @@ class RevealScreen(Screen):
         self.start_discussion = button(
             tr("Start discussion"), "primary", on_click=self._discuss, name="start-discussion"
         )
-        column.addWidget(self.start_discussion)
+        self.start_discussion.setMinimumWidth(BUTTON_WIDTH)
+        column.addWidget(self.start_discussion, 0, Qt.AlignmentFlag.AlignHCenter)
         return panel
 
     # ------------------------------------------------------------------ lifecycle
@@ -210,7 +226,9 @@ class RevealScreen(Screen):
         self._clear_card()
         name = view.player.name
         self.avatar.set_player(view.player.initials, view.player.color)
-        self.pass_to.setText(tr("Pass the device to {name}").format(name=name))
+        self._set_private(True)
+        self.pass_to.setText(name)
+        self.pass_to.setAccessibleName(tr("Pass the device to {name}").format(name=name))
         self.only_you.setText(tr("Only {name} should look at the screen").format(name=name))
         text = tr("I'm {name}: show my card").format(name=name)
         self.reveal_button.setText(text.replace("&", "&&"))
@@ -245,7 +263,16 @@ class RevealScreen(Screen):
         self.hide_button.setFocus()
         self._fade_card_in()
 
+    def _set_private(self, private: bool) -> None:
+        """The stage while one person should look; the plain ground once everyone may."""
+        self.set_ground("stage" if private else "")
+        self.progress.setProperty("role", "stage-text" if private else "muted")
+        self.pause_button.setProperty("variant", "stage-ghost" if private else "ghost")
+        restyle(self.progress)
+        restyle(self.pause_button)
+
     def _show_done(self) -> None:
+        self._set_private(False)
         self.progress.setText(tr("All cards seen"))
         self.dots.hide()
         self.panels.setCurrentWidget(self.done_panel)

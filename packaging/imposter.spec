@@ -30,6 +30,7 @@ LICENSES = [
     (str(ROOT / "LICENSE"), "licenses"),  # Apache-2.0, this application
     (str(ROOT / "packaging" / "licenses" / "LGPL-3.0.txt"), "licenses"),  # Qt, PySide6
     (str(ROOT / "src" / "imposter" / "ui" / "assets" / "fonts" / "OFL.txt"), "licenses"),
+    (str(ROOT / "src" / "imposter" / "ui" / "assets" / "fonts" / "OFL-Gabarito.txt"), "licenses"),
 ]
 
 # Category files, the font and the help text, at their package paths, so that

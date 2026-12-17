@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Document** | Authoritative development blueprint |
-| **Version** | 1.6 (MVP implemented, packaged, audited and release-hardened; see Appendix F and `docs/AUDIT.md`) |
+| **Version** | 1.7 (MVP implemented, packaged, audited and release-hardened; see Appendix F and `docs/AUDIT.md`) |
 | **Date** | 2026-12-16 |
 | **Scope** | MVP (v0.1.0) plus the architectural groundwork for later versions |
 | **Status** | Being implemented. Progress: `docs/ROADMAP.md`. |
@@ -1377,19 +1377,19 @@ No screen shows the word again until the results.
 - **Design tokens** (single source: `ui/theme/tokens.py`):
   - color roles: `bg`, `surface`, `surface_alt`, `border`, `text`, `text_muted`, `primary`, `on_primary`, `accent`, `success`, `warning`, `danger`, `focus`;
   - spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48;
-  - radii: 10 (controls), 20 (cards), pill;
-  - two subtle elevation levels.
+  - radii: 12 (controls), 20 (cards); no shadows.
 
   QSS is generated from the tokens; screens never hard-code colors.
 - **Themes:** light and dark palettes. By default the app follows the system color scheme and tracks live changes (Qt ≥ 6.5); the user can override it.
-- **Direction [REC]:**
-  - a warm off-white light theme and a deep blue-black dark theme;
-  - one vivid primary color (e.g. violet), plus a warm accent reserved for celebratory moments.
+- **Direction [REC, D-64]: the ground tells the table who should look.** It follows the phase, never a role (RP9, RP10):
+  - **plain** (pale green-white, or green-black in the dark theme): everyone may look (lobby, options, discussion);
+  - **stage** (bottle green): one person should look (handoff, card, re-check, custom word). The main menu uses it too;
+  - **finale** (pink, or deep raspberry in the dark theme): the results.
 
-  The dramatic accent may appear on the *results* screen, never on a private reveal card.
-- **Typography:** one rounded, highly legible SIL OFL family (e.g. Nunito), bundled. Type scale: caption 13, body 16, subtitle 20, title 28, display 44. The reveal word is 56–96 and auto-fits the card width (minimum 32).
+  Pink marks the one action on the stage, and the odd one out on the main menu. Cards on the stage are the same for every role.
+- **Typography:** Gabarito, with Nunito for the scripts it lacks; both SIL OFL and bundled. Type scale: caption 14, body 17, subtitle 21, title 32, heading 44, display 56, wordmark 92. The reveal word is 56–96 and auto-fits the card width (minimum 32); player names auto-fit too.
 - **Avatars:** a colored circle with initials, using a 12-color palette tuned for both themes. Color is never the only identifier; the name is always shown.
-- **Icons:** SVG line icons with a single stroke weight, tinted from tokens. *MVP (D-44): every control has a text label; the only glyphs are the checkbox tick and the drop-down chevron, generated as SVG from the palette. The icon set is deferred.*
+- **Icons:** SVG line icons with a single stroke weight, tinted from tokens. *MVP (D-44, D-64): the only icon buttons are Rename, Save and Remove in the player list, with tooltips and accessible names; the other glyphs are the drag handle, the checkbox tick and the drop-down chevron. All are generated as SVG from the palette.*
 - **Contrast:** WCAG AA in both themes: 4.5:1 for body text, 3:1 for large text and UI components. A unit test computes the contrast ratio of every foreground/background token pair.
 
 ### 14.3 Motion
@@ -1404,8 +1404,8 @@ No screen shows the word again until the results.
 ### 14.4 Layout
 
 - **Window:** default 1100×760, minimum 720×540, resizable, with fullscreen on F11.
-- **Content width:** lists and forms sit in a centered column at most ~760 px wide. The reveal card scales with the window (minimum 320 px wide).
-- **Primary action:** always a large button at the bottom of the content column.
+- **Content width:** the main menu, lobby, discussion and results use two panes, at most 1040 px together: content at the left, the next action at the right. Options and settings are ruled sections (title left, controls right) at most 880 px wide. Reveal, custom word and help keep one column of at most 760 px. The reveal card scales with the window (minimum 320 px wide).
+- **Primary action:** one large button per screen, at the bottom: of the right pane (lobby, discussion), of the window (options, results), or centered (reveal). It stays in view while the content scrolls, except in the custom-word form.
 - **Targets:** primary buttons are ≥ 48 px high, other controls ≥ 44 px, with ≥ 8 px between targets.
 
 ### 14.5 Screens
@@ -1413,7 +1413,7 @@ No screen shows the word again until the results.
 | # | Screen | Content and behavior |
 |---|---|---|
 | 1 | **Main menu** | Wordmark; **Play** (primary), How to play, Settings, Quit. A banner shows notices (data recovered, content issues). On first run, Play leads to an empty lobby with guidance. |
-| 2 | **Lobby** (game setup) | **Player list:** avatar, name, "Playing" toggle, drag handle, edit, delete (with an undo toast). **Quick-add field:** "Add a player…"; Enter adds and keeps focus. **Count line** (beside the title): "5 playing · 1 sitting out". **Summary card:** "Classic · 1 imposter · 4 categories · Hints off · Balanced", with a **Change** button. **Start round** (primary) and **Custom word…** (secondary), side by side, so the list keeps its height in a small window. Empty state: "Add at least 3 players to start". When Start is disabled, the reason is shown with a quick fix (e.g. "Use 1 imposter"). |
+| 2 | **Lobby** (game setup) | **Player list:** avatar, name, "Playing" toggle, drag handle, edit, delete (with an undo toast). **Quick-add field:** "Add a player…"; Enter adds and keeps focus. **Count line** (beside the title): "5 playing · 1 sitting out". **Next round** panel at the right: the settings, one per line, with a **Change** button. **Custom word…** (secondary) and **Start round** (primary) below it. In a narrow window the "Playing" toggles drop their word so that names stay whole. Empty state: "Add at least 3 players to start". When Start is disabled, the reason is shown with a quick fix (e.g. "Use 1 imposter"). |
 | 3 | **Game configuration** | **Mode:** two large selectable cards with one-line descriptions. **Imposters:** a stepper showing the maximum and "Recommended: N". **Categories:** an "All categories" switch and toggle chips showing eligible counts, with warnings for empty pools. **Word selection:** equal chance per category or per word; difficulty chips. **Mode options:** rendered from descriptors (Classic: hints; Hidden: a note that hints do not apply). **Cards:** show category. **Discussion timer:** toggle and duration. **Advanced:** imposter selection, Balanced or Random, each with a one-line explanation. Changes apply and save immediately; **Done** returns to the lobby. |
 | 4 | **Custom word setup** | Opens with the privacy prompt. Fields depend on the mode (§13.5), along with the setter choice and the database-match banner. **Start round**. |
 | 5 | **Private reveal** | Handoff and revealed states (§14.6); progress indicator "3 of 6"; pause button. |
@@ -1950,6 +1950,7 @@ Listed in rough priority order. **Groundwork** is what the MVP already does to m
 | D-61 | `--gui-smoke-test`: the app plays a scripted round in its real window, on the system's own display | External UI automation (AppleScript, UI Automation, xdotool); offscreen checks only | The offscreen platform never loads the Cocoa, Windows, xcb or Wayland plugin, so it can't show that a build starts on a real display. One script in the app runs the same way on every OS and needs no extra tools | 9.5, 16.5 |
 | D-62 | Test the declared minimum Python (3.12) in CI, and keep `requires-python >= 3.12` | Raising the minimum to 3.13 | A declared minimum must be tested. Supporting 3.12 costs one CI job | 16.5 |
 | D-63 | Linux builds leave out Qt's GTK 3 platform theme and the embedded-device platform plugins. The spec file wraps PyInstaller's plugin collector, so their libraries are never collected | Bundling every plugin (PyInstaller's default) | The GTK theme brought the build machine's GTK, Pango and Cairo, which can clash with a newer desktop's GTK modules. The app draws its own theme, and Qt's built-in GNOME theme still follows the system's dark mode through the desktop portal. EGLFS, LinuxFB and VNC serve devices without a desktop. Leaving them out took the CI build from 197 native libraries and 143 MB to 136 and 118 MB | 8.3 |
+| D-64 | Redesign: a ground color per phase, two-pane setup and discussion screens, Gabarito, bottle green and pink instead of violet | Polishing the centered single column; keeping Nunito and violet | Private and public moments looked alike, and half of a desktop window was empty. A ground color can be read from across the table | 14.2, 14.4 |
 
 ---
 
@@ -2105,7 +2106,7 @@ Implementation can proceed on these defaults. Confirm or override them before th
 | E-2 | Move content into the package, or keep `/categories` | **Resolved (M1):** moved into the package (D-08) | M1 |
 | E-3 | Primary target operating systems | **Resolved (1.6):** Windows x64, macOS 14.4+ on Apple silicon and Intel, and Linux x64 with glibc 2.35+. Each is built and tested in CI (§8.3, D-55, D-60) | M10 |
 | E-4 | Default for Classic hints | Off | M8 |
-| E-5 | Visual identity: typeface and accent color | **Resolved (M4):** Nunito (bundled, OFL) with a violet primary (`#6D28D9` light, `#A78BFA` dark) and an amber accent | M7 |
+| E-5 | Visual identity: typeface and accent color | **Resolved (1.7, replaces M4's choice):** Gabarito with Nunito as the fallback (both bundled, OFL), bottle green and pink, and a ground color per phase (§14.2, D-64) | M7 |
 | E-6 | Final product name | "Imposter Game" (display only; the data directory uses a constant ID, D-32) | M10 |
 | E-7 | Exact Python and PySide6 versions | **Resolved (M0):** Python 3.13 (`.python-version`; `requires-python >= 3.12`, tested in CI, D-62), `PySide6-Essentials==6.12.1`, PyInstaller ≥ 6.22 | M0 |
 | E-8 | Category descriptions for the v1 envelope | Written by the content owner (optional field) | M1 |
@@ -2123,3 +2124,4 @@ Implementation can proceed on these defaults. Confirm or override them before th
 | 1.4 | 2026-12-15 | Implementation of M5 (integration and verification): scenario, long-session, statistics, keyboard and random-walk suites (§16.3, §16.4); `ci.yml` also runs the self-test (§16.5); D-51. |
 | 1.5 | 2026-12-15 | Post-MVP audit (`docs/AUDIT.md`). Packaging (§8.3): translations excluded, Linux binaries stripped, license folder. Lobby layout (§13.2). W12 (§15.9). The hint-leak status in Appendix B. `build.yml` triggers (§16.5). D-52 to D-54. |
 | 1.6 | 2026-12-16 | Release hardening (`docs/AUDIT.md`, Follow-up). Platforms and oldest systems, build checks, archive verification and draft releases (§8.3). `--gui-smoke-test` (§9.5, §16.4–16.5). The data-folder fallback (§10.4). Migration without a kept copy (§10.8, U11). Unavailable content keeps its selection and history (§9.5, §10.9, K03). CI tests Python 3.12, Windows and macOS (§16.5). Release QA (§16.6, §18.3). Trademark notice (§19). E-3 resolved (NFR-6, §5.1). D-55 to D-63. |
+| 1.7 | 2026-12-16 | UI redesign (§14.2, §14.4, §14.5): D-64, E-5 revised. |

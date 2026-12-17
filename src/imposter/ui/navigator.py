@@ -5,11 +5,12 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from PySide6.QtCore import QEasingCurve, QObject, QPropertyAnimation, Signal
+from PySide6.QtCore import QEasingCurve, QObject, QPropertyAnimation, Qt, Signal
 from PySide6.QtWidgets import QGraphicsOpacityEffect, QStackedWidget, QWidget
 
 from imposter.core.round import Phase
 from imposter.ui.theme import tokens
+from imposter.ui.widgets.common import restyle
 
 if TYPE_CHECKING:
     from imposter.ui.window import MainWindow
@@ -27,6 +28,15 @@ class Screen(QWidget):
         self.window_ = window
         self.services = window.services
         self.setObjectName(f"screen-{self.name}")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+
+    def set_ground(self, ground: str) -> None:
+        """The screen's background (spec §14.2): ``stage``, ``finale`` or "" for the plain one.
+
+        It follows the phase of the game, never anyone's role (RP9, RP10).
+        """
+        self.setProperty("ground", ground)
+        restyle(self)
 
     def on_enter(self, **kwargs: Any) -> None:
         """Called before the screen becomes visible."""

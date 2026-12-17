@@ -191,7 +191,7 @@ def test_too_many_imposters_offers_a_quick_fix(gui: Gui) -> None:
 def test_summary_card_shows_the_configuration(gui: Gui) -> None:
     gui.add_players(3)
     text = gui.lobby.summary.text()
-    assert text.startswith("Classic · 1 imposter")
+    assert text.startswith("Classic\n1 imposter\n")
     gui.click(gui.button("change"))
     assert gui.current == "game_options"
 
@@ -283,3 +283,12 @@ def test_the_empty_lobby_keeps_the_summary_compact(gui: Gui) -> None:
     assert summary is not None
     assert summary.height() <= summary.sizeHint().height() + 8
     assert lobby.empty.height() > summary.height()
+
+
+def test_the_minimum_window_shows_ordinary_names_whole(gui: Gui) -> None:
+    """The two-pane lobby leaves the list less width: names win over the checkbox's word."""
+    gui.add_players(6)
+    gui.window.resize(720, 540)
+    settle()
+    for row in gui.lobby.rows():
+        assert row.name.shown_text == row.name.text()

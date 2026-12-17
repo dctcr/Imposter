@@ -26,6 +26,9 @@ class Palette:
     surface: str
     surface_alt: str
     border: str
+    """Outline of a control (3:1)."""
+    hairline: str
+    """Decorative divider and panel edge; never the only sign of a control."""
     text: str
     text_muted: str
     primary: str
@@ -39,6 +42,17 @@ class Palette:
     focus: str
     overlay: str
     """Translucent scrim behind the pause overlay (#AARRGGBB)."""
+    stage: str
+    """Ground of the private moments: the table can tell that only one person should look."""
+    stage_deep: str
+    on_stage: str
+    stage_muted: str
+    spot: str
+    """The one action on the stage."""
+    spot_hover: str
+    on_spot: str
+    finale: str
+    """Ground of the results."""
 
     def as_dict(self) -> dict[str, str]:
         """Role name → color."""
@@ -46,41 +60,59 @@ class Palette:
 
 
 LIGHT = Palette(
-    bg="#FAF7F2",
+    bg="#F2F5F2",
     surface="#FFFFFF",
-    surface_alt="#F1ECE4",
-    border="#8A8375",
-    text="#1F1B16",
-    text_muted="#5C554B",
-    primary="#6D28D9",
-    primary_hover="#5B21B6",
+    surface_alt="#E1E9E4",
+    border="#6E7F77",
+    hairline="#CDD8D1",
+    text="#10231C",
+    text_muted="#475A51",
+    primary="#0B5D4A",
+    primary_hover="#084637",
     on_primary="#FFFFFF",
-    accent="#B45309",
+    accent="#B02E63",
     success="#166534",
-    warning="#92400E",
-    danger="#B91C1C",
+    warning="#8A3F0C",
+    danger="#B3191F",
     on_danger="#FFFFFF",
-    focus="#1D4ED8",
-    overlay="#B31F1B16",
+    focus="#B02E63",
+    overlay="#B310231C",
+    stage="#0B5D4A",
+    stage_deep="#084637",
+    on_stage="#FFFFFF",
+    stage_muted="#C3E2D6",
+    spot="#FFB8CB",
+    spot_hover="#FFD0DC",
+    on_spot="#10231C",
+    finale="#FFB8CB",
 )
 
 DARK = Palette(
-    bg="#0F1220",
-    surface="#181C2E",
-    surface_alt="#232843",
-    border="#7A809F",
-    text="#F3F1EC",
-    text_muted="#B8B5C6",
-    primary="#A78BFA",
-    primary_hover="#C4B5FD",
-    on_primary="#170B33",
-    accent="#FBBF24",
-    success="#4ADE80",
-    warning="#FBBF24",
-    danger="#F87171",
-    on_danger="#1F0606",
-    focus="#7DB3FF",
-    overlay="#CC05060C",
+    bg="#101815",
+    surface="#19241F",
+    surface_alt="#26342E",
+    border="#75897F",
+    hairline="#2E3E37",
+    text="#EDF4F0",
+    text_muted="#AEBFB7",
+    primary="#FFB8CB",
+    primary_hover="#FFD0DC",
+    on_primary="#10231C",
+    accent="#FF9DB8",
+    success="#5FD3A0",
+    warning="#F5B968",
+    danger="#FF8F8F",
+    on_danger="#2A0708",
+    focus="#7FE0BE",
+    overlay="#CC050807",
+    stage="#0A4A3B",
+    stage_deep="#07382D",
+    on_stage="#FFFFFF",
+    stage_muted="#B4D6C9",
+    spot="#FFB8CB",
+    spot_hover="#FFD0DC",
+    on_spot="#10231C",
+    finale="#6B1F3F",
 )
 
 PALETTES = {Scheme.LIGHT: LIGHT, Scheme.DARK: DARK}
@@ -126,17 +158,42 @@ CONTRAST_PAIRS: tuple[tuple[str, str, float], ...] = (
     ("border", "surface", 3.0),
     ("focus", "bg", 3.0),
     ("focus", "surface", 3.0),
+    ("on_stage", "stage", 4.5),
+    ("on_stage", "stage_deep", 4.5),
+    ("stage_muted", "stage", 4.5),
+    ("stage_muted", "stage_deep", 4.5),
+    ("on_spot", "spot", 4.5),
+    ("on_spot", "spot_hover", 4.5),
+    ("spot", "stage", 3.0),
+    ("text", "finale", 4.5),
+    ("primary", "finale", 4.5),
 )
 
-RADIUS_CONTROL = 10
+RADIUS_CONTROL = 12
 RADIUS_CARD = 20
 
-FONT_FAMILY = "Nunito"
-TYPE_SCALE = {"caption": 13, "body": 16, "subtitle": 20, "title": 28, "display": 44}
+FONT_FAMILY = "Gabarito"
+FALLBACK_FAMILY = "Nunito"
+"""Covers the scripts Gabarito lacks (Cyrillic, Vietnamese) in names and custom words."""
+TYPE_SCALE = {
+    "caption": 14,
+    "body": 17,
+    "subtitle": 21,
+    "title": 32,
+    "heading": 44,
+    "display": 56,
+    "wordmark": 92,
+}
 REVEAL_WORD_MAX = 96
 REVEAL_WORD_MIN = 32
 
 CONTENT_MAX_WIDTH = 760
+WIDE_MAX_WIDTH = 1040
+"""Two-pane screens: the main menu, the lobby, the discussion and the results."""
+SETTINGS_WIDTH = 880
+SIDE_PANEL_WIDTH = 268
+SECTION_LABEL_WIDTH = 190
+PAGE_MARGIN = 32
 PRIMARY_BUTTON_HEIGHT = 52
 CONTROL_HEIGHT = 44
 

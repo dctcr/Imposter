@@ -14,7 +14,7 @@ from imposter.ui.navigator import Screen
 from imposter.ui.theme import tokens
 from imposter.ui.widgets.common import (
     Avatar,
-    Card,
+    FitLabel,
     IssueList,
     Page,
     button,
@@ -23,6 +23,9 @@ from imposter.ui.widgets.common import (
 )
 
 STAGGER_TOTAL_MS = 600
+NAME_SIZE = 80
+AVATAR_SIZE = 96
+LEFT = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
 
 
 class ResultsScreen(Screen):
@@ -35,40 +38,58 @@ class ResultsScreen(Screen):
         self._pending: list[QWidget] = []
         self._stagger = QTimer(self)
         self._stagger.timeout.connect(self._show_next)
-        page = Page(self, scroll=True)
-        column = page.column
-        self.title = label("", "title", name="results-title")
-        self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        column.addWidget(self.title)
+        self.set_ground("finale")
+        page = Page(self, scroll=True, width=tokens.WIDE_MAX_WIDTH)
+        page.column.addStretch(1)
+        panes = QHBoxLayout()
+        panes.setSpacing(48)
+        page.column.addLayout(panes)
+        page.column.addStretch(1)
+
+        who = QVBoxLayout()
+        who.setSpacing(16)
+        panes.addLayout(who, 1)
+        self.title = label("", "subtitle", name="results-title")
+        who.addWidget(self.title)
         self.imposters_box = QWidget()
         self.imposters = QVBoxLayout(self.imposters_box)
         self.imposters.setContentsMargins(0, 0, 0, 0)
-        self.imposters.setSpacing(8)
-        column.addWidget(self.imposters_box, 0, Qt.AlignmentFlag.AlignHCenter)
+        self.imposters.setSpacing(12)
+        who.addWidget(self.imposters_box)
+        who.addStretch(1)
 
-        card = Card()
-        self.word_caption = label("", "muted", name="word-caption")
-        self.word = label("", "display", name="secret-word")
-        self.category = label("", "muted", name="result-category")
+        what = QVBoxLayout()
+        what.setSpacing(16)
+        panes.addLayout(what, 1)
+        self.word_caption = label("", "subtitle", name="word-caption")
+        what.addWidget(self.word_caption)
+        self.word = FitLabel(NAME_SIZE, 28, LEFT)
+        self.word.setObjectName("secret-word")
+        self.word.setMinimumHeight(AVATAR_SIZE)  # in line with the first imposter
+        what.addWidget(self.word)
+        self.category = label("", name="result-category")
         self.detail = label("", "subtitle", name="mode-detail")
-        self.host = label("", "muted", name="result-host")
-        for widget in (self.word_caption, self.word, self.category, self.detail, self.host):
-            widget.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            card.body.addWidget(widget)
-        column.addWidget(card)
-        column.addStretch(1)
+        self.host = label("", name="result-host")
+        for widget in (self.detail, self.category, self.host):
+            what.addWidget(widget)
+        what.addStretch(1)
 
         self.issues = IssueList()
-        column.addWidget(self.issues)
+        self.issues.setProperty("role", "issue-panel")
+        self.issues.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.issues.setContentsMargins(16, 12, 16, 12)
         self.play_again = button(
             tr("Play again"), "primary", on_click=self._play_again, name="play-again"
         )
-        column.addWidget(self.play_again)
-        row = QHBoxLayout()
+        actions = QWidget()
+        row = QHBoxLayout(actions)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(10)
+        row.addWidget(self.play_again, 1)
         row.addWidget(button(tr("Custom word…"), on_click=self._custom, name="custom-word"))
         row.addWidget(button(tr("Back to lobby"), on_click=self._lobby, name="back-to-lobby"))
         row.addWidget(button(tr("Main menu"), "ghost", on_click=self._menu, name="main-menu"))
-        column.addLayout(row)
+        page.add_footer(self.issues, actions)
 
     # ------------------------------------------------------------------ lifecycle
     @override
@@ -108,7 +129,7 @@ class ResultsScreen(Screen):
         plural = len(view.imposters) > 1
         self.title.setText(tr("The imposters were…") if plural else tr("The imposter was…"))
         for player in view.imposters:
-            self._pending.append(self._imposter_row(player))
+            self._pending.append(self._imposter_row(player, large=not plural))
         self.word_caption.setText(tr("The word was"))
         self.word.setText(view.secret_word)
         self.category.setText(tr("Category: {name}").format(name=view.category_label))
@@ -136,15 +157,18 @@ class ResultsScreen(Screen):
         self.host.setVisible(bool(self.host.text()))
         self._start_stagger()
 
-    def _imposter_row(self, player: PlayerView) -> QWidget:
+    def _imposter_row(self, player: PlayerView, *, large: bool) -> QWidget:
         row = QWidget()
         line = QHBoxLayout(row)
         line.setContentsMargins(0, 0, 0, 0)
-        line.addWidget(Avatar(player.initials, player.color, 48))
-        name = label(player.name, "title", wrap=False)
+        line.setSpacing(16)
+        line.addWidget(
+            Avatar(player.initials, player.color, AVATAR_SIZE if large else 56, ring=True)
+        )
+        name = FitLabel(NAME_SIZE if large else 44, 14, LEFT)
+        name.setText(player.name)
         name.setObjectName("imposter-name")
-        line.addWidget(name)
-        line.addStretch(1)
+        line.addWidget(name, 1)
         row.hide()
         self.imposters.addWidget(row)
         return row

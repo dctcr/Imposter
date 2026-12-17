@@ -7,17 +7,28 @@ from collections.abc import Callable
 from functools import partial
 from typing import Any, override
 
-from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtWidgets import (
+    QFrame,
+    QGridLayout,
+    QHBoxLayout,
+    QScrollArea,
+    QSizePolicy,
+    QVBoxLayout,
+    QWidget,
+)
 
 from imposter.app.timer import DiscussionTimer
 from imposter.app.views import DiscussionView
 from imposter.ui.messages import clock_text, tr
 from imposter.ui.navigator import Screen
+from imposter.ui.theme import tokens
 from imposter.ui.widgets.common import (
     Avatar,
-    Card,
+    ElidedLabel,
+    FitLabel,
     Page,
+    SidePanel,
     TimerRing,
     button,
     clear_layout,
@@ -26,7 +37,7 @@ from imposter.ui.widgets.common import (
 
 TICK_MS = 200
 PULSE_SECONDS = 10
-CHIP_COLUMNS = 4
+CHIP_COLUMNS = 2
 FLASH_MS = 120
 
 
@@ -47,69 +58,100 @@ class DiscussionScreen(Screen):
         self._was_expired = False
         self._blinks = 0
 
-        page = Page(self, scroll=True)
-        column = page.column
-        header = QHBoxLayout()
-        header.addWidget(label(tr("Discussion"), "title"), 1)
-        header.addWidget(button(tr("Pause"), "ghost", on_click=self.on_escape, name="pause"))
-        column.addLayout(header)
+        page = Page(self, width=tokens.WIDE_MAX_WIDTH)
+        panes = QHBoxLayout()
+        panes.setSpacing(28)
+        page.column.addLayout(panes)
+
+        column = QVBoxLayout()
+        column.setSpacing(4)
+        panes.addLayout(column, 1)
         self.category = label("", "subtitle", name="category")
         self.summary = label("", "muted", name="summary")
         self.host = label("", "muted", name="host")
         for widget in (self.category, self.summary, self.host):
             column.addWidget(widget)
+        column.addSpacing(20)
+        self.starts = FitLabel(64, 28, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        self.starts.setObjectName("starts")
+        column.addWidget(self.starts)
+        column.addSpacing(12)
 
-        starts = Card()
-        self.starts = label("", "title", name="starts")
-        starts.body.addWidget(self.starts)
-        starts.body.addWidget(label(tr("Then go around in this order:"), "muted"))
+        self.order_box = QWidget()
+        order_column = QVBoxLayout(self.order_box)
+        order_column.setContentsMargins(0, 0, 0, 0)
+        order_column.setSpacing(12)
+        order_column.addWidget(label(tr("Then go around in this order:"), "muted"))
         self.order = QGridLayout()
-        self.order.setHorizontalSpacing(16)
-        self.order.setVerticalSpacing(8)
-        starts.body.addLayout(self.order)
-        column.addWidget(starts)
+        self.order.setHorizontalSpacing(20)
+        self.order.setVerticalSpacing(12)
+        for index in range(CHIP_COLUMNS):
+            self.order.setColumnStretch(index, 1)
+        order_column.addLayout(self.order)
 
-        self.timer_card = Card()
-        timer_row = QHBoxLayout()
-        self.ring = TimerRing(140)
-        timer_row.addWidget(self.ring)
-        timer_side = QVBoxLayout()
-        self.time_text = label("", "timer", wrap=False, name="time")
-        self.times_up = label(tr("Time's up!"), "accent", name="times-up")
-        controls = QHBoxLayout()
-        self.start_pause = button(tr("Start"), on_click=self._start_pause, name="timer-start")
-        self.reset = button(tr("Reset"), "ghost", on_click=self._reset_timer, name="timer-reset")
-        controls.addWidget(self.start_pause)
-        controls.addWidget(self.reset)
-        controls.addStretch(1)
-        timer_side.addStretch(1)
-        timer_side.addWidget(self.time_text)
-        timer_side.addWidget(self.times_up)
-        timer_side.addLayout(controls)
-        timer_side.addStretch(1)
-        timer_row.addLayout(timer_side, 1)
-        self.timer_card.body.addLayout(timer_row)
-        column.addWidget(self.timer_card)
-
-        self.recheck_button = button(
-            tr("Re-check a card"), on_click=self._toggle_recheck, name="recheck"
-        )
-        column.addWidget(self.recheck_button)
-        self.recheck_panel = Card()
-        self.recheck_panel.body.addWidget(
+        self.recheck_panel = QWidget()
+        recheck = QVBoxLayout(self.recheck_panel)
+        recheck.setContentsMargins(0, 0, 0, 0)
+        recheck.setSpacing(12)
+        recheck.addWidget(
             label(tr("Whose card? Only that player should look at the screen."), "muted")
         )
         self.recheck_grid = QGridLayout()
-        self.recheck_panel.body.addLayout(self.recheck_grid)
-        self.recheck_panel.body.addWidget(
-            button(tr("Cancel"), "ghost", on_click=self._toggle_recheck, name="recheck-cancel")
+        self.recheck_grid.setSpacing(10)
+        recheck.addLayout(self.recheck_grid)
+        recheck.addWidget(
+            button(tr("Cancel"), "ghost", on_click=self._toggle_recheck, name="recheck-cancel"),
+            0,
+            Qt.AlignmentFlag.AlignLeft,
         )
-        column.addWidget(self.recheck_panel)
-        column.addStretch(1)
+
+        table = QWidget()
+        table_column = QVBoxLayout(table)
+        table_column.setContentsMargins(0, 0, 12, 0)
+        table_column.addWidget(self.order_box)
+        table_column.addWidget(self.recheck_panel)
+        table_column.addStretch(1)
+        area = QScrollArea()  # 20 players don't push the actions out of view
+        area.setWidgetResizable(True)
+        area.setFrameShape(QFrame.Shape.NoFrame)
+        area.setWidget(table)
+        column.addWidget(area, 1)
+
+        side = QVBoxLayout()
+        side.setSpacing(10)
+        panes.addLayout(side)
+        side.addWidget(
+            button(tr("Pause"), "ghost", on_click=self.on_escape, name="pause"),
+            0,
+            Qt.AlignmentFlag.AlignRight,
+        )
+        self.timer_card = SidePanel()
+        self.ring = TimerRing(184)
+        ring_column = QVBoxLayout(self.ring)
+        self.time_text = label("", "timer", wrap=False, name="time")
+        self.time_text.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        ring_column.addWidget(self.time_text)
+        self.timer_card.body.addWidget(self.ring, 0, Qt.AlignmentFlag.AlignHCenter)
+        self.times_up = label(tr("Time's up!"), "accent", name="times-up")
+        self.times_up.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.timer_card.body.addWidget(self.times_up)
+        controls = QHBoxLayout()
+        self.start_pause = button(tr("Start"), on_click=self._start_pause, name="timer-start")
+        self.reset = button(tr("Reset"), "ghost", on_click=self._reset_timer, name="timer-reset")
+        controls.addWidget(self.start_pause, 1)
+        controls.addWidget(self.reset)
+        self.timer_card.body.addLayout(controls)
+        side.addWidget(self.timer_card)
+        side.addStretch(1)
+        self.recheck_button = button(
+            tr("Re-check a card"), on_click=self._toggle_recheck, name="recheck"
+        )
+        self.recheck_button.setFixedWidth(tokens.SIDE_PANEL_WIDTH)  # also without a timer
+        side.addWidget(self.recheck_button)
         self.results_button = button(
             tr("Reveal results"), "primary", on_click=self._reveal_results, name="reveal-results"
         )
-        column.addWidget(self.results_button)
+        side.addWidget(self.results_button)
 
     # ------------------------------------------------------------------ lifecycle
     @override
@@ -123,18 +165,18 @@ class DiscussionScreen(Screen):
             )
             self._was_expired = False
         self._show(view)
-        self.recheck_panel.hide()
+        self._show_recheck(False)
         self._refresh_timer()
         self.results_button.setFocus()
 
     @override
     def on_leave(self) -> None:
         self._tick.stop()
-        self.recheck_panel.hide()
+        self._show_recheck(False)
 
     @override
     def on_escape(self) -> None:
-        self.recheck_panel.hide()
+        self._show_recheck(False)
         self.window_.pause.open_for("discussion")
 
     # ------------------------------------------------------------------ content
@@ -162,13 +204,16 @@ class DiscussionScreen(Screen):
             chip = QWidget()
             row = QHBoxLayout(chip)
             row.setContentsMargins(0, 0, 0, 0)
-            row.addWidget(Avatar(player.initials, player.color, 28))
-            row.addWidget(label(f"{index + 1}. {player.name}", wrap=False), 1)
+            row.setSpacing(12)
+            row.addWidget(Avatar(player.initials, player.color, 36))
+            row.addWidget(ElidedLabel(f"{index + 1}. {player.name}"), 1)
             self.order.addWidget(chip, index // CHIP_COLUMNS, index % CHIP_COLUMNS)
         clear_layout(self.recheck_grid)
         for index, player in enumerate(view.turn_order):
             pick = button(player.name, on_click=partial(self._recheck, player.id))
             pick.setObjectName(f"recheck-{player.id}")
+            pick.setToolTip(player.name)
+            pick.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
             self.recheck_grid.addWidget(pick, index // CHIP_COLUMNS, index % CHIP_COLUMNS)
         self.timer_card.setVisible(view.timer.enabled)
 
@@ -241,10 +286,15 @@ class DiscussionScreen(Screen):
 
     # ------------------------------------------------------------------ actions
     def _toggle_recheck(self) -> None:
-        self.recheck_panel.setVisible(self.recheck_panel.isHidden())
+        self._show_recheck(self.recheck_panel.isHidden())
+
+    def _show_recheck(self, on: bool) -> None:
+        """The player picker takes the place of the turn order."""
+        self.recheck_panel.setVisible(on)
+        self.order_box.setVisible(not on)
 
     def _recheck(self, player_id: str) -> None:
-        self.recheck_panel.hide()
+        self._show_recheck(False)
         self.services.begin_peek(player_id)
         self.window_.navigator.go("reveal", peek=True)
 

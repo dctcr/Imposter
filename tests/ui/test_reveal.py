@@ -367,3 +367,15 @@ def test_error_recovery_never_shows_a_card(gui: Gui) -> None:
     assert gui.services.phase is None
     assert gui.dialogs.errors == ["Traceback: boom"]
     assert not any(s in t for s in secrets_of(card) for t in texts(gui.reveal))
+
+
+def test_the_ground_follows_the_phase(gui: Gui) -> None:
+    """Spec §14.2: the stage while one person should look, the plain ground afterwards."""
+    gui.add_players(3)
+    gui.start_round()
+    while gui.services.phase is Phase.HANDOFF:
+        assert gui.reveal.property("ground") == "stage"
+        gui.show_card()
+        assert gui.reveal.property("ground") == "stage"
+        gui.hide_card()
+    assert gui.reveal.property("ground") == ""

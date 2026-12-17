@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from PySide6.QtWidgets import QLabel
+
 from imposter.core.config import TimerConfig
 from imposter.core.round import Phase
 from tests.conftest import FakeMonotonic
@@ -30,7 +32,7 @@ def test_public_information(gui: Gui) -> None:
     assert screen.summary.text() == "1 imposter among 4 players"
     assert screen.starts.text() == f"{view.starting_player.name} starts"
     order = [p.name for p in view.turn_order]
-    shown = [t for t in (w.text() for w in screen.findChildren(type(screen.starts))) if ". " in t]
+    shown = [t for t in (w.text() for w in screen.findChildren(QLabel)) if ". " in t]
     assert shown == [f"{i + 1}. {name}" for i, name in enumerate(order)]
     assert not screen.timer_card.isVisible()
     assert not screen.host.isVisible()
